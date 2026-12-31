@@ -18,3 +18,7 @@ __pycache__/
 .cache/
 dist/
 native/target/
+
+# WebUI
+webui/node_modules/
+core/module/webroot/

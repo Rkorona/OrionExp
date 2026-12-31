@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — M3 KernelSU Core MVP（已完成）
+
+- `orionctl` 新增 `status`、`sync`、`search [--hex]`、`download`（断点续传 + SHA-256 校验）、`logs`、`clean`；`cargo test` 8/8 通过。
+- WebUI（React + TypeScript + Vite）接入 `kernelsu` JS API，提供索引同步、搜索、下载、诊断、日志与数据清理；`core/build.sh` 自动构建并打入 `webroot/`。
+- 模块升级至 `v0.2.0`（`versionCode=2`）；`.gitignore` 忽略 `webui/node_modules/` 与 `core/module/webroot/`。
+- 实机验证（SM-S9380，Android 17 / API 37，KernelSU `samsung-v2.2`，SELinux `Enforcing`）：
+  - 同步索引正常（本地索引 269 个应用）。
+  - 搜索 `Pi-Remote` 正常命中并显示风险提示。
+  - 下载 `965063514-Pi-Remote-v2.5.4-android-debug.apk` 成功，SHA-256 校验通过。
+  - 诊断与日志输出正常（`sync ok`、`download ... ok`）。
+
 ## Unreleased — M5 目录重定向（已完成）
 
 - Bridge 在 Orion 3.5.9（60）上把首个 apps.json 镜像替换为扩展目录；版本或列表内容不符时不改动，且界面对不受支持的 Orion 版本给出提示。

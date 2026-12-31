@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "20261231T000000Z",
+  "generatedAt": "2026-12-31T00:00:00Z",
+  "sources": [],
+  "apps": [
+    {
+      "id": "app:github:1",
+      "name": "Diary",
+      "stars": 1,
+      "description": "日记 \"q\" ​\t/ 📘",
+      "source": {
+        "repository": "a/Diary"
+      },
+      "latestRelease": {
+        "version": "1",
+        "assets": [
+          {
+            "id": "asset:github:1",
+            "name": "a.apk",
+            "url": "https://github.com/a/b/releases/download/1/a.apk",
+            "size": 5,
+            "sha256": null,
+            "abis": []
+          }
+        ]
+      },
+      "verification": {
+        "riskFlags": []
+      }
+    },
+    {
+      "id": "app:github:2",
+      "name": "Notes",
+      "stars": 9,
+      "description": "日记 \"q\" ​\t/ 📘",
+      "source": {
+        "repository": "a/Notes"
+      },
+      "latestRelease": {
+        "version": "1",
+        "assets": [
+          {
+            "id": "asset:github:2",
+            "name": "a.apk",
+            "url": "https://github.com/a/b/releases/download/1/a.apk",
+            "size": 5,
+            "sha256": null,
+            "abis": []
+          }
+        ]
+      },
+      "verification": {
+        "riskFlags": []
+      }
+    }
+  ],
+  "modules": [],
+  "manifest": {
+    "appCount": 2,
+    "moduleCount": 0,
+    "sha256": "c1f81957559e1f841eff1e9b36b7d037b672959ac0856f5fc54a66122e840314"
+  }
+}

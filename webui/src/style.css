@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 40rem; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px 32px; }
+form { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; }
+input, button { font: inherit; padding: 10px 16px; border-radius: 20px; border: 1px solid GrayText; }
+button { margin-right: 8px; }
+article { border: 1px solid GrayText; border-radius: 16px; padding: 0 12px 8px; margin-bottom: 12px; overflow-wrap: anywhere; }
+h2 { font-size: 1.1rem; margin-bottom: 4px; }
+.asset { display: block; width: 100%; margin-bottom: 8px; text-align: left; border-radius: 12px; }
+.asset small { display: block; opacity: 0.7; }
+.notice { min-height: 1.4em; overflow-wrap: anywhere; }
+.warn { color: #c25; }
+pre { overflow-x: auto; white-space: pre-wrap; font-size: 12px; }

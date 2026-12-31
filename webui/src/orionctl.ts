@@ -2,6 +2,30 @@ import { exec } from "kernelsu";
 
 const BIN = "/data/adb/modules/orion_expansion/bin/orionctl";
 const ID = /^(app|asset):github:\d+$/;
+const MODULE_ID = /^[A-Za-z0-9._-]{1,128}$/;
+
+export interface RootModule {
+  id: string;
+  name: string | null;
+  version: string | null;
+  versionCode: string | null;
+  author: string | null;
+  description: string | null;
+  enabled: boolean;
+  disabled: boolean;
+  pendingRemove: boolean;
+}
+
+export type ModuleAction = "disable" | "enable" | "remove" | "rollback";
+
+export interface ModuleStateResult {
+  id: string;
+  action: ModuleAction;
+  enabled: boolean;
+  disabled: boolean;
+  pendingRemove: boolean;
+  requiresReboot: boolean;
+}
 
 export interface Asset {
   id: string;
@@ -56,9 +80,17 @@ export const status = () => call<Status>("status");
 export const sync = () => call<unknown>("sync");
 export const search = (query: string) =>
   call<{ total: number; items: App[] }>(`search --hex '${hex(query)}'`);
+export const modules = () => call<{ modules: RootModule[] }>("modules");
 export const diagnostics = () => call<unknown>("diagnostics");
 export const logs = () => call<{ lines: string[] }>("logs");
 export const clean = () => call<unknown>("clean");
+
+export function setModuleState(id: string, action: ModuleAction) {
+  if (!MODULE_ID.test(id) || id.includes("..")) {
+    return Promise.reject(new Error("无效的模块 ID"));
+  }
+  return call<ModuleStateResult>(`module-${action} ${id}`);
+}
 
 export function download(appId: string, assetId: string) {
   if (!ID.test(appId) || !ID.test(assetId)) return Promise.reject(new Error("无效的条目 ID"));

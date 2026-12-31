@@ -10,6 +10,7 @@ function App() {
   const [status, setStatus] = useState<ctl.Status>();
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<{ total: number; items: ctl.App[] }>();
+  const [installed, setInstalled] = useState<ctl.RootModule[]>();
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
   const [report, setReport] = useState("");
@@ -59,6 +60,27 @@ function App() {
       setNotice(`已保存到 ${done.path}（${check}）`);
     });
 
+  const loadModules = () =>
+    run("读取已安装模块", async () => {
+      const res = await ctl.modules();
+      setInstalled(res.modules);
+    });
+
+  const moduleAction = (mod: ctl.RootModule, action: ctl.ModuleAction) => {
+    const labelMap: Record<ctl.ModuleAction, string> = {
+      disable: `停用模块 ${mod.name || mod.id}？重启后生效，可随时回滚。`,
+      enable: `启用模块 ${mod.name || mod.id}？重启后生效。`,
+      remove: `标记卸载模块 ${mod.name || mod.id}？重启后生效，重启前可点“回滚”取消。`,
+      rollback: `回滚模块 ${mod.name || mod.id} 的待卸载/停用标记？重启后恢复启用。`,
+    };
+    if (!confirm(labelMap[action])) return;
+    run(`操作 ${mod.id}`, async () => {
+      await ctl.setModuleState(mod.id, action);
+      setInstalled((await ctl.modules()).modules);
+      setNotice(`已更新 ${mod.id} 标记（${action}），重启后生效`);
+    });
+  };
+
   return (
     <main>
       <h1>Orion Expansion</h1>
@@ -95,6 +117,7 @@ function App() {
       ))}
 
       <section>
+        <button disabled={!!busy} onClick={loadModules}>已安装模块</button>
         <button disabled={!!busy} onClick={() => run("诊断中", async () => setReport(JSON.stringify(await ctl.diagnostics(), null, 2)))}>诊断</button>
         <button disabled={!!busy} onClick={() => run("读取日志", async () => setReport((await ctl.logs()).lines.join("\n") || "暂无日志"))}>日志</button>
         <button
@@ -109,6 +132,29 @@ function App() {
             });
           }}
         >清理数据</button>
+        {installed?.map((mod) => (
+          <article key={mod.id}>
+            <h2>{mod.name || mod.id} <small>{mod.version || ""}</small></h2>
+            <small>
+              {mod.id} · {mod.pendingRemove ? "待卸载" : mod.disabled ? "已停用" : "已启用"}
+            </small>
+            {mod.description && <p>{mod.description}</p>}
+            <p>
+              {!mod.disabled && !mod.pendingRemove && (
+                <button disabled={!!busy} onClick={() => moduleAction(mod, "disable")}>停用</button>
+              )}
+              {mod.disabled && !mod.pendingRemove && (
+                <button disabled={!!busy} onClick={() => moduleAction(mod, "enable")}>启用</button>
+              )}
+              {!mod.pendingRemove && (
+                <button disabled={!!busy} onClick={() => moduleAction(mod, "remove")}>卸载</button>
+              )}
+              {(mod.disabled || mod.pendingRemove) && (
+                <button disabled={!!busy} onClick={() => moduleAction(mod, "rollback")}>回滚</button>
+              )}
+            </p>
+          </article>
+        ))}
         {report && <pre>{report}</pre>}
       </section>
     </main>

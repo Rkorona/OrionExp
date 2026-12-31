@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — M4 Orion 稳定聚合
+
+- 发布前检查官方数据关键字段的覆盖率和类型；不符合时不写文件。
+- 输出 `dedupe-report.json`；聚合测试改用裁剪的官方数据样本，并覆盖更新失败场景。
+- 线上验证：`Publish catalog` 运行成功（官方 2474，新增 102，去重 68，星数不足 99）。
+
 ## Unreleased — M1 Bridge observe-only
 
 - libxposed API 102 模块入口、静态作用域 `com.orion.store`、只读探针与停用开关。

@@ -64,7 +64,7 @@
 1. 对当前 Orion `StoreConfig` 和 `AppItem` 构建 fixture。
 2. 实现官方目录读取与来源归因保留。
 3. 实现 Expansion 记录到 Orion 格式映射。
-4. 输出 `config.json` / `apps.json` / `mirror.json`，供 Developer Config 使用。
+4. 输出 `config.json` / `apps.json`，供 Developer Config 使用。
 5. 增加官方数据更新失败、schema 变化和去重报告。
 
 验收：用户手动配置一次后可获取合并目录；无法访问 Expansion 时，用户关闭 Developer Config 即可恢复官方源（Orion 不会自动回退）；不冒充 Orion 官方审核。
@@ -108,7 +108,7 @@
 按顺序完成，不要同时开发：
 
 1. Indexer 最小链路：GitHub Search → Release → Candidate JSON。
-2. 聚合器：输出 Orion 可读的 `config.json` / `apps.json` / `mirror.json`，在 Developer Config 中实机验证。
+2. 聚合器：输出 Orion 可读的 `config.json` / `apps.json`，在 Developer Config 中实机验证。
 3. KernelSU 模块骨架和 `orionctl diagnostics`。
 
 Bridge observe-only POC 在上述完成后进行。

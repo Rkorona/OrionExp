@@ -28,3 +28,11 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/orion-indexer --max-repos 30
 ## 尚未实现
 
 APK 元数据解析（`packageName`、签名、versionCode）、按包名去重、GitLab/Codeberg、模块 ZIP、GitHub Actions 工作流。记录级别因此最高为 `parsed`。长期未被搜索命中的旧条目暂不会过期。
+
+## Orion 聚合
+
+```sh
+.venv/bin/orion-aggregate --base-url https://<托管目录>
+```
+
+读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。扩展条目尚无 `packageName`，Orion 可能无法识别其已安装状态。

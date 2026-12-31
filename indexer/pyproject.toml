@@ -11,6 +11,7 @@ dependencies = ["PyYAML>=6.0", "jsonschema>=4.21"]
 
 [project.scripts]
 orion-indexer = "orion_indexer.cli:main"
+orion-aggregate = "orion_indexer.publisher.orion:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

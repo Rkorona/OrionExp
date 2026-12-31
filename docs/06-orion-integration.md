@@ -31,7 +31,7 @@ Orion Settings 中已有 Developer Config 功能，设置一个外部 `config.js
 2. 从 Expansion 索引读取扩展记录。
 3. 通过适配器转换为 Orion 当前可识别的 `apps.json` 格式。
 4. 根据稳定去重键合并，但保留 `provenance` 与上游来源。
-5. 生成兼容的 `config.json`、`apps.json` 和镜像/Release 数据入口。
+5. 生成兼容的 `config.json`、`apps.json`。
 6. 用户在 Orion Developer Config 中填入本项目 `config.json` URL。
 
 ### 2.2 重要限制
@@ -44,14 +44,13 @@ Orion Settings 中已有 Developer Config 功能，设置一个外部 `config.js
 
 **无自动回退（基于源码 26afcfb 的 `Repository.loadCatalog`）：** Developer Config 加载失败时不会改走官方源。开启“加载本地数据”时使用内置目录，否则报错；界面上已缓存的目录可能仍在。恢复官方源需要用户手动关闭该开关。
 
-**镜像数据：** `mirrorJsonUrl` 缺省时使用官方镜像，其中没有扩展应用的版本数据。聚合器须同时生成合并后的 `mirror.json`。
+**镜像数据（26afcfb）：** 目录刷新以 `withMirror = false` 调用 `loadCatalog`，不下载 `mirrorJsonUrl`。聚合器只输出 `config.json` 和 `apps.json`；扩展条目在 `apps.json` 中自带版本与变体，打开详情时 Orion 向仓库主机查询 Release。待实机验证。
 
 ### 2.3 推荐配置示意
 
 ```json
 {
   "appsJsonUrl": "https://example.invalid/orion-expansion/apps.json",
-  "mirrorJsonUrl": "https://example.invalid/orion-expansion/mirror.json",
   "announcement": "Orion Expansion aggregation source",
   "changelog": "Expansion catalog snapshot"
 }

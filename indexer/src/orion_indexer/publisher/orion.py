@@ -1,0 +1,173 @@
+"""Merge the official Orion catalog with our candidates into a Developer Config pair.
+
+Output is config.json + apps.json. No mirror.json: Orion (checked at 26afcfb) refreshes
+with withMirror=false, shows extension cards from the apps.json fields and asks the
+repository host for release history when an app is opened.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .catalog import CatalogError, load_catalog, write_json
+
+log = logging.getLogger("orion_aggregate")
+
+OFFICIAL_APPS = "https://raw.githubusercontent.com/RookieEnough/Orion-Data/data/apps.json"
+OFFICIAL_CONFIG = "https://raw.githubusercontent.com/RookieEnough/Orion-Data/main/config.json"
+OFFICIAL_NOTICE = "https://raw.githubusercontent.com/RookieEnough/Orion-Data/main/NOTICE.md"
+OFFICIAL_LICENSE = "https://raw.githubusercontent.com/RookieEnough/Orion-Data/main/LICENSE"
+ATTRIBUTION = """# Orion Expansion catalog
+
+Modified version of the Orion-Data catalog, generated {date}. Not affiliated with or
+endorsed by Orion Store.
+
+- Original data: Copyright (C) 2025-2026 RookieEnough (RookieZ), GPL-3.0
+- Orion Store: https://github.com/RookieEnough/Orion-Store
+- Orion-Data: https://github.com/RookieEnough/Orion-Data
+- Changes: {added} entries with ids starting "oe-gh-" were appended to apps.json; the
+  app list address and announcement in config.json were changed. Official app entries
+  are unmodified.
+
+This catalog is distributed under GPL-3.0, see LICENSE. The apps it links to keep their
+own licenses.
+"""
+NOTE = "Includes Orion Expansion entries (discovered automatically, not reviewed by Orion). Official data: RookieEnough/Orion-Data."
+
+_ARCH = {"arm64-v8a": "ARMv8a", "armeabi-v7a": "ARMv7a", "x86_64": "x86_64", "x86": "x86"}
+_ORDER = ["ARMv8a", "Universal", "ARMv7a", "x86_64", "x86"]
+_HOST_PREFIX = "https://github.com/"
+
+
+def fetch_text(source: str) -> str:
+    """Read a local file or an https URL."""
+    if source.startswith("https://"):
+        request = urllib.request.Request(source, headers={"User-Agent": "orion-indexer/0.1"})
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return response.read().decode("utf-8")
+    return Path(source).read_text(encoding="utf-8")
+
+
+def fetch_json(source: str) -> object:
+    return json.loads(fetch_text(source))
+
+
+def _repo_key(value: object) -> str | None:
+    if not isinstance(value, str):
+        return None
+    path = value.strip().removeprefix(_HOST_PREFIX).strip("/")
+    parts = path.split("/")
+    if "://" in path or len(parts) < 2:
+        return None
+    return f"{parts[0]}/{parts[1].removesuffix('.git')}".lower()
+
+
+def _size(count: int) -> str:
+    return f"{count / 1024 ** 2:.1f} MB"
+
+
+def to_app_item(record: dict) -> dict:
+    release, repo = record["latestRelease"], record["source"]["repository"]
+    variants = []
+    for asset in release["assets"]:
+        abis = asset["abis"]
+        variants.append({
+            "arch": _ARCH.get(abis[0], "Universal") if len(abis) == 1 else "Universal",
+            "url": asset["url"],
+            "size": asset["size"],
+            "name": asset["name"],
+            "date": release["publishedAt"],
+            "id": int(asset["id"].rsplit(":", 1)[1]),
+        })
+    variants.sort(key=lambda v: (_ORDER.index(v["arch"]), v["name"]))
+    item = {
+        "id": "oe-gh-" + record["id"].rsplit(":", 1)[1],
+        "name": record["name"],
+        "description": record.get("description", ""),
+        "icon": record.get("ownerAvatarUrl", ""),
+        "author": repo.split("/")[0],
+        "category": "Utility",
+        "platform": "Android",
+        "githubRepo": repo,
+        "repoUrl": record["source"]["repositoryUrl"],
+        "version": release["version"],
+        "latestVersion": release["version"],
+        "downloadUrl": variants[0]["url"],
+        "size": _size(variants[0]["size"]),
+        "variants": variants,
+    }
+    if "license" in record:
+        item["license"] = record["license"]
+    return item
+
+
+def merge(official: list[dict], records: list[dict], *, min_stars: int) -> tuple[list[dict], dict[str, int]]:
+    """Official entries stay untouched and first; ours are only appended."""
+    known = {key for app in official for field in ("githubRepo", "repoUrl") if (key := _repo_key(app.get(field)))}
+    stats = {"official": len(official), "added": 0, "duplicate": 0, "low_stars": 0}
+    merged = list(official)
+    for record in records:
+        if _repo_key(record["source"]["repository"]) in known:
+            stats["duplicate"] += 1
+        elif record.get("stars", 0) < min_stars:
+            stats["low_stars"] += 1
+        else:
+            merged.append(to_app_item(record))
+            stats["added"] += 1
+    return merged, stats
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="orion-aggregate", description=__doc__.splitlines()[0])
+    parser.add_argument("--base-url", required=True, help="https directory where the output will be hosted")
+    parser.add_argument("--catalog", type=Path, default=Path("../dist/catalog/candidates.json"))
+    parser.add_argument("--official-apps", default=OFFICIAL_APPS, help="URL or file")
+    parser.add_argument("--official-config", default=OFFICIAL_CONFIG, help="URL or file")
+    parser.add_argument("--official-notice", default=OFFICIAL_NOTICE, help="URL or file")
+    parser.add_argument("--official-license", default=OFFICIAL_LICENSE, help="URL or file")
+    parser.add_argument("--output-dir", type=Path, default=Path("../dist/orion"))
+    parser.add_argument("--min-stars", type=int, default=5)
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    if not args.base_url.startswith("https://"):
+        parser.error("--base-url must start with https://")
+
+    try:
+        catalog = load_catalog(args.catalog)
+        if catalog is None:
+            raise CatalogError(f"{args.catalog}: not found")
+        official = fetch_json(args.official_apps)
+        config = fetch_json(args.official_config)
+        notice = fetch_text(args.official_notice)
+        license_text = fetch_text(args.official_license)
+        # Refuse to publish on top of an upstream format we no longer understand.
+        if not isinstance(official, list) or not official or not all(isinstance(a, dict) for a in official):
+            raise CatalogError("official apps.json is not a non-empty list of objects")
+        if not isinstance(config, dict) or not config.get("appsJsonUrl"):
+            raise CatalogError("official config.json has no appsJsonUrl")
+    except (OSError, ValueError, CatalogError) as exc:
+        log.error("%s; nothing written", exc)
+        return 2
+
+    apps, stats = merge(official, catalog["apps"], min_stars=args.min_stars)
+    # Keep the official notices, links and storefront; only redirect the app list.
+    config = {k: v for k, v in config.items() if k != "mirrorJsonUrl"}
+    config["appsJsonUrl"] = args.base_url.rstrip("/") + "/apps.json"
+    config["announcement"] = "\n\n".join(filter(None, [NOTE, config.get("announcement")]))
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    # Attribution goes first, so the data is never written without it.
+    readme = ATTRIBUTION.format(date=datetime.now(timezone.utc).date(), added=stats["added"])
+    for name, text in (("README.md", readme), ("NOTICE.md", notice), ("LICENSE", license_text)):
+        (args.output_dir / name).write_text(text, encoding="utf-8")
+    write_json(apps, args.output_dir / "apps.json")
+    write_json(config, args.output_dir / "config.json")
+    log.info("official=%(official)d added=%(added)d duplicate=%(duplicate)d low_stars=%(low_stars)d", stats)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

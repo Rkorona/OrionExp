@@ -73,14 +73,15 @@ Orion Expansion 是一套面向 Android Root 设备的应用与模块发现、�
 
 ## 7. 开发顺序
 
-1. **文档和契约冻结**：确认命名、功能边界、数据 schema、Core/Bridge IPC、权限模型。
-2. **Bridge POC**：目标作用域只选 `com.orion.store`；确认模块加载、API 102 生命周期、目标版本指纹和安全退出。
-3. **索引 MVP**：GitHub Repository Search + Releases + APK/ZIP 元数据提取，先输出只读候选库。
-4. **KernelSU Core MVP**：模块安装/卸载、CLI、WebUI、缓存、哈希验证和下载。
-5. **Orion 稳定聚合**：官方目录 + 扩展目录，保留来源、许可与归因。
-6. **Orion 深度 Hook**：仅在稳定聚合路径跑通后做；每个上游版本有适配器和兼容测试。
-7. **模块仓库**：KernelSU / Magisk / APatch 多格式适配、安装检查、回滚与恢复。
-8. **发布**：独立 ZIP、Bridge APK、索引数据和校验清单。
+1. **文档和契约冻结**：确认命名、功能边界、数据 schema、权限模型。
+2. **索引 MVP**：首版只做 GitHub 来源和 Android 应用。
+3. **Orion 稳定聚合**：官方目录 + 扩展目录，保留来源、许可与归因。
+4. **KernelSU Core MVP**。
+5. **Bridge POC**，随后做深度 Hook。
+6. **模块仓库**。
+7. **发布**。
+
+详见 [开发路线](docs/10-roadmap.md)。
 
 ## 工程骨架与 Android 项目放置
 

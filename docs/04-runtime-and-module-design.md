@@ -73,7 +73,7 @@ Bridge APK 同时是 LSPosed 模块包和受控的本地管理/服务宿主。�
 - `Repository.loadCatalogFromHosts(...)`
 - 目录数据由 `CatalogProcessor` 后续处理的路径。
 
-**这些是源码候选，不是已验证的稳定 API。** `loadCatalog` 是 Kotlin `suspend` 函数，编译后的 JVM 方法会包含 Continuation 参数，返回/恢复流程不同于普通同步函数。正式 Hook 前必须：
+**这些是源码候选，不是已验证的稳定 API。** Orion release 版启用了混淆，以上名称在 APK 中大概率不存在（见 06 第 3.1 节）。 `loadCatalog` 是 Kotlin `suspend` 函数，编译后的 JVM 方法会包含 Continuation 参数，返回/恢复流程不同于普通同步函数。正式 Hook 前必须：
 
 1. 下载指定 Orion APK，确认版本、签名和 DEX。
 2. 用 JADX / baksmali 检查真实方法签名、访问级别、重载和调用栈。

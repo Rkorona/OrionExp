@@ -1,5 +1,8 @@
 # 10 — 开发路线与里程碑
 
+> **执行顺序（编号不变）：** M0 → M2 → M4 → M3 → M1 → M5 → M6 → M7。先交付不依赖 Hook 的可见成果。
+> **首版范围：** 只做 GitHub 来源和 Android 应用。
+
 ## M0：设计冻结与环境盘点
 
 **目标：** 形成可以开始编码的接口与安全基线。
@@ -61,10 +64,10 @@
 1. 对当前 Orion `StoreConfig` 和 `AppItem` 构建 fixture。
 2. 实现官方目录读取与来源归因保留。
 3. 实现 Expansion 记录到 Orion 格式映射。
-4. 输出 `config.json` / `apps.json`，供 Developer Config 使用。
+4. 输出 `config.json` / `apps.json` / `mirror.json`，供 Developer Config 使用。
 5. 增加官方数据更新失败、schema 变化和去重报告。
 
-验收：用户手动配置一次后可获取合并目录；无法访问 Expansion 时能恢复官方配置；不冒充 Orion 官方审核。
+验收：用户手动配置一次后可获取合并目录；无法访问 Expansion 时，用户关闭 Developer Config 即可恢复官方源（Orion 不会自动回退）；不冒充 Orion 官方审核。
 
 ## M5：Orion 深度 Hook Beta
 
@@ -102,10 +105,10 @@
 
 ## 第一阶段实际开工顺序
 
-建议第一轮只做三件事，不要同时开发所有功能：
+按顺序完成，不要同时开发：
 
-1. 获取当前 Orion APK 的准确版本与 DEX 方法签名，完成 Bridge observe-only POC。
-2. 创建 Indexer 的 GitHub Search → Release → Candidate JSON 最小链路。
-3. 创建 KernelSU 模块骨架和 `orionctl diagnostics`，确认在当前 S25 Ultra 上安装/停用/卸载无副作用。
+1. Indexer 最小链路：GitHub Search → Release → Candidate JSON。
+2. 聚合器：输出 Orion 可读的 `config.json` / `apps.json` / `mirror.json`，在 Developer Config 中实机验证。
+3. KernelSU 模块骨架和 `orionctl diagnostics`。
 
-这三件事分别验证最关键的技术风险：运行时注入、发现索引、Root 模块生命周期。
+Bridge observe-only POC 在上述完成后进行。

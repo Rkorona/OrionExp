@@ -42,6 +42,10 @@ Orion Settings 中已有 Developer Config 功能，设置一个外部 `config.js
 - 版本升级时先验证当前 Orion 仍能解析输出结构，再发布新 schema。
 - 如果 Orion 默认配置发生变化，聚合器必须告警而不是继续发布半兼容 JSON。
 
+**无自动回退（基于源码 26afcfb 的 `Repository.loadCatalog`）：** Developer Config 加载失败时不会改走官方源。开启“加载本地数据”时使用内置目录，否则报错；界面上已缓存的目录可能仍在。恢复官方源需要用户手动关闭该开关。
+
+**镜像数据：** `mirrorJsonUrl` 缺省时使用官方镜像，其中没有扩展应用的版本数据。聚合器须同时生成合并后的 `mirror.json`。
+
 ### 2.3 推荐配置示意
 
 ```json
@@ -60,6 +64,10 @@ Orion Settings 中已有 Developer Config 功能，设置一个外部 `config.js
 ### 3.1 目标
 
 让扩展目录记录可以显示在 Orion 原有目录和详情体系中，并尽量复用原版列表、搜索和详情 UI。不能通过修改 APK 或将自定义代码重新打包进 Orion 实现。
+
+**混淆（源码 26afcfb）：** release 构建启用了 `isMinifyEnabled`，`proguard-rules.pro` 未保留 `Repository`。APK 中的类名和方法名大概率已混淆，不能按源码名称查找；需要用 DexKit 按特征定位，或按版本维护映射。待反编译 APK 确认。
+
+**包可见性：** Orion 声明了 `QUERY_ALL_PACKAGES`，预计 Bridge 的 Binder 通信不受包可见性限制，仍需实机验证。
 
 ### 3.2 Hook 设计原则
 

@@ -6,7 +6,7 @@
 
 | 组件 | 目录 | 当前状态 |
 |---|---|---|
-| Bridge | `bridge/` | 等待放入 Android Studio 生成的 Gradle 项目；尚未实现 Xposed 入口和 Hook |
+| Bridge | `bridge/` | 已放入 Android Studio 空 Compose 模板；尚未实现 Xposed 入口和 Hook |
 | KernelSU Core | `core/module/` | 目录占位；尚未实现安装脚本、守护服务和模块包 |
 | WebUI | `webui/` | 目录占位；尚未生成 React/Vite 工程 |
 | Native | `native/` | 目录占位；尚未实现 Rust crate |

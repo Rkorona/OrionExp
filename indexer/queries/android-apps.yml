@@ -1,14 +1,65 @@
+# Tiered discovery queries for Android apps.
+# Strategy:
+# - Always exclude forks and archived repos.
+# - Filter out low-star noise (stars:>=20) early to preserve GitHub Search quota.
+# - Use stricter freshness (180-365 days) for mid-star discovery, and a wider
+#   window (730 days) for higher-star mature tools that need fewer commits.
 queries:
-  - id: android-app-topic
-    expression: "topic:android-app fork:false archived:false"
-    max_results: 100
-    pushed_within_days: 180
-  - id: android-application-topic
-    expression: "topic:android-application fork:false archived:false"
-    max_results: 100
-    pushed_within_days: 180
-  - id: foss-android
-    expression: "topic:android topic:foss fork:false archived:false"
-    max_results: 100
+  # Core topics: active mid-star tier (<= 1 year)
+  - id: android-app-mid
+    expression: "topic:android-app fork:false archived:false stars:20..199"
+    max_results: 300
     pushed_within_days: 365
+    sort: updated
+  - id: android-app-high
+    expression: "topic:android-app fork:false archived:false stars:>=200"
+    max_results: 300
+    pushed_within_days: 730
+    sort: stars
+
+  - id: android-application-mid
+    expression: "topic:android-application fork:false archived:false stars:20..199"
+    max_results: 200
+    pushed_within_days: 365
+    sort: updated
+  - id: android-application-high
+    expression: "topic:android-application fork:false archived:false stars:>=200"
+    max_results: 200
+    pushed_within_days: 730
+    sort: stars
+
+  # FOSS & privacy-focused Android apps
+  - id: foss-android-mid
+    expression: "topic:android topic:foss fork:false archived:false stars:20..199"
+    max_results: 200
+    pushed_within_days: 365
+    sort: stars
+  - id: foss-android-high
+    expression: "topic:android topic:foss fork:false archived:false stars:>=200"
+    max_results: 200
+    pushed_within_days: 730
+    sort: stars
+
+  # Framework / ecosystem slices (high APK hit rate)
+  - id: jetpack-compose-apps
+    expression: "topic:android topic:jetpack-compose fork:false archived:false stars:>=50"
+    max_results: 200
+    pushed_within_days: 365
+    sort: stars
+  - id: flutter-android-apps
+    expression: "topic:flutter topic:android fork:false archived:false stars:>=50"
+    max_results: 200
+    pushed_within_days: 365
+    sort: stars
+
+  # Root / Xposed ecosystem (relevant to OrionExp users)
+  - id: lsposed-modules
+    expression: "topic:lsposed fork:false archived:false stars:>=20"
+    max_results: 200
+    pushed_within_days: 730
+    sort: stars
+  - id: xposed-modules
+    expression: "topic:xposed-module fork:false archived:false stars:>=20"
+    max_results: 200
+    pushed_within_days: 730
     sort: stars

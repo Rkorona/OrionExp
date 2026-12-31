@@ -1,5 +1,10 @@
 # Native Core
 
-预定使用 Rust，提供固定命令接口 `orionctl`，涵盖索引查询、下载、哈希校验、存储和受控安装事务。交叉编译目标初期为 Android `aarch64-linux-android`。
+`orionctl`（Rust）。目前只有 `diagnostics`（只读，输出 JSON）和 `version`。
 
-当前仅为目录占位，尚未创建 Cargo workspace。
+```sh
+cargo test              # 在 native/ 下运行
+../core/build.sh        # 交叉编译并打包 KernelSU 模块到 ../dist/
+```
+
+打包需要 `cargo-ndk`、Android NDK 和 `aarch64-linux-android` target。刷入后在 KernelSU Manager 中点模块的 Action 按钮查看报告。

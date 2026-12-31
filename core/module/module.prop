@@ -1,0 +1,6 @@
+id=orion_expansion
+name=Orion Expansion
+version=v0.1.0
+versionCode=1
+author=Rkorona
+description=Unofficial Orion Store extension core. Read-only diagnostics for now.

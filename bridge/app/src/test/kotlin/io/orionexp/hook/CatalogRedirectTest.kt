@@ -33,6 +33,14 @@ class CatalogRedirectTest {
     }
 
     @Test
+    fun resolvesSourceCombinations() {
+        val base = "https://rkorona.github.io/OrionExp/apps"
+        assertEquals("$base-izzy.json", BridgeSettings.resolveUrl("", false, izzy = true))
+        assertEquals("$base-fdroid.json", BridgeSettings.resolveUrl("", false, fdroid = true))
+        assertEquals("$base-izzy-fdroid-nodebug.json", BridgeSettings.resolveUrl("", true, izzy = true, fdroid = true))
+    }
+
+    @Test
     fun missingOrAmbiguousListsAreLeftAlone() {
         val short = mutableListOf<Any?>(official)
         assertEquals("skipped: 0 matching lists", CatalogRedirect.redirect(target) { listOf(short) })

@@ -27,7 +27,12 @@ class BridgeModule : XposedModule() {
             val verbose = prefs.getBoolean(BridgeSettings.KEY_VERBOSE_LOG, false)
             val hideDebug = prefs.getBoolean(BridgeSettings.KEY_HIDE_DEBUG, false)
             val customUrl = prefs.getString(BridgeSettings.KEY_CUSTOM_URL, "")
-            val targetUrl = BridgeSettings.resolveUrl(customUrl, hideDebug)
+            val targetUrl = BridgeSettings.resolveUrl(
+                customUrl,
+                hideDebug,
+                izzy = prefs.getBoolean(BridgeSettings.KEY_SOURCE_IZZY, false),
+                fdroid = prefs.getBoolean(BridgeSettings.KEY_SOURCE_FDROID, false),
+            )
             if (verbose) {
                 info(
                     "loaded package=${param.packageName} process=$processName " +

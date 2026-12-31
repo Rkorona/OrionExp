@@ -12,8 +12,10 @@ import logging
 import re
 import urllib.request
 from datetime import datetime, timezone
+from itertools import combinations
 from pathlib import Path
 
+from ..providers import fdroid
 from .catalog import CatalogError, load_catalog, write_json
 
 log = logging.getLogger("orion_aggregate")
@@ -36,7 +38,7 @@ endorsed by Orion Store.
 
 This catalog is distributed under GPL-3.0, see LICENSE. The apps it links to keep their
 own licenses.
-"""
+{sources}"""
 NOTE = "Includes Orion Expansion entries (discovered automatically, not reviewed by Orion). Official data: RookieEnough/Orion-Data."
 
 _ARCH = {"arm64-v8a": "ARMv8a", "armeabi-v7a": "ARMv7a", "x86_64": "x86_64", "x86": "x86"}
@@ -103,6 +105,30 @@ def strip_debug_entries(apps: list[dict]) -> list[dict]:
             and str(app.get("description", "")).startswith(DEBUG_PREFIX)
         )
     ]
+
+
+def append_fdroid(merged: list[dict], items: list[dict], *, skipped: list[dict] | None = None) -> int:
+    """Append F-Droid items whose package and source repository are not listed yet."""
+    packages = {app["packageName"]: app.get("id") for app in merged if app.get("packageName")}
+    repos = {key: app.get("id") for app in merged for field in ("githubRepo", "repoUrl", "sourceCode")
+             if (key := _repo_key(app.get(field)))}
+    added = 0
+    for item in items:
+        item = dict(item)
+        source = _repo_key(item.pop("sourceCode", None))
+        package = item["packageName"]
+        text = " ".join(str(v) for v in (item["name"], item["description"], source, package))
+        if _PATCHER.search(text):
+            continue
+        if package in packages or source in repos:
+            if skipped is not None:
+                skipped.append({"packageName": package, "reason": "fdroid_duplicate",
+                                "matchedId": packages.get(package) or repos[source]})
+            continue
+        merged.append(item)
+        packages[package] = item["id"]
+        added += 1
+    return added
 
 
 def to_app_item(record: dict) -> dict:
@@ -198,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--official-license", default=OFFICIAL_LICENSE, help="URL or file")
     parser.add_argument("--output-dir", type=Path, default=Path("../dist/orion"))
     parser.add_argument("--min-stars", type=int, default=5)
+    parser.add_argument("--fdroid", action="append", default=[], metavar="NAME[=FILE]",
+                        help=f"also append an F-Droid repository ({', '.join(fdroid.REPOS)}); repeatable")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if not args.base_url.startswith("https://"):
@@ -212,23 +240,45 @@ def main(argv: list[str] | None = None) -> int:
         notice = fetch_text(args.official_notice)
         license_text = fetch_text(args.official_license)
         check_official(official, config)
-    except (OSError, ValueError, CatalogError) as exc:
+        extra = []
+        for spec in args.fdroid:
+            name, _, source = spec.partition("=")
+            items = fdroid.to_items(fetch_json(source or fdroid.REPOS[name][0]), name)
+            if not items:
+                raise CatalogError(f"{name}: index yielded no apps")
+            extra.append((name, items))
+    except (OSError, ValueError, KeyError, CatalogError) as exc:
         log.error("%s; nothing written", exc)
         return 2
 
     skipped: list[dict] = []
     apps, stats = merge(official, catalog["apps"], min_stars=args.min_stars, skipped=skipped)
+    # One catalog per combination of optional repositories, so the Bridge can switch them
+    # on and off. apps.json itself stays without them.
+    variants = {}
+    extra.sort(key=lambda pair: list(fdroid.REPOS).index(pair[0]))
+    for size in range(1, len(extra) + 1):
+        for combo in combinations(extra, size):
+            merged = list(apps)
+            for name, items in combo:
+                count = append_fdroid(merged, items)
+                log.info("%s: %s added=%d", "+".join(n for n, _ in combo), name, count)
+            variants["apps-" + "-".join(n for n, _ in combo)] = merged
     # Keep the official notices, links and storefront; only redirect the app list.
     config = {k: v for k, v in config.items() if k != "mirrorJsonUrl"}
     config["appsJsonUrl"] = args.base_url.rstrip("/") + "/apps.json"
     config["announcement"] = "\n\n".join(filter(None, [NOTE, config.get("announcement")]))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     # Attribution goes first, so the data is never written without it.
-    readme = ATTRIBUTION.format(date=datetime.now(timezone.utc).date(), added=stats["added"])
+    readme = ATTRIBUTION.format(date=datetime.now(timezone.utc).date(), added=stats["added"], sources="".join(
+        f"\nEntries with ids starting \"oe-fd-\" in the apps-*{name}* files come from {fdroid.REPOS[name][1]}\n" for name, _ in extra))
     for name, text in (("README.md", readme), ("NOTICE.md", notice), ("LICENSE", license_text)):
         (args.output_dir / name).write_text(text, encoding="utf-8")
     write_json(apps, args.output_dir / "apps.json")
     write_json(strip_debug_entries(apps), args.output_dir / "apps-nodebug.json")
+    for name, merged in variants.items():
+        write_json(merged, args.output_dir / f"{name}.json")
+        write_json(strip_debug_entries(merged), args.output_dir / f"{name}-nodebug.json")
     write_json(config, args.output_dir / "config.json")
     write_json({"stats": stats, "duplicates": skipped}, args.output_dir / "dedupe-report.json")
     log.info("official=%(official)d added=%(added)d duplicate=%(duplicate)d low_stars=%(low_stars)d", stats)

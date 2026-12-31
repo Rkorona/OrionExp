@@ -66,6 +66,12 @@ class MainActivity : ComponentActivity() {
                     val hideDebug = remember(prefs) {
                         mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_HIDE_DEBUG, false) == true)
                     }
+                    val izzy = remember(prefs) {
+                        mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_SOURCE_IZZY, false) == true)
+                    }
+                    val fdroid = remember(prefs) {
+                        mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_SOURCE_FDROID, false) == true)
+                    }
                     val verboseLog = remember(prefs) {
                         mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_VERBOSE_LOG, false) == true)
                     }
@@ -76,7 +82,9 @@ class MainActivity : ComponentActivity() {
                         mutableStateOf(prefs?.getString(BridgeSettings.KEY_CUSTOM_URL, "").orEmpty())
                     }
                     var urlNotice by remember { mutableStateOf("") }
-                    val effectiveUrl = BridgeSettings.resolveUrl(savedCustomUrl.value, hideDebug.value)
+                    val effectiveUrl = BridgeSettings.resolveUrl(
+                        savedCustomUrl.value, hideDebug.value, izzy.value, fdroid.value,
+                    )
 
                     Column(
                         modifier = Modifier
@@ -123,7 +131,7 @@ class MainActivity : ComponentActivity() {
                                     if (savedCustomUrl.value.isNotBlank()) {
                                         "当前使用自定义目录 URL，此开关暂不覆盖自定义地址"
                                     } else {
-                                        "切换到 apps-nodebug.json，重启 Orion 后生效"
+                                        "切换到不含 Debug 构建的目录，重启 Orion 后生效"
                                     }
                                 )
                             },
@@ -138,6 +146,33 @@ class MainActivity : ComponentActivity() {
                                 )
                             },
                         )
+                        listOf(
+                            Triple("IzzyOnDroid 源", BridgeSettings.KEY_SOURCE_IZZY, izzy),
+                            Triple("F-Droid 源", BridgeSettings.KEY_SOURCE_FDROID, fdroid),
+                        ).forEach { (title, key, state) ->
+                            ListItem(
+                                headlineContent = { Text(title) },
+                                supportingContent = {
+                                    Text(
+                                        if (savedCustomUrl.value.isNotBlank()) {
+                                            "使用自定义目录 URL 时不可用"
+                                        } else {
+                                            "仅提供最新版本，重启 Orion 后生效"
+                                        }
+                                    )
+                                },
+                                trailingContent = {
+                                    Switch(
+                                        checked = state.value,
+                                        enabled = prefs != null && enabled.value && savedCustomUrl.value.isBlank(),
+                                        onCheckedChange = {
+                                            state.value = it
+                                            prefs?.edit()?.putBoolean(key, it)?.apply()
+                                        },
+                                    )
+                                },
+                            )
+                        }
                         ListItem(
                             headlineContent = { Text("调试日志") },
                             supportingContent = { Text("输出详细的模块加载与版本信息到 LSPosed 日志") },

@@ -60,6 +60,7 @@ def run(
     max_repos: int | None = None,
     now: datetime | None = None,
     scan_state: dict[str, str] | None = None,
+    manual: list[str] | None = None,
 ) -> Result:
     """scan_state maps repo id -> last attempt time and is updated in place."""
     now = now or datetime.now(timezone.utc)
@@ -69,6 +70,15 @@ def run(
     records = {record["id"]: record for record in previous}
     result = Result(apps=[])
     repos = _discover(client, queries, now, result)
+    picked = []  # always scanned, outside the max_repos cap
+    for full_name in manual or []:
+        try:
+            repo = client.get_repo(full_name)
+        except GitHubError as exc:
+            result.errors.append(f"{full_name}: {exc}")
+            continue
+        repos.pop(repo["id"], None)
+        picked.append((repo["id"], (repo, "manual")))
 
     # Never-seen and least recently checked repositories go first, so a capped or
     # rate-limited run makes progress across successive executions.
@@ -83,6 +93,7 @@ def run(
     pending = sorted(repos.items(), key=age)
     if max_repos is not None:
         pending = pending[:max_repos]
+    pending = picked + pending
 
     for repo_id, (repo, query_id) in pending:
         key = f"app:github:{repo_id}"
@@ -116,7 +127,8 @@ def run(
             old = records.get(key)
             if old:
                 record["provenance"]["discoveredAt"] = old["provenance"]["discoveredAt"]
-                record["provenance"]["discoveryQuery"] = old["provenance"]["discoveryQuery"]
+                if query_id != "manual":
+                    record["provenance"]["discoveryQuery"] = old["provenance"]["discoveryQuery"]
                 if old["latestRelease"] == record["latestRelease"]:
                     record["updatedAt"] = old["updatedAt"]
             problems = record_errors(record)

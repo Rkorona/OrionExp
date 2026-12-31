@@ -11,7 +11,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .config import ConfigError, load_queries
+from .config import ConfigError, load_queries, load_repos
 from .discovery.pipeline import run
 from .providers.github import GitHubClient
 from .publisher.catalog import CatalogError, build_catalog, load_catalog, load_scan_state, write_json
@@ -29,6 +29,7 @@ def _positive(value: str) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="orion-indexer", description=__doc__.splitlines()[0])
     parser.add_argument("--queries", type=Path, default=Path("queries"), help="query file or directory")
+    parser.add_argument("--repos", type=Path, default=Path("repos.txt"), help="hand-picked owner/repo list")
     parser.add_argument("--output", type=Path, default=Path("../dist/catalog/candidates.json"))
     parser.add_argument("--state", type=Path, help="scan state file (default: scan-state.json next to --output)")
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/http"))
@@ -41,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         queries = load_queries(args.queries)
+        manual = load_repos(args.repos)
         previous = load_catalog(args.output)
     except (ConfigError, CatalogError) as exc:
         log.error("%s", exc)
@@ -56,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         client, queries, previous["apps"] if previous else [],
         include_prereleases=args.include_prereleases, max_repos=args.max_repos,
         scan_state=scan_state,
+        manual=manual,
     )
     for error in result.errors:
         log.error("%s", error)

@@ -226,6 +226,12 @@ class GitHubClient:
             page += 1
         return found[:limit]
 
+    def get_repo(self, full_name: str) -> dict:
+        data = self.get_json(f"/repos/{urllib.parse.quote(full_name, safe='/')}")
+        if not isinstance(data, dict) or not isinstance(data.get("id"), int):
+            raise GitHubError(200, "unexpected repository response")
+        return data
+
     def list_releases(self, full_name: str, *, per_page: int = 10) -> list[dict]:
         owner_repo = urllib.parse.quote(full_name, safe="/")
         data = self.get_json(f"/repos/{owner_repo}/releases", {"per_page": per_page})

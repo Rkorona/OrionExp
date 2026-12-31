@@ -100,6 +100,8 @@ def to_app_item(record: dict) -> dict:
         "size": _size(variants[0]["size"]),
         "variants": variants,
     }
+    if "debug_build" in record.get("verification", {}).get("riskFlags", []):
+        item["description"] = ("[Debug build: updates may require reinstalling] " + item["description"]).strip()
     if "license" in record:
         item["license"] = record["license"]
     return item
@@ -113,7 +115,7 @@ def merge(official: list[dict], records: list[dict], *, min_stars: int) -> tuple
     for record in records:
         if _repo_key(record["source"]["repository"]) in known:
             stats["duplicate"] += 1
-        elif record.get("stars", 0) < min_stars:
+        elif record.get("stars", 0) < min_stars and record.get("provenance", {}).get("discoveryQuery") != "manual":
             stats["low_stars"] += 1
         else:
             merged.append(to_app_item(record))

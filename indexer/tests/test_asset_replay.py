@@ -30,7 +30,8 @@ class AssetReplayTest(unittest.TestCase):
         self.assertEqual(dropped, EXPECTED_DROPPED)
 
     def test_rules(self):
-        self.assertEqual(kept("app-debug.apk"), [])
+        self.assertEqual(kept("app-debug.apk"), ["app-debug.apk"])
+        self.assertEqual(kept("app.apk", "app-debug.apk"), ["app.apk"])
         self.assertEqual(kept("tool-alpine3.19-aarch64.apk", "tool-linux-amd64.apk"), [])
         self.assertEqual(kept("player-tv.apk"), ["player-tv.apk"])
         self.assertEqual(kept("player.apk", "player-tv.apk"), ["player.apk"])

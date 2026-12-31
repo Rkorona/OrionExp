@@ -1,6 +1,7 @@
 """Load and strictly validate discovery query files."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -64,3 +65,18 @@ def load_queries(path: Path) -> list[Query]:
             seen.add(query_id)
             queries.append(query)
     return queries
+
+
+def load_repos(path: Path) -> list[str]:
+    """Hand-picked repositories, one owner/repo per line; '#' starts a comment."""
+    if not path.exists():
+        return []
+    repos = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        entry = line.split("#", 1)[0].strip()
+        if not entry:
+            continue
+        if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", entry):
+            raise ConfigError(f"{path}: expected owner/repo, got {entry!r}")
+        repos.append(entry)
+    return repos

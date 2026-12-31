@@ -1,0 +1,2 @@
+# Hand-picked repositories, one owner/repo per line
+Xpropel/Pi-Remote

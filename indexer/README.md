@@ -12,13 +12,13 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/orion-indexer --max-repos 30
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-输出默认写到 `../dist/catalog/candidates.json`。查询定义在 `queries/`。
+输出默认写到 `../dist/catalog/candidates.json`。查询定义在 `queries/`。`repos.txt` 是手动收录清单（每行 `owner/repo`），不受 topic、`--max-repos` 和星数门槛限制。
 
 ## 行为
 
 - 增量合并：只有成功扫描的结果才会更新或删除条目；请求失败时保留旧记录。
 - 优先扫描从未检查或最久未检查的仓库；扫描时间（含没有 APK 的仓库）记录在输出目录的 `scan-state.json`。
-- 排除 debug 包和 Alpine/Linux 的 `.apk`；同一 Release 有手机版时排除 TV/手表版（仅按文件名中的独立词判断）。
+- 有正式包时排除 debug 包（只有 debug 包时保留并标注）；排除 Alpine/Linux 的 `.apk`；同一 Release 有手机版时排除 TV/手表版（仅按文件名中的独立词判断）。
 - ETag 缓存；限流等待超过 `--max-wait` 时停止本轮。
 - 输出为原子写入，带内容 SHA-256（`sources`/`apps`/`modules` 的规范化 JSON）。
 - 旧目录损坏时拒绝运行，不会覆盖。

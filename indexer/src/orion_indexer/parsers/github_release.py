@@ -20,9 +20,10 @@ def _token(pattern: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])")
 
 
+# Dropped when anything else exists: debug builds. See select_release.
+_DEBUG = _token(r"debug")
 # Never offered. Bare "linux"/"alpine" may be part of an app name, so require a version or arch.
 _EXCLUDED = (
-    _token(r"debug"),
     _token(r"(?:alpine|linux)[-_]?(?:3\.\d+|aarch64|arm64|armv7|armhf|x86_64|amd64)"),
 )
 # Dropped only when the release also has a phone build, so TV/watch-only apps remain.
@@ -74,7 +75,12 @@ def parse_asset(raw: dict) -> dict | None:
 def filter_assets(assets: list[dict]) -> list[dict]:
     usable = [a for a in assets if not any(p.search(a["name"].lower()) for p in _EXCLUDED)]
     phone = [a for a in usable if not _OTHER_DEVICE.search(a["name"].lower())]
-    return phone or usable
+    usable = phone or usable
+    return [a for a in usable if not is_debug(a["name"])] or usable
+
+
+def is_debug(name: str) -> bool:
+    return bool(_DEBUG.search(name.lower()))
 
 
 def version_from_tag(tag: str) -> str:
@@ -90,12 +96,17 @@ def select_release(releases: list[dict], *, include_prereleases: bool) -> tuple[
         and isinstance(r.get("tag_name"), str) and r["tag_name"]
         and isinstance(r.get("published_at"), str)
     ]
+    fallback = None  # newest debug-only release, used if no release has a regular build
     for release in sorted(usable, key=lambda r: r["published_at"], reverse=True):
         parsed = [a for raw in release.get("assets") or [] if isinstance(raw, dict) and (a := parse_asset(raw))]
         assets = filter_assets(parsed)
-        if assets:
-            return release, sorted(assets, key=lambda a: a["name"])
-    return None
+        if not assets:
+            continue
+        found = release, sorted(assets, key=lambda a: a["name"])
+        if not all(is_debug(a["name"]) for a in assets):
+            return found
+        fallback = fallback or found
+    return fallback
 
 
 def build_record(repo: dict, release: dict, assets: list[dict], *, query_id: str, now: str) -> dict:
@@ -126,7 +137,7 @@ def build_record(repo: dict, release: dict, assets: list[dict], *, query_id: str
             "packageMetadataParsed": False,
             "signerSha256": None,
             "lastCheckedAt": now,
-            "riskFlags": [],
+            "riskFlags": ["debug_build"] if all(is_debug(a["name"]) for a in assets) else [],
         },
         "provenance": {
             "discoveryQuery": query_id,

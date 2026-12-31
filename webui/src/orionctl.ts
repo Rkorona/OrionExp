@@ -96,3 +96,41 @@ export function download(appId: string, assetId: string) {
   if (!ID.test(appId) || !ID.test(assetId)) return Promise.reject(new Error("无效的条目 ID"));
   return call<Downloaded>(`download ${appId} ${assetId}`);
 }
+
+export interface CatalogModule {
+  id: string;
+  name: string;
+  version: string;
+  author: string;
+  description: string;
+  repository: string;
+  stars: number;
+  asset: { size: number };
+}
+
+export interface ModuleReview {
+  id: string;
+  sha256: string;
+  size: number;
+  inspection: {
+    installScripts: string[];
+    systemFileCount: number;
+    systemFiles: string[];
+    sepolicyChanges: boolean;
+    earlyBootInjection: boolean;
+    usesZygisk: boolean;
+  };
+}
+
+const moduleId = (id: string) =>
+  MODULE_ID.test(id) && !id.includes("..") ? Promise.resolve(id) : Promise.reject(new Error("无效的模块 ID"));
+
+export const moduleSync = () => call<{ moduleCount: number }>("module-sync");
+export const moduleSearch = (query: string) =>
+  call<{ total: number; items: CatalogModule[] }>(`module-search --hex '${hex(query)}'`);
+export const modulePrepare = (id: string) => moduleId(id).then((v) => call<ModuleReview>(`module-prepare ${v}`));
+export const moduleInstall = (id: string, sha256: string) =>
+  moduleId(id).then((v) => {
+    if (!/^[0-9a-f]{64}$/.test(sha256)) throw new Error("无效的哈希");
+    return call<{ output: string }>(`module-install ${v} ${sha256}`);
+  });

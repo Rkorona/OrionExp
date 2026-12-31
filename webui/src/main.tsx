@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import * as ctl from "./orionctl";
+import { ModuleStore } from "./ModuleStore";
 import "./style.css";
 
 const size = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -115,6 +116,8 @@ function App() {
           ))}
         </article>
       ))}
+
+      <ModuleStore busy={!!busy} run={run} />
 
       <section>
         <button disabled={!!busy} onClick={loadModules}>已安装模块</button>

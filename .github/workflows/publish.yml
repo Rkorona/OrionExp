@@ -47,6 +47,13 @@ jobs:
           code=0
           orion-indexer --output ../site/catalog/candidates.json --max-repos "$MAX_REPOS" --max-wait 300 || code=$?
           [ "$code" = 0 ] || [ "$code" = 3 ]
+      - name: Index modules
+        working-directory: indexer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        # A failure keeps the previous modules.json and must not block the app catalog.
+        continue-on-error: true
+        run: python -m orion_indexer.discovery.modules --output ../site/catalog/modules.json
       - name: Aggregate
         working-directory: indexer
         env:

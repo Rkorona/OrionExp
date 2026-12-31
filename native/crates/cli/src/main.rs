@@ -2,6 +2,7 @@ mod catalog;
 mod diagnostics;
 mod download;
 mod modules;
+mod store;
 
 use serde_json::{json, Value};
 use std::{
@@ -13,7 +14,7 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-const USAGE: &str = "usage: orionctl <diagnostics|version|status|sync|search [--hex] QUERY|download APP_ID ASSET_ID|modules|module-<disable|enable|remove|rollback> ID|logs|clean>";
+const USAGE: &str = "usage: orionctl <diagnostics|version|status|sync|search [--hex] QUERY|download APP_ID ASSET_ID|modules|module-<sync|search --hex QUERY|prepare ID|install ID SHA256>|module-<disable|enable|remove|rollback> ID|logs|clean>";
 const LOG_LIMIT: u64 = 64 * 1024;
 
 /// The environment overrides exist for testing without root.
@@ -49,6 +50,35 @@ fn sync(data: &PathBuf) -> Result<Value, String> {
         return Err("catalog is too large".into());
     }
     catalog::store(data, &bytes)
+}
+
+fn module_sync(data: &PathBuf) -> Result<Value, String> {
+    let response = agent().get(store::URL).call().map_err(network_error)?;
+    let mut bytes = Vec::new();
+    response
+        .into_reader()
+        .take(catalog::MAX_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|e| format!("network error: {e}"))?;
+    if bytes.len() as u64 > catalog::MAX_BYTES {
+        return Err("module catalog is too large".into());
+    }
+    store::store(data, &bytes)
+}
+
+fn module_prepare(data: &PathBuf, id: &str) -> Result<Value, String> {
+    let asset = store::asset(&store::load(data)?, id)?;
+    let saved = download::save(&store::cache(data), &asset, |offset| {
+        let mut request = agent().get(&asset.url);
+        if offset > 0 {
+            request = request.set("Range", &format!("bytes={offset}-"));
+        }
+        let response = request.call().map_err(network_error)?;
+        let resumed = response.status() == 206;
+        Ok((response.into_reader(), resumed))
+    })?;
+    let inspection = store::inspect(&store::cache(data).join(&asset.name), id)?;
+    Ok(json!({"id": id, "sha256": saved["sha256"], "size": saved["size"], "inspection": inspection}))
 }
 
 fn download(data: &PathBuf, app_id: &str, asset_id: &str) -> Result<Value, String> {
@@ -103,6 +133,14 @@ fn run(args: &[&str]) -> Option<Result<Value, String>> {
         }
         ["download", app_id, asset_id] => download(&data, app_id, asset_id),
         ["modules"] => Ok(modules::list(&modules_dir)),
+        ["module-sync"] => module_sync(&data),
+        ["module-search", "--hex", query] => {
+            unhex(query).and_then(|q| Ok(store::search(&store::load(&data)?, &q, 30)))
+        }
+        ["module-prepare", id] => module_prepare(&data, id),
+        ["module-install", id, sha256] => {
+            store::install(&data, id, sha256, &dir("ORIONCTL_KSUD", "/data/adb/ksud"))
+        }
         ["module-disable", id] => modules::set_state(&modules_dir, id, "disable"),
         ["module-enable", id] => modules::set_state(&modules_dir, id, "enable"),
         ["module-remove", id] => modules::set_state(&modules_dir, id, "remove"),
@@ -112,16 +150,17 @@ fn run(args: &[&str]) -> Option<Result<Value, String>> {
                 .lines().rev().take(100).collect::<Vec<_>>(),
         })),
         ["clean"] => {
-            for name in ["catalog.json", "catalog.json.part", "orionctl.log", "orionctl.log.1"] {
+            for name in ["catalog.json", "catalog.json.part", "modules.json", "modules.json.part", "orionctl.log", "orionctl.log.1"] {
                 let _ = fs::remove_file(data.join(name));
             }
+            let _ = fs::remove_dir_all(store::cache(&data));
             return Some(Ok(json!({"cleaned": true})));
         }
         _ => return None,
     };
     if matches!(
         args[0],
-        "sync" | "download" | "module-disable" | "module-enable" | "module-remove" | "module-rollback"
+        "sync" | "download" | "module-sync" | "module-prepare" | "module-install" | "module-disable" | "module-enable" | "module-remove" | "module-rollback"
     ) {
         let outcome = result.as_ref().err().map_or("ok", String::as_str);
         log(&data, &format!("{} {outcome}", args.join(" ")));

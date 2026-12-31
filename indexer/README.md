@@ -1,6 +1,6 @@
 # Cloud Indexer
 
-GitHub Repository Search → Releases → 候选目录 JSON。当前只支持 GitHub 来源和 Android 应用，索引不宣称完整收录。
+GitHub Repository Search → Releases → 候选目录 JSON。扫描只支持 GitHub 来源和 Android 应用（F-Droid 兼容源在聚合阶段接入），索引不宣称完整收录。
 
 ## 使用
 
@@ -38,6 +38,10 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。ReVanced 类补丁项目不追加（上游数据许可限制）。扩展条目的 `packageName` 和版本号用 HTTP Range 从 APK 清单读取（`--max-apk`），按包名与官方去重；解析失败的条目没有包名。
 
 发布前检查官方数据的关键字段（覆盖率和类型），不符合时退出码 `2`、不写任何文件，线上保留上一版。被去重跳过的条目记录在 `dedupe-report.json`（仓库、包名、原因、匹配到的条目 id）。
+
+### F-Droid 兼容源
+
+`orion-aggregate --fdroid izzy --fdroid fdroid` 读取 `index-v2.json`，按组合额外生成 `apps-izzy.json`、`apps-fdroid.json`、`apps-izzy-fdroid.json` 及各自的 `-nodebug` 版本，`apps.json` 不含这些源。只收近一年更新过的应用的最新版本，按包名和源码仓库去重。任一索引读取失败时整次聚合不写文件。尚未校验仓库签名。
 
 ## 自动发布
 

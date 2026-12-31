@@ -4,7 +4,7 @@ Orion Store 的第三方非官方扩展：扩展应用目录、KernelSU 模块�
 
 ## 组件
 
-- **Core**（KernelSU 模块，仅 arm64）：WebUI 中同步目录、搜索、下载、管理模块和查看日志。
+- **Core**（KernelSU 模块，仅 arm64）：WebUI 中同步目录、搜索、下载、浏览线上模块目录并在检查后安装、管理模块和查看日志。
 - **Bridge**（LSPosed 模块，可选）：让 Orion 读取扩展目录；无法识别目录地址时不改动。
 - **可选源**：Bridge 中可分别开启 IzzyOnDroid 和 F-Droid（默认关闭），只提供近一年更新过的应用的最新版本。
 - **Catalog**：每日由 GitHub Actions 生成。扩展条目为自动发现，未经 Orion 审核。

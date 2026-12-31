@@ -37,6 +37,7 @@ android {
 
 dependencies {
     compileOnly(libs.libxposed.api)
+    testImplementation("junit:junit:4.13.2")
     implementation(libs.libxposed.service)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

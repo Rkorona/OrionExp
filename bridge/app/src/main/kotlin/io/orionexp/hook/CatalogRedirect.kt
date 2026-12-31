@@ -7,7 +7,7 @@ package io.orionexp.hook
  * docs/12-orion-3.5.9-profile.md. Orion falls back to the next mirror pair if ours fails.
  */
 internal object CatalogRedirect {
-    private const val VERSION_CODE = 60L
+    const val VERSION_CODE = 60L
     private const val URL_HOLDER = "o01"
     private const val APPS_LIST_FIELD = "b"
     private const val OFFICIAL =
@@ -15,12 +15,18 @@ internal object CatalogRedirect {
     private const val EXPANSION = "https://rkorona.github.io/OrionExp/apps.json"
 
     /** Returns a short status for the log. Changes nothing unless every check matches. */
-    fun apply(classLoader: ClassLoader, versionCode: Long): String {
+    fun apply(classLoader: ClassLoader, versionCode: Long): String =
+        redirect(versionCode) {
+            val field = Class.forName(URL_HOLDER, true, classLoader).getDeclaredField(APPS_LIST_FIELD)
+            field.isAccessible = true
+            field.get(null)
+        }
+
+    /** [mirrors] is only read on a supported build, so obfuscated names are never touched elsewhere. */
+    fun redirect(versionCode: Long, mirrors: () -> Any?): String {
         if (versionCode != VERSION_CODE) return "skipped: unsupported versionCode $versionCode"
-        val field = Class.forName(URL_HOLDER, true, classLoader).getDeclaredField(APPS_LIST_FIELD)
-        field.isAccessible = true
         @Suppress("UNCHECKED_CAST")
-        val urls = field.get(null) as? MutableList<Any?> ?: return "skipped: field is not a list"
+        val urls = mirrors() as? MutableList<Any?> ?: return "skipped: field is not a list"
         if (urls.size != 4 || urls[0] != OFFICIAL) return "skipped: unexpected list content"
         urls[0] = EXPANSION
         return "applied"

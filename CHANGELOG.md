@@ -5,7 +5,7 @@
 - libxposed API 102 模块入口、静态作用域 `com.orion.store`、只读探针与停用开关。
 - 构建：Gradle 9.9.3，compileSdk 37.1。
 - 实机验证：LSPosed 2.2.3（7982）/ API 102 加载正常，探针读到 Orion 3.5.9（60），Orion 启动正常。
-- 待验证：停用开关。
+- 实机验证：关闭开关后不安装 Hook（仅记录 disabled），Orion 启动正常。
 - 未实现：跨启动异常熔断。
 
 ## 0.1.0 — 第一阶段（2026-12-31）

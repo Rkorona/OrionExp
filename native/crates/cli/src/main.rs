@@ -1,6 +1,7 @@
 mod catalog;
 mod diagnostics;
 mod download;
+mod modules;
 
 use serde_json::{json, Value};
 use std::{
@@ -12,7 +13,7 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-const USAGE: &str = "usage: orionctl <diagnostics|version|status|sync|search [--hex] QUERY|download APP_ID ASSET_ID|logs|clean>";
+const USAGE: &str = "usage: orionctl <diagnostics|version|status|sync|search [--hex] QUERY|download APP_ID ASSET_ID|modules|module-<disable|enable|remove|rollback> ID|logs|clean>";
 const LOG_LIMIT: u64 = 64 * 1024;
 
 /// The environment overrides exist for testing without root.
@@ -86,6 +87,7 @@ fn log(data: &PathBuf, line: &str) {
 
 fn run(args: &[&str]) -> Option<Result<Value, String>> {
     let data = dir("ORIONCTL_DATA", "/data/adb/orion_expansion");
+    let modules_dir = dir("ORIONCTL_MODULES", "/data/adb/modules");
     if let Err(error) = fs::create_dir_all(&data) {
         return Some(Err(format!("cannot open data directory: {}", error.kind())));
     }
@@ -100,6 +102,11 @@ fn run(args: &[&str]) -> Option<Result<Value, String>> {
             unhex(query).and_then(|q| Ok(catalog::search(&catalog::load(&data)?, &q, 30)))
         }
         ["download", app_id, asset_id] => download(&data, app_id, asset_id),
+        ["modules"] => Ok(modules::list(&modules_dir)),
+        ["module-disable", id] => modules::set_state(&modules_dir, id, "disable"),
+        ["module-enable", id] => modules::set_state(&modules_dir, id, "enable"),
+        ["module-remove", id] => modules::set_state(&modules_dir, id, "remove"),
+        ["module-rollback", id] => modules::set_state(&modules_dir, id, "rollback"),
         ["logs"] => Ok(json!({
             "lines": fs::read_to_string(data.join("orionctl.log")).unwrap_or_default()
                 .lines().rev().take(100).collect::<Vec<_>>(),
@@ -112,7 +119,10 @@ fn run(args: &[&str]) -> Option<Result<Value, String>> {
         }
         _ => return None,
     };
-    if matches!(args[0], "sync" | "download") {
+    if matches!(
+        args[0],
+        "sync" | "download" | "module-disable" | "module-enable" | "module-remove" | "module-rollback"
+    ) {
         let outcome = result.as_ref().err().map_or("ok", String::as_str);
         log(&data, &format!("{} {outcome}", args.join(" ")));
     }

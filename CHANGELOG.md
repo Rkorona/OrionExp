@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- 目录新增 IzzyOnDroid 和 F-Droid 两个可选源，在 Bridge 中分别开关（默认关闭），重启 Orion 后生效。
+- 新源应用只提供最新版本，不支持选择历史版本。
+
 ## 1.1.0
 
 - Bridge 改用 DexKit 按内容定位 Orion 的目录地址，不再绑定 3.5.9；匹配结果不唯一时不改动。

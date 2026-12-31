@@ -1,13 +1,13 @@
 # 项目状态
 
-当前版本 v1.0.0 已发布（2027-01-01），实机使用正常。里程碑状态与遗留项见 [开发路线](docs/10-roadmap.md)。发版用 `scripts/publish.sh`。
+当前版本 v1.1.0 已发布（2027-01-01），实机使用正常。里程碑状态与遗留项见 [开发路线](docs/10-roadmap.md)。发版用 `scripts/publish.sh`。
 
 ## 组件状态
 
 | 组件 | 目录 | 当前状态 |
 |---|---|---|
-| Bridge | `bridge/` | Modern Xposed 入口、目录地址重定向、单测与实机回归（含失败回退）已完成（仅支持 Orion 3.5.9） |
-| KernelSU Core | `core/module/` | 模块 `v1.0.0` 与打包脚本已实现（含 `webroot/`），实机刷入、诊断、WebUI 与模块管理全链路已验证；无守护服务 |
+| Bridge | `bridge/` | Modern Xposed 入口、目录地址重定向、单测与实机回归（含失败回退）已完成（DexKit 按内容定位目录地址；实机环境见 README） |
+| KernelSU Core | `core/module/` | 模块 `v1.1.0` 与打包脚本已实现（含 `webroot/`），实机刷入、诊断、WebUI 与模块管理全链路已验证；无守护服务 |
 | WebUI | `webui/` | React/Vite/TypeScript 工程已接入 `kernelsu` API，实机同步、搜索、下载、模块管理、诊断、日志已验证 |
 | Native | `native/` | `orionctl`（含 `modules` 与 `module-*` 标记管理）已实现，单测通过，ARM64 已编译验证 |
 | Indexer | `indexer/` | GitHub 链路、Orion 聚合器、Magisk v1/v2 适配、KernelSU/APatch 规范化与只读模块 ZIP 解析已完成，单测通过 |

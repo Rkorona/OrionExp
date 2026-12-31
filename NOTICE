@@ -3,3 +3,10 @@ Orion Expansion is an independent third-party project concept and is not affilia
 Names and links to upstream projects are used for identification and technical interoperability only. Their trademarks, software, data, icons, and documentation remain the property of their respective owners and are subject to their own licenses and terms.
 
 Before redistributing or transforming Orion Store / Orion-Data code or catalog data, review the current upstream license and NOTICE files and preserve all required attribution and license notices.
+
+Orion Expansion is licensed under GPL-3.0 (see LICENSE).
+
+The published catalog is a modified version of Orion-Data.
+Copyright (C) 2025-2026 RookieEnough (RookieZ), GPL-3.0.
+https://github.com/RookieEnough/Orion-Store
+https://github.com/RookieEnough/Orion-Data

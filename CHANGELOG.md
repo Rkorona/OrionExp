@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0（待发布）
+
+- 首个正式版本：Core 1.0.0、Bridge 1.0.0（仅支持 Orion 3.5.9）。
+- 扩展目录提取应用图标和截图，扩大 Android 项目搜索范围。
+- 新增 `apps-nodebug.json` 与 Bridge 设置界面（隐藏调试版、自定义地址、详细日志）。
+- 聚合器不再追加 ReVanced 类补丁项目。
+- 新增 GPL-3.0 许可、签名发布脚本、SHA-256 校验和与 CI。
+
 ## Unreleased — M6 Root 模块目录（已完成基础闭环）
 
 - Indexer 新增只读模块 ZIP 解析器（`module.prop`、SHA-256、安装/启动脚本、`system/` 覆盖、`sepolicy.rule`、`initrc/`/`preinit/`、`zygisk/`、ELF、Zip Slip 防护）与兼容性评估（`requiresUserConfirmation: true`）。

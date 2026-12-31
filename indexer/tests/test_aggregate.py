@@ -30,12 +30,16 @@ class MergeTest(unittest.TestCase):
     def test_merge(self):
         official = [{"id": "x", "repoUrl": "https://github.com/Own/App"}]
         apps, stats = merge(official, [record(1, "own/app", 99), record(2, "o/low", 1), record(3, "o/new", 9)], min_stars=5)
-        self.assertEqual(stats, {"official": 1, "added": 1, "duplicate": 1, "low_stars": 1})
+        self.assertEqual(stats, {"official": 1, "added": 1, "duplicate": 1, "low_stars": 1, "restricted": 0})
         self.assertIs(apps[0], official[0])
         item = apps[1]
         self.assertEqual((item["id"], item["githubRepo"], item["size"]), ("oe-gh-3", "o/new", "1.0 MB"))
         self.assertEqual([v["arch"] for v in item["variants"]], ["ARMv8a", "x86"])
         self.assertTrue(item["downloadUrl"].endswith("a-arm64.apk"))
+
+    def test_patching_projects_are_not_added(self):
+        apps, stats = merge([], [record(1, "o/revanced-manager", 99)], min_stars=5)
+        self.assertEqual((apps, stats["restricted"]), ([], 1))
 
     def test_dedupe_report(self):
         official = load("official-apps.json")

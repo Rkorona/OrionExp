@@ -1,6 +1,6 @@
 # 工程骨架状态说明
 
-第一阶段（Indexer、聚合器、KernelSU 模块骨架与诊断）、M3（Core MVP 与独立 WebUI）、M5（Bridge 目录重定向及实机回归）与 M6（Root 模块解析、适配器与本机管理）已完成。可安装 ZIP 由 `core/build.sh` 生成。
+第一阶段（Indexer、聚合器、KernelSU 模块骨架与诊断）、M3（Core MVP 与独立 WebUI）、M5（Bridge 目录重定向及实机回归）与 M6（Root 模块解析、适配器与本机管理）已完成。M7（稳定发布）进行中：1.0.0 发布产物可由 `scripts/release.sh` 生成，实机回归与公开发布待完成。可安装 ZIP 由 `core/build.sh` 生成。
 
 ## 组件状态
 

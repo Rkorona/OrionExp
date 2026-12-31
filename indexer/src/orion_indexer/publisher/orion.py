@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -150,20 +151,27 @@ def to_app_item(record: dict) -> dict:
     return item
 
 
+# Orion-Data License 3.1 forbids combining its data with ReVanced-style patching projects.
+_PATCHER = re.compile(r"revanced|morphe|lspatch|\brvx\b", re.IGNORECASE)
+
+
 def merge(official: list[dict], records: list[dict], *, min_stars: int,
           skipped: list[dict] | None = None) -> tuple[list[dict], dict[str, int]]:
     """Official entries stay untouched and first; ours are only appended."""
     # Both maps point at the id of the entry that claimed the repository or package.
     known = {key: app.get("id") for app in official for field in ("githubRepo", "repoUrl")
              if (key := _repo_key(app.get(field)))}
-    stats = {"official": len(official), "added": 0, "duplicate": 0, "low_stars": 0}
+    stats = {"official": len(official), "added": 0, "duplicate": 0, "low_stars": 0, "restricted": 0}
     packages = {app["packageName"]: app.get("id") for app in official if app.get("packageName")}
     merged = list(official)
     # Most starred first, so it wins when several repositories ship the same package.
     for record in sorted(records, key=lambda r: -r.get("stars", 0)):
         package = record.get("apk", {}).get("packageName")
         repo = _repo_key(record["source"]["repository"])
-        if repo in known or package in packages:
+        text = " ".join(str(v) for v in (record.get("name"), record.get("description"), repo, package))
+        if _PATCHER.search(text):
+            stats["restricted"] += 1
+        elif repo in known or package in packages:
             stats["duplicate"] += 1
             if skipped is not None:
                 by_repo = repo in known

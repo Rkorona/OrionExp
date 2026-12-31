@@ -10,12 +10,13 @@ import json
 import logging
 import os
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from ..parsers.module_zip import ModuleZipError, inspect_module_zip
 from ..providers.github import GitHubClient, GitHubError, RateLimitExceeded
 from ..publisher.catalog import write_json
+from ..publisher.orion import _PATCHER
 
 log = logging.getLogger("orion_modules")
 
@@ -25,6 +26,14 @@ QUERIES = (
 )
 MAX_ZIP = 64 * 1024 * 1024
 _HOST = "https://github.com/"
+MAX_AGE = timedelta(days=730)
+
+
+def allowed(entry: dict, now: datetime) -> bool:
+    """Drop stale modules and patching projects (Orion-Data License 3.1)."""
+    text = " ".join(str(entry.get(k)) for k in ("id", "name", "description", "repository"))
+    published = datetime.fromisoformat(entry["publishedAt"].replace("Z", "+00:00"))
+    return not _PATCHER.search(text) and now - published <= MAX_AGE
 
 
 def digest(modules: list[dict]) -> str:
@@ -104,7 +113,7 @@ def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
         except (GitHubError, ModuleZipError, OSError, KeyError) as exc:
             log.warning("%s: %s", name, exc)
             entry = old.get(name)  # keep the last good record
-        if entry:
+        if entry and allowed(entry, datetime.now(timezone.utc)):
             entries.append(entry)
 
     # One entry per module id; the most starred repository wins.

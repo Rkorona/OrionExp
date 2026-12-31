@@ -1,8 +1,9 @@
 import io
 import unittest
 import zipfile
+from datetime import datetime, timezone
 
-from orion_indexer.discovery.modules import build_entry, pick_asset
+from orion_indexer.discovery.modules import allowed, build_entry, pick_asset
 
 REPO = {"name": "m", "full_name": "o/m", "stargazers_count": 9}
 RELEASE = {"tag_name": "v1", "published_at": "2026-12-01T00:00:00Z"}
@@ -27,6 +28,13 @@ class ModuleCatalogTest(unittest.TestCase):
     def test_rejects_non_modules_and_traversal(self):
         for files in ({"a.txt": ""}, {"module.prop": "id=a\n", "../x": ""}):
             self.assertIsNone(build_entry(REPO, RELEASE, ASSET, archive(files)))
+
+    def test_filters_patchers_and_stale(self):
+        now = datetime(2027, 1, 1, tzinfo=timezone.utc)
+        entry = {"id": "a", "name": "Demo", "publishedAt": "2026-01-01T00:00:00Z"}
+        self.assertTrue(allowed(entry, now))
+        self.assertFalse(allowed({**entry, "name": "YouTube ReVanced"}, now))
+        self.assertFalse(allowed({**entry, "publishedAt": "2020-01-01T00:00:00Z"}, now))
 
     def test_picks_release_zip(self):
         zips = [{"name": n, "size": 1, "browser_download_url": "https://github.com/" + n}

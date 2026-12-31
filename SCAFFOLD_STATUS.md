@@ -1,0 +1,16 @@
+# 工程骨架状态说明
+
+本包包含 Orion Expansion 的设计文档、目录骨架和组件接入说明，不是已实现的软件，也不包含可安装 ZIP / APK。
+
+## 组件状态
+
+| 组件 | 目录 | 当前状态 |
+|---|---|---|
+| Bridge | `bridge/` | 等待放入 Android Studio 生成的 Gradle 项目；尚未实现 Xposed 入口和 Hook |
+| KernelSU Core | `core/module/` | 目录占位；尚未实现安装脚本、守护服务和模块包 |
+| WebUI | `webui/` | 目录占位；尚未生成 React/Vite 工程 |
+| Native | `native/` | 目录占位；尚未实现 Rust crate |
+| Indexer | `indexer/` | 目录占位；尚未实现 Python 包和 Actions 工作流 |
+| Adapters | `adapters/` | 上游适配器目录占位 |
+
+不要把本目录占位误认为已经可编译的模块。每个组件会在对应里程碑实现并通过测试后，才标记为可用。

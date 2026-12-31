@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "module:github:example/kernel-module",
+  "moduleId": "example_kernel_module",
+  "name": "Example Kernel Module",
+  "description": "An example root module.",
+  "framework": ["kernelsu", "magisk"],
+  "source": {
+    "sourceId": "github:example/kernel-module",
+    "provider": "github",
+    "repository": "example/kernel-module",
+    "repositoryUrl": "https://github.com/example/kernel-module",
+    "releaseUrl": "https://github.com/example/kernel-module/releases"
+  },
+  "latestRelease": {
+    "tag": "v0.4.0",
+    "version": "0.4.0",
+    "publishedAt": "2026-12-15T09:00:00Z",
+    "assets": [
+      {
+        "name": "example-module-v0.4.0.zip",
+        "url": "https://github.com/example/kernel-module/releases/download/v0.4.0/example-module-v0.4.0.zip",
+        "format": "module_zip",
+        "size": 234567,
+        "sha256": null
+      }
+    ]
+  },
+  "requirements": {
+    "minimumKernelSuVersion": null,
+    "minimumKernelUapi": null,
+    "requiresZygisk": false,
+    "requiresMetamodule": false,
+    "supportedAndroidApi": [],
+    "supportedAbis": ["arm64-v8a"]
+  },
+  "inspection": {
+    "modulePropParsed": false,
+    "installScripts": [],
+    "systemOverlayPaths": [],
+    "sepolicyChanges": false,
+    "riskFlags": ["not_yet_inspected"]
+  },
+  "provenance": {
+    "discoveredAt": "2026-12-20T00:00:00Z",
+    "attribution": "Upstream project: example/kernel-module"
+  }
+}

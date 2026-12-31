@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "app:github:123456789:com.example.reader",
+  "name": "Example Reader",
+  "description": "An example Android application.",
+  "kind": "android_app",
+  "packageName": "com.example.reader",
+  "license": "Apache-2.0",
+  "source": {
+    "sourceId": "github:example/reader",
+    "provider": "github",
+    "repository": "example/reader",
+    "repositoryUrl": "https://github.com/example/reader",
+    "releaseUrl": "https://github.com/example/reader/releases"
+  },
+  "latestRelease": {
+    "tag": "v1.2.0",
+    "version": "1.2.0",
+    "publishedAt": "2026-12-01T12:00:00Z",
+    "prerelease": false,
+    "assets": [
+      {
+        "id": "asset:github:1234567890",
+        "name": "reader-arm64-v8a.apk",
+        "url": "https://github.com/example/reader/releases/download/v1.2.0/reader-arm64-v8a.apk",
+        "format": "apk",
+        "size": 12345678,
+        "abis": ["arm64-v8a"],
+        "sha256": null,
+        "verification": "pending"
+      }
+    ]
+  },
+  "verification": {
+    "level": "parsed",
+    "packageMetadataParsed": false,
+    "signerSha256": null,
+    "lastCheckedAt": "2026-12-31T00:00:00Z",
+    "riskFlags": []
+  },
+  "provenance": {
+    "discoveryQuery": "android applications topic search",
+    "discoveredAt": "2026-12-30T00:00:00Z",
+    "attribution": "Upstream project: example/reader"
+  }
+}

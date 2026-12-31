@@ -16,7 +16,6 @@ from pathlib import Path
 from ..parsers.module_zip import ModuleZipError, inspect_module_zip
 from ..providers.github import GitHubClient, GitHubError, RateLimitExceeded
 from ..publisher.catalog import write_json
-from ..publisher.orion import _PATCHER
 
 log = logging.getLogger("orion_modules")
 
@@ -30,10 +29,9 @@ MAX_AGE = timedelta(days=730)
 
 
 def allowed(entry: dict, now: datetime) -> bool:
-    """Drop stale modules and patching projects (Orion-Data License 3.1)."""
-    text = " ".join(str(entry.get(k)) for k in ("id", "name", "description", "repository"))
+    """Drop modules without a release in the last two years."""
     published = datetime.fromisoformat(entry["publishedAt"].replace("Z", "+00:00"))
-    return not _PATCHER.search(text) and now - published <= MAX_AGE
+    return now - published <= MAX_AGE
 
 
 def digest(modules: list[dict]) -> str:

@@ -35,7 +35,7 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 .venv/bin/orion-aggregate --base-url https://<托管目录>
 ```
 
-读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。ReVanced 类补丁项目不追加（上游数据许可限制）。扩展条目的 `packageName` 和版本号用 HTTP Range 从 APK 清单读取（`--max-apk`），按包名与官方去重；解析失败的条目没有包名。
+读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。扩展条目的 `packageName` 和版本号用 HTTP Range 从 APK 清单读取（`--max-apk`），按包名与官方去重；解析失败的条目没有包名。
 
 发布前检查官方数据的关键字段（覆盖率和类型），不符合时退出码 `2`、不写任何文件，线上保留上一版。被去重跳过的条目记录在 `dedupe-report.json`（仓库、包名、原因、匹配到的条目 id）。
 
@@ -45,7 +45,7 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 
 ### 模块目录
 
-`python -m orion_indexer.discovery.modules` 按 topic 和 `module-repos.txt` 找 GitHub 仓库，下载最新正式版 ZIP（上限 64 MB），只读解析后写 `modules.json`（含 SHA-256）。排除补丁类项目、两年未发版的项目和无法解析的 ZIP，不执行任何脚本。
+`python -m orion_indexer.discovery.modules` 按 topic 和 `module-repos.txt` 找 GitHub 仓库，下载最新正式版 ZIP（上限 64 MB），只读解析后写 `modules.json`（含 SHA-256）。排除两年未发版的项目和无法解析的 ZIP，不执行任何脚本。
 
 ## 自动发布
 

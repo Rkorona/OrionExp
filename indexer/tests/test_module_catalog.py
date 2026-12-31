@@ -29,11 +29,10 @@ class ModuleCatalogTest(unittest.TestCase):
         for files in ({"a.txt": ""}, {"module.prop": "id=a\n", "../x": ""}):
             self.assertIsNone(build_entry(REPO, RELEASE, ASSET, archive(files)))
 
-    def test_filters_patchers_and_stale(self):
+    def test_filters_stale(self):
         now = datetime(2027, 1, 1, tzinfo=timezone.utc)
         entry = {"id": "a", "name": "Demo", "publishedAt": "2026-01-01T00:00:00Z"}
         self.assertTrue(allowed(entry, now))
-        self.assertFalse(allowed({**entry, "name": "YouTube ReVanced"}, now))
         self.assertFalse(allowed({**entry, "publishedAt": "2020-01-01T00:00:00Z"}, now))
 
     def test_picks_release_zip(self):

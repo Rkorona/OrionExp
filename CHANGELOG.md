@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 应用目录和模块目录不再过滤 ReVanced/Morphe 类补丁项目。
+
 ## 1.3.0
 
 - Core 新增线上模块目录：同步、搜索、下载校验，查看脚本与系统改动后确认安装。

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — M6 Root 模块目录（已完成基础闭环）
+
+- Indexer 新增只读模块 ZIP 解析器（`module.prop`、SHA-256、安装/启动脚本、`system/` 覆盖、`sepolicy.rule`、`initrc/`/`preinit/`、`zygisk/`、ELF、Zip Slip 防护）与兼容性评估（`requiresUserConfirmation: true`）。
+- Indexer 新增 Magisk Alt Repo JSON v1/v2 适配器、KernelSU/APatch 模块规范化及 `moduleId` 冲突检测（标记 `source_conflict`）；`indexer` 全量单测 31/31 通过。
+- `orionctl` 新增 `modules` 与 `module-disable` / `module-enable` / `module-remove` / `module-rollback`（基于标准 `disable`/`remove` 标记文件，不执行脚本、不改 `/system`、可回滚、记录日志）；`orionctl` 单测 10/10 通过。
+- WebUI 新增已安装模块列表与二次确认的停用/启用/卸载/回滚入口，模块升级至 `v0.3.0`（`versionCode=3`）。
+- 实机验证（SM-S9380，Android 17 / API 37，KernelSU `samsung-v2.2`）：模块列表读取、停用/卸载标记切换、回滚恢复与日志记录均正常。
+- 后续扩展项：接入线上公共 `modules.json` 定时发布与 WebUI 远程模块 ZIP 下载前预检。
+
 ## Unreleased — M3 KernelSU Core MVP（已完成）
 
 - `orionctl` 新增 `status`、`sync`、`search [--hex]`、`download`（断点续传 + SHA-256 校验）、`logs`、`clean`；`cargo test` 8/8 通过。

@@ -15,9 +15,25 @@ from urllib.parse import urljoin, urlparse
 
 log = logging.getLogger(__name__)
 
-MAX_SCREENSHOTS = 6
+MAX_SCREENSHOTS = 8
 MAX_README_BYTES = 512 * 1024
 USER_AGENT = "orion-indexer/0.1"
+
+# Ordered icon paths aligned with Orion-Store's official submission detector.
+ICON_PATHS = (
+    "fastlane/metadata/android/en-US/images/icon.png",
+    "metadata/en-US/images/icon.png",
+    "fastlane/metadata/android/en-GB/images/icon.png",
+    "app/src/main/ic_launcher-playstore.png",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+)
+
+_LOOKS_LIKE_SHOT_RE = re.compile(r"screen|shot|preview|demo|showcase|phone|mockup|ui|light|dark", re.IGNORECASE)
 
 _MD_IMAGE_RE = re.compile(r"!\[(?P<alt>[^\]]*)\]\((?P<url>[^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)")
 _HTML_IMG_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
@@ -125,7 +141,8 @@ def extract_media_from_readme(readme: str, repo: str, *, ref: str = "HEAD") -> t
         candidates.append((alt, src))
 
     icon = ""
-    screenshots: list[str] = []
+    named_shots: list[str] = []
+    other_shots: list[str] = []
     seen: set[str] = set()
 
     for alt, raw_url in candidates:
@@ -133,12 +150,16 @@ def extract_media_from_readme(readme: str, repo: str, *, ref: str = "HEAD") -> t
         if not url or url in seen or _is_ignored(url, alt):
             continue
         seen.add(url)
-        if not icon and _is_icon_candidate(url, alt):
+        if not icon and _is_icon_candidate(url, alt) and "banner" not in url.lower():
             icon = url
             continue
-        screenshots.append(url)
+        filename = urlparse(url.lower()).path.rsplit("/", 1)[-1]
+        if _LOOKS_LIKE_SHOT_RE.search(filename) or _LOOKS_LIKE_SHOT_RE.search(alt):
+            named_shots.append(url)
+        else:
+            other_shots.append(url)
 
-    return icon, screenshots[:MAX_SCREENSHOTS]
+    return icon, (named_shots + other_shots)[:MAX_SCREENSHOTS]
 
 
 def _default_exists(url: str, timeout: float = 10.0) -> bool:
@@ -168,12 +189,10 @@ def fetch_repo_media(
     exists: Callable[[str], bool] = _default_exists,
     fetch_text: Callable[[str], str | None] = _default_fetch_text,
 ) -> dict[str, object]:
-    """Fetch Fastlane icon and README screenshots/icon for a GitHub owner/repo."""
+    """Fetch icon (aligned with Orion-Store paths) and README screenshots for owner/repo."""
     icon = ""
-    for candidate in (
-        f"https://raw.githubusercontent.com/{repo}/HEAD/fastlane/metadata/android/en-US/images/icon.png",
-        f"https://raw.githubusercontent.com/{repo}/HEAD/fastlane/metadata/android/en/images/icon.png",
-    ):
+    for rel in ICON_PATHS:
+        candidate = f"https://raw.githubusercontent.com/{repo}/HEAD/{rel}"
         if exists(candidate):
             icon = candidate
             break

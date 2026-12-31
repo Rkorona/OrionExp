@@ -27,8 +27,8 @@ class MediaTests(unittest.TestCase):
         self.assertEqual(icon, "https://raw.githubusercontent.com/org/app/HEAD/assets/app_icon.png")
         self.assertEqual(shots, [
             "https://raw.githubusercontent.com/org/app/main/docs/shot1.png",
-            "https://github.com/user-attachments/assets/abc-123",
             "https://raw.githubusercontent.com/org/app/HEAD/docs/shot2.webp",
+            "https://github.com/user-attachments/assets/abc-123",
         ])
 
     def test_fastlane_icon_takes_precedence(self):

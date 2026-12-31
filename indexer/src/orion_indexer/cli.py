@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/http"))
     parser.add_argument("--max-repos", type=_positive, help="cap release lookups in this run")
     parser.add_argument("--max-apk", type=int, default=200, help="most APKs to parse for package names per run")
-    parser.add_argument("--max-media", type=int, default=200, help="most repos to inspect for icons and screenshots per run")
+    parser.add_argument("--max-media", type=int, default=1000, help="most repos to inspect for icons and screenshots per run")
     parser.add_argument("--max-wait", type=float, default=120.0, help="longest rate-limit sleep in seconds")
     parser.add_argument("--include-prereleases", action="store_true")
     parser.add_argument("-v", "--verbose", action="store_true")

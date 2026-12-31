@@ -104,11 +104,12 @@ def to_app_item(record: dict) -> dict:
             "id": int(asset["id"].rsplit(":", 1)[1]),
         })
     variants.sort(key=lambda v: (_ORDER.index(v["arch"]), v["name"]))
+    media = record.get("media") or {}
     item = {
         "id": "oe-gh-" + record["id"].rsplit(":", 1)[1],
         "name": record["name"],
         "description": record.get("description", ""),
-        "icon": record.get("ownerAvatarUrl", ""),
+        "icon": media.get("icon", ""),
         "author": repo.split("/")[0],
         "category": "Utility",
         "platform": "Android",
@@ -120,6 +121,8 @@ def to_app_item(record: dict) -> dict:
         "size": _size(variants[0]["size"]),
         "variants": variants,
     }
+    if media.get("screenshots"):
+        item["screenshots"] = list(media["screenshots"])
     if "debug_build" in record.get("verification", {}).get("riskFlags", []):
         item["description"] = ("[Debug build: updates may require reinstalling] " + item["description"]).strip()
     apk = record.get("apk", {})

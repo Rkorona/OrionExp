@@ -1,0 +1,14 @@
+queries:
+  - id: android-app-topic
+    expression: "topic:android-app fork:false archived:false"
+    max_results: 100
+    pushed_within_days: 180
+  - id: android-application-topic
+    expression: "topic:android-application fork:false archived:false"
+    max_results: 100
+    pushed_within_days: 180
+  - id: foss-android
+    expression: "topic:android topic:foss fork:false archived:false"
+    max_results: 100
+    pushed_within_days: 365
+    sort: stars

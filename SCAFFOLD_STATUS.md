@@ -10,7 +10,7 @@
 | KernelSU Core | `core/module/` | 目录占位；尚未实现安装脚本、守护服务和模块包 |
 | WebUI | `webui/` | 目录占位；尚未生成 React/Vite 工程 |
 | Native | `native/` | 目录占位；尚未实现 Rust crate |
-| Indexer | `indexer/` | 目录占位；尚未实现 Python 包和 Actions 工作流 |
+| Indexer | `indexer/` | GitHub 最小链路已实现（搜索、Release、候选 JSON）；无 APK 解析和 Actions 工作流 |
 | Adapters | `adapters/` | 上游适配器目录占位 |
 
 不要把本目录占位误认为已经可编译的模块。每个组件会在对应里程碑实现并通过测试后，才标记为可用。

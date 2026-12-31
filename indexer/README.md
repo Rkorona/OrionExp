@@ -1,5 +1,30 @@
 # Cloud Indexer
 
-预定使用 Python，在 GitHub Actions 中执行 Repository Search、Release 元数据获取、APK/ZIP 候选识别、去重、质量检查和静态索引发布。
+GitHub Repository Search → Releases → 候选目录 JSON。当前只支持 GitHub 来源和 Android 应用，索引不宣称完整收录。
 
-当前仅为目录占位，尚未创建 Python package 或自动化工作流。索引只承诺可解释的高覆盖率，不宣称完整收录 GitHub 全站。
+## 使用
+
+```sh
+cd indexer
+python3 -m venv .venv
+.venv/bin/pip install -e .
+GITHUB_TOKEN=$(gh auth token) .venv/bin/orion-indexer --max-repos 30
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+输出默认写到 `../dist/catalog/candidates.json`。查询定义在 `queries/`。
+
+## 行为
+
+- 增量合并：只有成功扫描的结果才会更新或删除条目；请求失败时保留旧记录。
+- 优先扫描从未检查或最久未检查的仓库；扫描时间（含没有 APK 的仓库）记录在输出目录的 `scan-state.json`。
+- 排除 debug 包和 Alpine/Linux 的 `.apk`；同一 Release 有手机版时排除 TV/手表版（仅按文件名中的独立词判断）。
+- ETag 缓存；限流等待超过 `--max-wait` 时停止本轮。
+- 输出为原子写入，带内容 SHA-256（`sources`/`apps`/`modules` 的规范化 JSON）。
+- 旧目录损坏时拒绝运行，不会覆盖。
+
+退出码：`0` 成功，`2` 配置或旧目录错误，`3` 部分成功（已写入），`4` 失败（未写入）。
+
+## 尚未实现
+
+APK 元数据解析（`packageName`、签名、versionCode）、按包名去重、GitLab/Codeberg、模块 ZIP、GitHub Actions 工作流。记录级别因此最高为 `parsed`。长期未被搜索命中的旧条目暂不会过期。

@@ -10,3 +10,10 @@ captures/
 *.apk
 *.aab
 *.zip
+
+# Python / indexer
+__pycache__/
+*.egg-info/
+.venv/
+.cache/
+dist/

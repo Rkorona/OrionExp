@@ -1,7 +1,7 @@
 # Orion Expansion — 设计与开发总纲
 
 > 文档版本：0.1.0-draft  
-> 状态：架构基线 / 开发前设计  
+> 状态：开发前的设计基线，保留作参考；实际进度见 [开发路线](10-roadmap.md)  
 > 日期：2026-12-31  
 > 项目代号：Orion Expansion（暂定名；第三方非官方扩展项目）
 
@@ -85,7 +85,7 @@ Orion Expansion 是一套面向 Android Root 设备的应用与模块发现、�
 
 ## 工程骨架与 Android 项目放置
 
-本仓库结构骨架位于 `bridge/`、`core/module/`、`webui/`、`native/`、`indexer/` 和 `adapters/`。其中多数目录当前是占位说明，并非已实现代码。你在 Android Studio 创建的 Bridge Gradle 工程应将**项目根目录内容**放入 `bridge/`，具体见 [Android 项目放置指南](11-android-project-placement.md)。
+Bridge Gradle 工程位于 `bridge/`，放置方式见 [Android 项目放置指南](11-android-project-placement.md)。
 
 当前组件完成状态见 [SCAFFOLD_STATUS.md](../SCAFFOLD_STATUS.md)。
 

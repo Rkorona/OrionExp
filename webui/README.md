@@ -1,5 +1,10 @@
 # KernelSU WebUI
 
-预定使用 TypeScript、React 和 Vite。构建输出将复制到 `core/module/webroot/`，入口为 `index.html`。
+TypeScript + React + Vite。提供目录同步、搜索、下载、模块管理、诊断和日志，通过 KernelSU JS API 调用受限的 `orionctl` 命令，不得拼接任意 Root Shell 命令。
 
-当前仅为目录占位，尚未初始化 Vite 工程。WebUI 通过 KernelSU 提供的 JS API 调用受限命令，不得拼接任意 Root Shell 命令。
+```sh
+npm ci
+npm run build
+```
+
+`core/build.sh` 会自动构建并打入模块的 `webroot/`。

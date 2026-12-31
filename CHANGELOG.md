@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0 — 第一阶段（2026-12-31）
+
+- Indexer：GitHub Search → Release → 候选目录 JSON，含 APK 包名解析与定时发布工作流。
+- 聚合器：合并官方与扩展记录，输出 Orion 可读的 `config.json` / `apps.json`。
+- KernelSU 模块骨架与 `orionctl diagnostics`。
+- 实机验证：Developer Config 加载聚合目录（应用页显示 2220 个应用，与线上 `apps.json` 的 Android 条目数一致），搜索、下载正常。
+- 实机验证：模块刷入及 Action 诊断正常（SM-S9380，Android 17 / API 37，KernelSU samsung-v2.2，SELinux Enforcing）。
+- 实机验证：关闭 Developer Config 后可恢复官方源。
+
 ## 0.1.0-draft — 2026-12-31
 
 - 建立产品需求、系统架构、项目结构与开发路线文档。

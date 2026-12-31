@@ -102,6 +102,12 @@ def to_app_item(record: dict) -> dict:
     }
     if "debug_build" in record.get("verification", {}).get("riskFlags", []):
         item["description"] = ("[Debug build: updates may require reinstalling] " + item["description"]).strip()
+    apk = record.get("apk", {})
+    if apk.get("packageName"):
+        item["packageName"] = apk["packageName"]
+        # Orion compares against the installed versionName, so prefer it over the tag.
+        if apk.get("versionName"):
+            item["version"] = item["latestVersion"] = apk["versionName"]
     if "license" in record:
         item["license"] = record["license"]
     return item
@@ -111,14 +117,19 @@ def merge(official: list[dict], records: list[dict], *, min_stars: int) -> tuple
     """Official entries stay untouched and first; ours are only appended."""
     known = {key for app in official for field in ("githubRepo", "repoUrl") if (key := _repo_key(app.get(field)))}
     stats = {"official": len(official), "added": 0, "duplicate": 0, "low_stars": 0}
+    packages = {app["packageName"] for app in official if app.get("packageName")}
     merged = list(official)
-    for record in records:
-        if _repo_key(record["source"]["repository"]) in known:
+    # Most starred first, so it wins when several repositories ship the same package.
+    for record in sorted(records, key=lambda r: -r.get("stars", 0)):
+        package = record.get("apk", {}).get("packageName")
+        if _repo_key(record["source"]["repository"]) in known or package in packages:
             stats["duplicate"] += 1
         elif record.get("stars", 0) < min_stars and record.get("provenance", {}).get("discoveryQuery") != "manual":
             stats["low_stars"] += 1
         else:
             merged.append(to_app_item(record))
+            if package:
+                packages.add(package)
             stats["added"] += 1
     return merged, stats
 

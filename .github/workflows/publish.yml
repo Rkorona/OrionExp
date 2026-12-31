@@ -1,0 +1,71 @@
+name: Publish catalog
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # daily, 02:17 UTC
+  workflow_dispatch:
+    inputs:
+      max_repos:
+        description: Repositories to scan (hand-picked ones are always scanned)
+        default: "200"
+      min_stars:
+        description: Minimum stars for discovered apps
+        default: "5"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-catalog
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install and test
+        working-directory: indexer
+        run: |
+          pip install -e .
+          python -m unittest discover -s tests
+      - name: Index
+        working-directory: indexer
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MAX_REPOS: ${{ inputs.max_repos || '200' }}
+        run: |
+          # Exit 3 is a partial run whose catalog was still written.
+          code=0
+          orion-indexer --output ../site/catalog/candidates.json --max-repos "$MAX_REPOS" --max-wait 300 || code=$?
+          [ "$code" = 0 ] || [ "$code" = 3 ]
+      - name: Aggregate
+        working-directory: indexer
+        env:
+          MIN_STARS: ${{ inputs.min_stars || '5' }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          orion-aggregate --catalog ../site/catalog/candidates.json --output-dir ../site \
+            --base-url "https://${OWNER,,}.github.io/$REPO" --min-stars "$MIN_STARS"
+      - name: Publish
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update catalog"
+          git push
+          # Pushes made with the workflow token do not start a Pages build by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

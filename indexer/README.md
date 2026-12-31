@@ -27,7 +27,7 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/orion-indexer --max-repos 30
 
 ## 尚未实现
 
-APK 元数据解析（`packageName`、签名、versionCode）、按包名去重、GitLab/Codeberg、模块 ZIP、GitHub Actions 工作流。记录级别因此最高为 `parsed`。长期未被搜索命中的旧条目暂不会过期。
+APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、模块 ZIP。记录级别因此最高为 `parsed`。长期未被搜索命中的旧条目暂不会过期。
 
 ## Orion 聚合
 
@@ -35,4 +35,8 @@ APK 元数据解析（`packageName`、签名、versionCode）、按包名去重�
 .venv/bin/orion-aggregate --base-url https://<托管目录>
 ```
 
-读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。扩展条目尚无 `packageName`，Orion 可能无法识别其已安装状态。
+读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。扩展条目的 `packageName` 和版本号用 HTTP Range 从 APK 清单读取（`--max-apk`），按包名与官方去重；解析失败的条目没有包名。
+
+## 自动发布
+
+`.github/workflows/publish.yml` 每天运行一次，也可在 Actions 页面手动触发（`Run workflow`）。扫描状态保存在 `gh-pages` 分支的 `catalog/` 目录。

@@ -129,6 +129,10 @@ def run(
                 record["provenance"]["discoveredAt"] = old["provenance"]["discoveredAt"]
                 if query_id != "manual":
                     record["provenance"]["discoveryQuery"] = old["provenance"]["discoveryQuery"]
+                if apk := old.get("apk"):
+                    if any(a["id"] == apk["assetId"] for a in record["latestRelease"]["assets"]):
+                        record["apk"] = apk
+                        record["verification"]["packageMetadataParsed"] = "packageName" in apk
                 if old["latestRelease"] == record["latestRelease"]:
                     record["updatedAt"] = old["updatedAt"]
             problems = record_errors(record)

@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import ConfigError, load_queries, load_repos
+from .discovery.metadata import add_apk_metadata
 from .discovery.pipeline import run
 from .providers.github import GitHubClient
 from .publisher.catalog import CatalogError, build_catalog, load_catalog, load_scan_state, write_json
@@ -34,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--state", type=Path, help="scan state file (default: scan-state.json next to --output)")
     parser.add_argument("--cache-dir", type=Path, default=Path(".cache/http"))
     parser.add_argument("--max-repos", type=_positive, help="cap release lookups in this run")
+    parser.add_argument("--max-apk", type=int, default=200, help="most APKs to parse for package names per run")
     parser.add_argument("--max-wait", type=float, default=120.0, help="longest rate-limit sleep in seconds")
     parser.add_argument("--include-prereleases", action="store_true")
     parser.add_argument("-v", "--verbose", action="store_true")
@@ -77,6 +79,9 @@ def main(argv: list[str] | None = None) -> int:
         save_state()
         log.error("nothing was scanned successfully; catalog not written")
         return 4
+
+    parsed, failed = add_apk_metadata(result.apps, limit=args.max_apk)
+    log.info("apk metadata: parsed=%d failed=%d", parsed, failed)
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     sources = [

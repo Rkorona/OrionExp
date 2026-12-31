@@ -35,7 +35,13 @@ Orion Store 的第三方非官方扩展：扩展应用目录、KernelSU 模块�
 
 ## 构建与发布
 
-`scripts/release.sh` 运行测试并在 `dist/release/` 生成产物。签名读取 `~/.gradle/gradle.properties` 中的 `RELEASE_STORE_FILE`、`RELEASE_STORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。
+发新版：
+
+1. 在 `CHANGELOG.md` 顶部写 `## X.Y.Z` 段落。
+2. 运行 `scripts/publish.sh X.Y.Z --dry-run` 演练（只测试和构建）。
+3. 去掉 `--dry-run` 正式发布，按提示输入 `y`。
+
+只想本地构建时用 `scripts/release.sh`，它运行测试并在 `dist/release/` 生成产物。签名读取 `~/.gradle/gradle.properties` 中的 `RELEASE_STORE_FILE`、`RELEASE_STORE_PASSWORD`、`RELEASE_KEY_ALIAS`、`RELEASE_KEY_PASSWORD`。
 
 设计文档见 [docs/00-design-overview.md](docs/00-design-overview.md)。
 

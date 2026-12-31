@@ -70,6 +70,26 @@ def _size(count: int) -> str:
     return f"{count / 1024 ** 2:.1f} MB"
 
 
+# Minimum share of official entries with a non-empty string in each field. Set below what
+# upstream had on 2026-12-31, so normal edits pass but a rename or type change does not.
+_REQUIRED = {"id": 0.99, "name": 0.99, "platform": 0.99, "version": 0.99, "category": 0.99,
+             "downloadUrl": 0.9, "githubRepo": 0.6, "repoUrl": 0.6, "packageName": 0.6}
+
+
+def check_official(apps: object, config: object) -> None:
+    """Refuse to publish on top of an upstream format we no longer understand."""
+    if not isinstance(apps, list) or not apps or not all(isinstance(a, dict) for a in apps):
+        raise CatalogError("official apps.json is not a non-empty list of objects")
+    for field, minimum in _REQUIRED.items():
+        share = sum(isinstance(a.get(field), str) and bool(a[field]) for a in apps) / len(apps)
+        if share < minimum:
+            raise CatalogError(f"official schema changed: '{field}' is a string in only {share:.0%} of entries")
+    if not isinstance(config, dict) or not isinstance(config.get("appsJsonUrl"), str) or not config["appsJsonUrl"]:
+        raise CatalogError("official config.json has no appsJsonUrl")
+    if not isinstance(config.get("announcement", ""), (str, type(None))):
+        raise CatalogError("official config.json announcement is not a string")
+
+
 def to_app_item(record: dict) -> dict:
     release, repo = record["latestRelease"], record["source"]["repository"]
     variants = []
@@ -113,23 +133,32 @@ def to_app_item(record: dict) -> dict:
     return item
 
 
-def merge(official: list[dict], records: list[dict], *, min_stars: int) -> tuple[list[dict], dict[str, int]]:
+def merge(official: list[dict], records: list[dict], *, min_stars: int,
+          skipped: list[dict] | None = None) -> tuple[list[dict], dict[str, int]]:
     """Official entries stay untouched and first; ours are only appended."""
-    known = {key for app in official for field in ("githubRepo", "repoUrl") if (key := _repo_key(app.get(field)))}
+    # Both maps point at the id of the entry that claimed the repository or package.
+    known = {key: app.get("id") for app in official for field in ("githubRepo", "repoUrl")
+             if (key := _repo_key(app.get(field)))}
     stats = {"official": len(official), "added": 0, "duplicate": 0, "low_stars": 0}
-    packages = {app["packageName"] for app in official if app.get("packageName")}
+    packages = {app["packageName"]: app.get("id") for app in official if app.get("packageName")}
     merged = list(official)
     # Most starred first, so it wins when several repositories ship the same package.
     for record in sorted(records, key=lambda r: -r.get("stars", 0)):
         package = record.get("apk", {}).get("packageName")
-        if _repo_key(record["source"]["repository"]) in known or package in packages:
+        repo = _repo_key(record["source"]["repository"])
+        if repo in known or package in packages:
             stats["duplicate"] += 1
+            if skipped is not None:
+                by_repo = repo in known
+                skipped.append({"repository": record["source"]["repository"], "packageName": package,
+                                "reason": "repository" if by_repo else "package",
+                                "matchedId": known[repo] if by_repo else packages[package]})
         elif record.get("stars", 0) < min_stars and record.get("provenance", {}).get("discoveryQuery") != "manual":
             stats["low_stars"] += 1
         else:
             merged.append(to_app_item(record))
             if package:
-                packages.add(package)
+                packages[package] = merged[-1]["id"]
             stats["added"] += 1
     return merged, stats
 
@@ -157,16 +186,13 @@ def main(argv: list[str] | None = None) -> int:
         config = fetch_json(args.official_config)
         notice = fetch_text(args.official_notice)
         license_text = fetch_text(args.official_license)
-        # Refuse to publish on top of an upstream format we no longer understand.
-        if not isinstance(official, list) or not official or not all(isinstance(a, dict) for a in official):
-            raise CatalogError("official apps.json is not a non-empty list of objects")
-        if not isinstance(config, dict) or not config.get("appsJsonUrl"):
-            raise CatalogError("official config.json has no appsJsonUrl")
+        check_official(official, config)
     except (OSError, ValueError, CatalogError) as exc:
         log.error("%s; nothing written", exc)
         return 2
 
-    apps, stats = merge(official, catalog["apps"], min_stars=args.min_stars)
+    skipped: list[dict] = []
+    apps, stats = merge(official, catalog["apps"], min_stars=args.min_stars, skipped=skipped)
     # Keep the official notices, links and storefront; only redirect the app list.
     config = {k: v for k, v in config.items() if k != "mirrorJsonUrl"}
     config["appsJsonUrl"] = args.base_url.rstrip("/") + "/apps.json"
@@ -178,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         (args.output_dir / name).write_text(text, encoding="utf-8")
     write_json(apps, args.output_dir / "apps.json")
     write_json(config, args.output_dir / "config.json")
+    write_json({"stats": stats, "duplicates": skipped}, args.output_dir / "dedupe-report.json")
     log.info("official=%(official)d added=%(added)d duplicate=%(duplicate)d low_stars=%(low_stars)d", stats)
     return 0
 

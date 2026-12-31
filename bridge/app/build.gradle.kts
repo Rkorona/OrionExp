@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "io.orionexp"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "io.orionexp"
@@ -34,6 +36,8 @@ android {
 }
 
 dependencies {
+    compileOnly(libs.libxposed.api)
+    implementation(libs.libxposed.service)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">OrionExp</string>
+    <string name="module_description">Orion Expansion Bridge：只读探针，不修改 Orion 数据</string>
 </resources>

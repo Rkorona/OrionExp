@@ -14,6 +14,7 @@ android {
         applicationId = "io.orionexp"
         minSdk = 29
         targetSdk = 34
+        ndk { abiFilters += "arm64-v8a" }
         versionCode = 2
         versionName = "1.0.0"
 
@@ -55,6 +56,7 @@ dependencies {
     compileOnly(libs.libxposed.api)
     testImplementation("junit:junit:4.13.2")
     implementation(libs.libxposed.service)
+    implementation(libs.dexkit)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

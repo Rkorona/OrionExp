@@ -6,12 +6,14 @@ lifecycleRuntimeKtx = "2.12.0-rc01"
 activityCompose = "1.14.0-alpha03"
 composeBom = "2026.12.00"
 libxposed = "102.0.0"
+dexkit = "2.3.1"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 
 [libraries]
+dexkit = { group = "org.luckypray", name = "dexkit", version.ref = "dexkit" }
 libxposed-api = { group = "io.github.libxposed", name = "api", version.ref = "libxposed" }
 libxposed-service = { group = "io.github.libxposed", name = "service", version.ref = "libxposed" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

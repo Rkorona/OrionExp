@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.libxposed.service.XposedService
 import io.github.libxposed.service.XposedServiceHelper
-import io.orionexp.hook.CatalogRedirect
 import io.orionexp.ui.theme.ComposeEmptyActivityTheme
 
 // The helper accepts listeners for the whole process, so state lives outside the activity.
@@ -103,11 +102,7 @@ class MainActivity : ComponentActivity() {
                             headlineContent = { Text("启用扩展目录") },
                             supportingContent = {
                                 Text(
-                                    if (orion != null && orion.longVersionCode != CatalogRedirect.VERSION_CODE) {
-                                        "当前 Orion 版本不受支持（仅支持 3.5.9），不会改动目录"
-                                    } else {
-                                        "仅支持 Orion 3.5.9，重启 Orion 后生效"
-                                    }
+                                    "重启 Orion 后生效；无法识别目录地址时保持官方目录"
                                 )
                             },
                             trailingContent = {

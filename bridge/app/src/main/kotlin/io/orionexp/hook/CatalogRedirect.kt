@@ -1,44 +1,47 @@
 package io.orionexp.hook
 
 import io.orionexp.BridgeSettings
+import java.lang.reflect.Modifier
+import org.luckypray.dexkit.DexKitBridge
 
 /**
  * Points Orion's first apps.json mirror at the expansion catalog.
  *
- * Class and field names are R8 output and valid for one build only, see
- * docs/12-orion-3.5.9-profile.md. Orion falls back to the next mirror pair if ours fails.
+ * R8 renames classes and fields on every build, so the mirror list is located by its content:
+ * DexKit finds classes using the official URL, then a static four-item list starting with it.
  */
 internal object CatalogRedirect {
-    const val VERSION_CODE = 60L
-    private const val URL_HOLDER = "o01"
-    private const val APPS_LIST_FIELD = "b"
     private const val OFFICIAL =
         "https://raw.githubusercontent.com/RookieEnough/Orion-Data/data/apps.json"
 
-    /** Returns a short status for the log. Changes nothing unless every check matches. */
+    /** Returns a short status for the log. Changes nothing unless exactly one list matches. */
     fun apply(
         classLoader: ClassLoader,
-        versionCode: Long,
+        apkPath: String,
         targetUrl: String = BridgeSettings.DEFAULT_EXPANSION_URL,
     ): String =
-        redirect(versionCode, targetUrl) {
-            val field = Class.forName(URL_HOLDER, true, classLoader).getDeclaredField(APPS_LIST_FIELD)
-            field.isAccessible = true
-            field.get(null)
+        redirect(targetUrl) {
+            System.loadLibrary("dexkit")
+            val names = DexKitBridge.create(apkPath).use { bridge ->
+                bridge.findClass { matcher { usingStrings(OFFICIAL) } }.map { it.name }
+            }
+            names.flatMap { staticValues(Class.forName(it, true, classLoader)) }
         }
 
-    /** [mirrors] is only read on a supported build, so obfuscated names are never touched elsewhere. */
-    fun redirect(
-        versionCode: Long,
-        targetUrl: String = BridgeSettings.DEFAULT_EXPANSION_URL,
-        mirrors: () -> Any?,
-    ): String {
-        if (versionCode != VERSION_CODE) return "skipped: unsupported versionCode $versionCode"
+    private fun staticValues(type: Class<*>): List<Any?> =
+        type.declaredFields.filter { Modifier.isStatic(it.modifiers) }.map {
+            it.isAccessible = true
+            it.get(null)
+        }
+
+    fun redirect(targetUrl: String, candidates: () -> List<Any?>): String {
         if (!targetUrl.startsWith("https://")) return "skipped: invalid target url"
+        val matches = candidates()
+            .filterIsInstance<List<*>>()
+            .filter { it.size == 4 && it[0] == OFFICIAL }
+        if (matches.size != 1) return "skipped: ${matches.size} matching lists"
         @Suppress("UNCHECKED_CAST")
-        val urls = mirrors() as? MutableList<Any?> ?: return "skipped: field is not a list"
-        if (urls.size != 4 || urls[0] != OFFICIAL) return "skipped: unexpected list content"
-        urls[0] = targetUrl
+        (matches[0] as MutableList<Any?>)[0] = targetUrl
         return "applied"
     }
 }

@@ -7,50 +7,40 @@ import org.junit.Test
 
 class CatalogRedirectTest {
     private val official = "https://raw.githubusercontent.com/RookieEnough/Orion-Data/data/apps.json"
+    private val target = BridgeSettings.DEFAULT_EXPANSION_URL
 
     private fun mirrors() = mutableListOf<Any?>(official, "m1", "m2", "m3")
 
     @Test
-    fun replacesOnlyTheFirstMirror() {
+    fun replacesOnlyTheFirstMirrorAmongOtherFields() {
         val urls = mirrors()
-        assertEquals("applied", CatalogRedirect.redirect(60) { urls })
-        assertEquals(BridgeSettings.DEFAULT_EXPANSION_URL, urls[0])
-        assertEquals(listOf("m1", "m2", "m3"), urls.drop(1))
+        val other = listOf("config", "m1", "m2", "m3")
+        assertEquals("applied", CatalogRedirect.redirect(target) { listOf("x", other, urls, null) })
+        assertEquals(listOf<Any?>(target, "m1", "m2", "m3"), urls)
+        assertEquals("config", other[0])
     }
 
     @Test
-    fun supportsCustomAndNodebugUrls() {
+    fun resolvesCustomAndNodebugUrls() {
         val custom = "https://mirror.example.com/apps.json"
         assertEquals(custom, BridgeSettings.resolveUrl("  $custom  ", hideDebug = true))
         assertEquals(BridgeSettings.DEFAULT_NODEBUG_URL, BridgeSettings.resolveUrl("", hideDebug = true))
-        assertEquals(BridgeSettings.DEFAULT_EXPANSION_URL, BridgeSettings.resolveUrl("http://insecure", hideDebug = false))
-
-        val urls = mirrors()
-        assertEquals("applied", CatalogRedirect.redirect(60, custom) { urls })
-        assertEquals(custom, urls[0])
-
+        assertEquals(target, BridgeSettings.resolveUrl("http://insecure", hideDebug = false))
         assertEquals(
             "skipped: invalid target url",
-            CatalogRedirect.redirect(60, "http://insecure.example/apps.json") { fail("must not be read") },
+            CatalogRedirect.redirect("http://insecure.example/apps.json") { fail("must not search"); emptyList() },
         )
     }
 
     @Test
-    fun unsupportedVersionNeverReadsTheList() {
-        assertEquals(
-            "skipped: unsupported versionCode 61",
-            CatalogRedirect.redirect(61) { fail("must not be read") },
-        )
-    }
-
-    @Test
-    fun unexpectedContentIsLeftAlone() {
+    fun missingOrAmbiguousListsAreLeftAlone() {
         val short = mutableListOf<Any?>(official)
-        val moved = mutableListOf<Any?>("other", "m1", "m2", "m3")
-        assertEquals("skipped: unexpected list content", CatalogRedirect.redirect(60) { short })
-        assertEquals("skipped: unexpected list content", CatalogRedirect.redirect(60) { moved })
-        assertEquals("skipped: field is not a list", CatalogRedirect.redirect(60) { "x" })
+        assertEquals("skipped: 0 matching lists", CatalogRedirect.redirect(target) { listOf(short) })
+        val first = mirrors()
+        val second = mirrors()
+        assertEquals("skipped: 2 matching lists", CatalogRedirect.redirect(target) { listOf(first, second) })
         assertEquals(listOf<Any?>(official), short)
-        assertEquals("other", moved[0])
+        assertEquals(official, first[0])
+        assertEquals(official, second[0])
     }
 }

@@ -8,7 +8,7 @@ import io.github.libxposed.api.XposedModuleInterface.ModuleLoadedParam
 import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 import io.orionexp.BridgeSettings
 
-/** Logs environment facts and, on a supported Orion build, redirects the app catalog. */
+/** Logs environment facts and, redirects the app catalog. */
 class BridgeModule : XposedModule() {
     private var processName = "?"
 
@@ -35,14 +35,14 @@ class BridgeModule : XposedModule() {
                         "framework=$frameworkName $frameworkVersion ($frameworkVersionCode) api=$apiVersion"
                 )
             }
-            installProbe(targetUrl, verbose)
+            installProbe(param.applicationInfo.sourceDir, targetUrl, verbose)
         } catch (t: Throwable) {
             // Only the exception type: messages may carry paths or user data.
             log(Log.ERROR, TAG, "probe setup failed: ${t.javaClass.name}")
         }
     }
 
-    private fun installProbe(targetUrl: String, verbose: Boolean) {
+    private fun installProbe(apkPath: String, targetUrl: String, verbose: Boolean) {
         val onCreate = Instrumentation::class.java
             .getDeclaredMethod("callApplicationOnCreate", Application::class.java)
         hook(onCreate).intercept { chain ->
@@ -53,7 +53,7 @@ class BridgeModule : XposedModule() {
                 if (verbose) {
                     info("target versionName=${pkg.versionName} versionCode=${pkg.longVersionCode} url=$targetUrl")
                 }
-                info("catalog redirect ${CatalogRedirect.apply(app.classLoader, pkg.longVersionCode, targetUrl)}")
+                info("catalog redirect ${CatalogRedirect.apply(app.classLoader, apkPath, targetUrl)}")
             } catch (t: Throwable) {
                 log(Log.ERROR, TAG, "probe failed: ${t.javaClass.name}")
             }

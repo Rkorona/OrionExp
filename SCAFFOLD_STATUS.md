@@ -1,12 +1,12 @@
 # 工程骨架状态说明
 
-第一阶段（Indexer、聚合器、KernelSU 模块骨架与诊断）已实现；Bridge 仅有只读探针，WebUI 尚未实现。可安装 ZIP 由 `core/build.sh` 生成。
+第一阶段（Indexer、聚合器、KernelSU 模块骨架与诊断）已实现；Bridge 目录重定向为 Beta，WebUI 尚未实现。可安装 ZIP 由 `core/build.sh` 生成。
 
 ## 组件状态
 
 | 组件 | 目录 | 当前状态 |
 |---|---|---|
-| Bridge | `bridge/` | Modern Xposed 入口和只读探针已实现，实机加载已验证；尚无数据 Hook |
+| Bridge | `bridge/` | Modern Xposed 入口和目录地址重定向已实现（仅 Orion 3.5.9），实机加载已验证 |
 | KernelSU Core | `core/module/` | 模块骨架和打包脚本已实现，刷入与 Action 诊断已实机验证；无守护服务 |
 | WebUI | `webui/` | 目录占位；尚未生成 React/Vite 工程 |
 | Native | `native/` | `orionctl diagnostics` 已实现 |

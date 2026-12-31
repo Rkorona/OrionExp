@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — M5 目录重定向（Beta）
+
+- Bridge 在 Orion 3.5.9（60）上把首个 apps.json 镜像替换为扩展目录；版本或列表内容不符时不改动。
+- 实机验证：日志为 `catalog redirect applied`，应用页显示 2237（与线上 Android 条目数一致），Orion 启动正常。
+- 待验证：扩展地址失败时回退官方镜像；不支持版本的跳过行为；分类、详情、更新、下载回归。
+
 ## Unreleased — M4 Orion 稳定聚合
 
 - 发布前检查官方数据关键字段的覆盖率和类型；不符合时不写文件。

@@ -8,7 +8,7 @@ import io.github.libxposed.api.XposedModuleInterface.ModuleLoadedParam
 import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 import io.orionexp.BridgeSettings
 
-/** Observe-only probe: logs environment facts and never changes a return value. */
+/** Logs environment facts and, on a supported Orion build, redirects the app catalog. */
 class BridgeModule : XposedModule() {
     private var processName = "?"
 
@@ -41,15 +41,16 @@ class BridgeModule : XposedModule() {
         val onCreate = Instrumentation::class.java
             .getDeclaredMethod("callApplicationOnCreate", Application::class.java)
         hook(onCreate).intercept { chain ->
-            val result = chain.proceed()
+            // Before proceed(): Orion must not have read the mirror list yet.
             try {
                 val app = chain.getArg(0) as Application
                 val pkg = app.packageManager.getPackageInfo(app.packageName, 0)
                 info("target versionName=${pkg.versionName} versionCode=${pkg.longVersionCode}")
+                info("catalog redirect ${CatalogRedirect.apply(app.classLoader, pkg.longVersionCode)}")
             } catch (t: Throwable) {
                 log(Log.ERROR, TAG, "probe failed: ${t.javaClass.name}")
             }
-            result
+            chain.proceed()
         }
         info("probe hook installed")
     }

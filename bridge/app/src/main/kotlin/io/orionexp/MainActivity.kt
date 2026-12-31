@@ -73,8 +73,8 @@ class MainActivity : ComponentActivity() {
                             supportingContent = { Text(orionText) },
                         )
                         ListItem(
-                            headlineContent = { Text("启用探针") },
-                            supportingContent = { Text("只读，重启 Orion 后生效") },
+                            headlineContent = { Text("启用扩展目录") },
+                            supportingContent = { Text("仅支持 Orion 3.5.9，重启 Orion 后生效") },
                             trailingContent = {
                                 Switch(
                                     checked = enabled.value,

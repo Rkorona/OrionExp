@@ -19,25 +19,30 @@ class BridgeModule : XposedModule() {
     override fun onPackageReady(param: PackageReadyParam) {
         if (param.packageName != BridgeSettings.TARGET_PACKAGE || !param.isFirstPackage) return
         try {
-            if (getRemotePreferences(BridgeSettings.GROUP)
-                    .getBoolean(BridgeSettings.KEY_DISABLED, false)
-            ) {
+            val prefs = getRemotePreferences(BridgeSettings.GROUP)
+            if (prefs.getBoolean(BridgeSettings.KEY_DISABLED, false)) {
                 info("disabled by user, no hooks installed")
                 return
             }
-            info(
-                "loaded package=${param.packageName} process=$processName " +
-                    "classLoader=${param.classLoader.javaClass.name} " +
-                    "framework=$frameworkName $frameworkVersion ($frameworkVersionCode) api=$apiVersion"
-            )
-            installProbe()
+            val verbose = prefs.getBoolean(BridgeSettings.KEY_VERBOSE_LOG, false)
+            val hideDebug = prefs.getBoolean(BridgeSettings.KEY_HIDE_DEBUG, false)
+            val customUrl = prefs.getString(BridgeSettings.KEY_CUSTOM_URL, "")
+            val targetUrl = BridgeSettings.resolveUrl(customUrl, hideDebug)
+            if (verbose) {
+                info(
+                    "loaded package=${param.packageName} process=$processName " +
+                        "classLoader=${param.classLoader.javaClass.name} " +
+                        "framework=$frameworkName $frameworkVersion ($frameworkVersionCode) api=$apiVersion"
+                )
+            }
+            installProbe(targetUrl, verbose)
         } catch (t: Throwable) {
             // Only the exception type: messages may carry paths or user data.
             log(Log.ERROR, TAG, "probe setup failed: ${t.javaClass.name}")
         }
     }
 
-    private fun installProbe() {
+    private fun installProbe(targetUrl: String, verbose: Boolean) {
         val onCreate = Instrumentation::class.java
             .getDeclaredMethod("callApplicationOnCreate", Application::class.java)
         hook(onCreate).intercept { chain ->
@@ -45,14 +50,16 @@ class BridgeModule : XposedModule() {
             try {
                 val app = chain.getArg(0) as Application
                 val pkg = app.packageManager.getPackageInfo(app.packageName, 0)
-                info("target versionName=${pkg.versionName} versionCode=${pkg.longVersionCode}")
-                info("catalog redirect ${CatalogRedirect.apply(app.classLoader, pkg.longVersionCode)}")
+                if (verbose) {
+                    info("target versionName=${pkg.versionName} versionCode=${pkg.longVersionCode} url=$targetUrl")
+                }
+                info("catalog redirect ${CatalogRedirect.apply(app.classLoader, pkg.longVersionCode, targetUrl)}")
             } catch (t: Throwable) {
                 log(Log.ERROR, TAG, "probe failed: ${t.javaClass.name}")
             }
             chain.proceed()
         }
-        info("probe hook installed")
+        if (verbose) info("probe hook installed")
     }
 
     private fun info(message: String) = log(Log.INFO, TAG, message)

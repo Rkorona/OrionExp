@@ -7,7 +7,7 @@ from orion_indexer.discovery.media import (
     extract_media_from_readme,
     fetch_repo_media,
 )
-from orion_indexer.publisher.orion import to_app_item
+from orion_indexer.publisher.orion import strip_debug_entries, to_app_item
 
 
 class MediaTests(unittest.TestCase):
@@ -77,3 +77,12 @@ class MediaTests(unittest.TestCase):
         item = to_app_item(record)
         self.assertEqual(item["icon"], "https://raw.githubusercontent.com/org/demo/HEAD/icon.png")
         self.assertEqual(item["screenshots"], ["https://raw.githubusercontent.com/org/demo/HEAD/s1.png"])
+
+    def test_strip_debug_entries_preserves_official(self):
+        apps = [
+            {"id": "official-1", "description": "[Debug build: updates may require reinstalling] keep me"},
+            {"id": "oe-gh-1", "description": "[Debug build: updates may require reinstalling] drop me"},
+            {"id": "oe-gh-2", "description": "normal app"},
+        ]
+        filtered = strip_debug_entries(apps)
+        self.assertEqual([a["id"] for a in filtered], ["official-1", "oe-gh-2"])

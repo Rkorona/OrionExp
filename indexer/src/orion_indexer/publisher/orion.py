@@ -90,6 +90,20 @@ def check_official(apps: object, config: object) -> None:
         raise CatalogError("official config.json announcement is not a string")
 
 
+DEBUG_PREFIX = "[Debug build: updates may require reinstalling]"
+
+
+def strip_debug_entries(apps: list[dict]) -> list[dict]:
+    """Keep all official entries and drop expansion entries marked as debug-only."""
+    return [
+        app for app in apps
+        if not (
+            str(app.get("id", "")).startswith("oe-gh-")
+            and str(app.get("description", "")).startswith(DEBUG_PREFIX)
+        )
+    ]
+
+
 def to_app_item(record: dict) -> dict:
     release, repo = record["latestRelease"], record["source"]["repository"]
     variants = []
@@ -124,7 +138,7 @@ def to_app_item(record: dict) -> dict:
     if media.get("screenshots"):
         item["screenshots"] = list(media["screenshots"])
     if "debug_build" in record.get("verification", {}).get("riskFlags", []):
-        item["description"] = ("[Debug build: updates may require reinstalling] " + item["description"]).strip()
+        item["description"] = (f"{DEBUG_PREFIX} " + item["description"]).strip()
     apk = record.get("apk", {})
     if apk.get("packageName"):
         item["packageName"] = apk["packageName"]
@@ -206,6 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     for name, text in (("README.md", readme), ("NOTICE.md", notice), ("LICENSE", license_text)):
         (args.output_dir / name).write_text(text, encoding="utf-8")
     write_json(apps, args.output_dir / "apps.json")
+    write_json(strip_debug_entries(apps), args.output_dir / "apps-nodebug.json")
     write_json(config, args.output_dir / "config.json")
     write_json({"stats": stats, "duplicates": skipped}, args.output_dir / "dedupe-report.json")
     log.info("official=%(official)d added=%(added)d duplicate=%(duplicate)d low_stars=%(low_stars)d", stats)

@@ -1,5 +1,7 @@
 package io.orionexp.hook
 
+import io.orionexp.BridgeSettings
+
 /**
  * Points Orion's first apps.json mirror at the expansion catalog.
  *
@@ -12,23 +14,31 @@ internal object CatalogRedirect {
     private const val APPS_LIST_FIELD = "b"
     private const val OFFICIAL =
         "https://raw.githubusercontent.com/RookieEnough/Orion-Data/data/apps.json"
-    private const val EXPANSION = "https://rkorona.github.io/OrionExp/apps.json"
 
     /** Returns a short status for the log. Changes nothing unless every check matches. */
-    fun apply(classLoader: ClassLoader, versionCode: Long): String =
-        redirect(versionCode) {
+    fun apply(
+        classLoader: ClassLoader,
+        versionCode: Long,
+        targetUrl: String = BridgeSettings.DEFAULT_EXPANSION_URL,
+    ): String =
+        redirect(versionCode, targetUrl) {
             val field = Class.forName(URL_HOLDER, true, classLoader).getDeclaredField(APPS_LIST_FIELD)
             field.isAccessible = true
             field.get(null)
         }
 
     /** [mirrors] is only read on a supported build, so obfuscated names are never touched elsewhere. */
-    fun redirect(versionCode: Long, mirrors: () -> Any?): String {
+    fun redirect(
+        versionCode: Long,
+        targetUrl: String = BridgeSettings.DEFAULT_EXPANSION_URL,
+        mirrors: () -> Any?,
+    ): String {
         if (versionCode != VERSION_CODE) return "skipped: unsupported versionCode $versionCode"
+        if (!targetUrl.startsWith("https://")) return "skipped: invalid target url"
         @Suppress("UNCHECKED_CAST")
         val urls = mirrors() as? MutableList<Any?> ?: return "skipped: field is not a list"
         if (urls.size != 4 || urls[0] != OFFICIAL) return "skipped: unexpected list content"
-        urls[0] = EXPANSION
+        urls[0] = targetUrl
         return "applied"
     }
 }

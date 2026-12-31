@@ -1,5 +1,6 @@
 package io.orionexp.hook
 
+import io.orionexp.BridgeSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Test
@@ -13,8 +14,25 @@ class CatalogRedirectTest {
     fun replacesOnlyTheFirstMirror() {
         val urls = mirrors()
         assertEquals("applied", CatalogRedirect.redirect(60) { urls })
-        assertEquals("https://rkorona.github.io/OrionExp/apps.json", urls[0])
+        assertEquals(BridgeSettings.DEFAULT_EXPANSION_URL, urls[0])
         assertEquals(listOf("m1", "m2", "m3"), urls.drop(1))
+    }
+
+    @Test
+    fun supportsCustomAndNodebugUrls() {
+        val custom = "https://mirror.example.com/apps.json"
+        assertEquals(custom, BridgeSettings.resolveUrl("  $custom  ", hideDebug = true))
+        assertEquals(BridgeSettings.DEFAULT_NODEBUG_URL, BridgeSettings.resolveUrl("", hideDebug = true))
+        assertEquals(BridgeSettings.DEFAULT_EXPANSION_URL, BridgeSettings.resolveUrl("http://insecure", hideDebug = false))
+
+        val urls = mirrors()
+        assertEquals("applied", CatalogRedirect.redirect(60, custom) { urls })
+        assertEquals(custom, urls[0])
+
+        assertEquals(
+            "skipped: invalid target url",
+            CatalogRedirect.redirect(60, "http://insecure.example/apps.json") { fail("must not be read") },
+        )
     }
 
     @Test

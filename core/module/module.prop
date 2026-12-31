@@ -1,7 +1,7 @@
 id=orion_expansion
 name=Orion Expansion
-version=v1.0.0
-versionCode=4
+version=v1.1.0
+versionCode=5
 author=Rkorona
 description=Unofficial Orion Store extension core (catalog sync, search, download, module management, diagnostics, WebUI).
 updateJson=https://raw.githubusercontent.com/Rkorona/OrionExp/main/update.json

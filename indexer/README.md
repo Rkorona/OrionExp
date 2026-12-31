@@ -41,8 +41,8 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 
 ### F-Droid 兼容源
 
-`orion-aggregate --fdroid izzy --fdroid fdroid` 读取 `index-v2.json`，按组合额外生成 `apps-izzy.json`、`apps-fdroid.json`、`apps-izzy-fdroid.json` 及各自的 `-nodebug` 版本，`apps.json` 不含这些源。只收近一年更新过的应用的最新版本，按包名和源码仓库去重。任一索引读取失败时整次聚合不写文件。尚未校验仓库签名。
+`orion-aggregate --fdroid izzy --fdroid fdroid` 读取 `index-v2.json`，按组合额外生成 `apps-izzy.json`、`apps-fdroid.json`、`apps-izzy-fdroid.json` 及各自的 `-nodebug` 版本，`apps.json` 不含这些源。只收近一年更新过的应用的最新版本，按包名和源码仓库去重。任一索引读取失败时整次聚合不写文件。远程索引先验证 `entry.jar` 的签名和固定证书指纹，再核对索引的 SHA-256，因此需要 JDK（`jarsigner`、`keytool`）；本地文件参数不做校验。
 
 ## 自动发布
 
-`.github/workflows/publish.yml` 每天运行一次，也可在 Actions 页面手动触发（`Run workflow`）。扫描状态保存在 `gh-pages` 分支的 `catalog/` 目录。
+`.github/workflows/publish.yml` 每天运行一次，也可在 Actions 页面手动触发（`Run workflow`）。扫描状态保存在 `gh-pages` 分支的 `catalog/` 目录。该分支每次发布都压成单个提交，不保留历史。

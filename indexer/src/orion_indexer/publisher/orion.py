@@ -10,12 +10,14 @@ import argparse
 import json
 import logging
 import re
+import subprocess
 import urllib.request
+import zipfile
 from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-from ..providers import fdroid
+from ..providers import fdroid, fdroid_verify
 from .catalog import CatalogError, load_catalog, write_json
 
 log = logging.getLogger("orion_aggregate")
@@ -243,11 +245,13 @@ def main(argv: list[str] | None = None) -> int:
         extra = []
         for spec in args.fdroid:
             name, _, source = spec.partition("=")
-            items = fdroid.to_items(fetch_json(source or fdroid.REPOS[name][0]), name)
+            # A local file is for testing and is trusted as is.
+            index = fetch_json(source) if source else fdroid_verify.fetch_index(name, fdroid.REPOS[name][1])
+            items = fdroid.to_items(index, name)
             if not items:
                 raise CatalogError(f"{name}: index yielded no apps")
             extra.append((name, items))
-    except (OSError, ValueError, KeyError, CatalogError) as exc:
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError, zipfile.BadZipFile, CatalogError) as exc:
         log.error("%s; nothing written", exc)
         return 2
 

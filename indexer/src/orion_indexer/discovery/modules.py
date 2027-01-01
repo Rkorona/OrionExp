@@ -1,4 +1,4 @@
-"""Build the public modules.json: GitHub releases -> inspected module ZIPs.
+"""Build the public modules.json: KernelSU registry and GitHub releases -> inspected module ZIPs.
 
 ZIPs are read in memory and never executed. Listing a module is not a safety review.
 """
@@ -9,6 +9,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -19,10 +20,10 @@ from ..publisher.catalog import write_json
 
 log = logging.getLogger("orion_modules")
 
-QUERIES = (
-    "topic:kernelsu-module fork:false archived:false stars:>=50",
-    "topic:magisk-module fork:false archived:false stars:>=200",
-)
+REGISTRY = "https://modules.kernelsu.org/"
+# (topic, search floor, stars at which a repository is listed without the quality check)
+TOPICS = (("kernelsu-module", 10, 50), ("magisk-module", 50, 200))
+LOW_STAR_AGE = timedelta(days=365)
 MAX_ZIP = 64 * 1024 * 1024
 _HOST = "https://github.com/"
 MAX_AGE = timedelta(days=730)
@@ -32,6 +33,13 @@ def allowed(entry: dict, now: datetime) -> bool:
     """Drop modules without a release in the last two years."""
     published = datetime.fromisoformat(entry["publishedAt"].replace("Z", "+00:00"))
     return now - published <= MAX_AGE
+
+
+def good_enough(entry: dict, repo: dict, now: datetime) -> bool:
+    """Extra bar for repositories below the star threshold."""
+    published = datetime.fromisoformat(entry["publishedAt"].replace("Z", "+00:00"))
+    return bool(entry["versionCode"] and entry["description"] and repo.get("license")
+                and now - published <= LOW_STAR_AGE)
 
 
 def digest(modules: list[dict]) -> str:
@@ -84,39 +92,127 @@ def build_entry(repo: dict, release: dict, asset: dict, data: bytes) -> dict | N
     }
 
 
+def fetch_json(url: str) -> dict:
+    data = json.loads(download(url))
+    if not isinstance(data, dict) or data.get("schemaVersion") != 1:
+        raise ValueError("unsupported registry schema")
+    return data
+
+
+def registry_entry(summary: dict, detail: dict, fetch) -> dict | None:
+    """The newest stable release, verified against the registry's id, size and digest."""
+    release = next((r for r in detail["releases"] if not r["prerelease"]), None)
+    if release is None:
+        return None
+    archive = release["zip"]
+    if not archive["url"].startswith(_HOST) or not 0 < archive["size"] <= MAX_ZIP:
+        return None
+    data = fetch(archive["url"])
+    found = inspect_module_zip(data)
+    if found["sha256"] != archive["sha256"].lower() or len(data) != archive["size"]:
+        raise ModuleZipError("ZIP does not match the registry digest")
+    if found["moduleProp"].get("id") != summary["id"] or found["unsafePaths"]:
+        return None
+    return {
+        "id": summary["id"],
+        "name": summary.get("name") or summary["id"],
+        "version": release["version"],
+        "versionCode": release["versionCode"],
+        "author": ", ".join(a["name"] for a in summary.get("authors") or []),
+        "description": (summary.get("summary") or "")[:500],
+        "repository": detail["source"]["fullName"],
+        "stars": summary.get("stars") or 0,
+        "publishedAt": release["publishedAt"],
+        "asset": {"url": archive["url"], "size": len(data), "sha256": found["sha256"]},
+        "riskFlags": found["riskFlags"],
+        "source": "kernelsu",
+    }
+
+
+def registry(previous: list[dict], *, fetch=download, get=fetch_json) -> tuple[list[dict], set[str]]:
+    """Entries from the official KernelSU registry, and every module id it has bound."""
+    old = {m["id"]: m for m in previous if m.get("source") == "kernelsu"}
+    try:
+        summaries = get(REGISTRY + "api/v1/modules.json")["modules"]
+    except (OSError, ValueError, KeyError, ModuleZipError) as exc:
+        log.warning("KernelSU registry: %s; keeping previous entries", exc)
+        return list(old.values()), set(old)
+    entries, ids = [], set()
+    for summary in summaries:
+        module_id = summary.get("id", "")
+        ids.add(module_id)
+        if summary.get("kind", "module") != "module":
+            continue
+        try:
+            cached = old.get(module_id)
+            if cached and cached["versionCode"] == summary["stable"]["versionCode"] \
+                    and cached["publishedAt"] == summary["stable"]["publishedAt"]:
+                entry = {**cached, "stars": summary.get("stars") or 0}
+            else:
+                if not re.fullmatch(r"[A-Za-z][A-Za-z0-9._-]+", module_id):
+                    continue
+                entry = registry_entry(summary, get(f"{REGISTRY}api/v1/modules/{module_id}.json"), fetch)
+        except (OSError, ValueError, KeyError, TypeError, ModuleZipError) as exc:
+            log.warning("%s: %s", module_id, exc)
+            entry = old.get(module_id)
+        if entry:
+            entries.append(entry)
+    return entries, ids
+
+
 def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
-        limit: int = 150, fetch=download) -> list[dict]:
-    old = {m["repository"]: m for m in previous}
+        limit: int = 150, fetch=download, get=fetch_json) -> list[dict]:
+    official, reserved = registry(previous, fetch=fetch, get=get)
+    listed = {m["repository"].lower() for m in official}
+    old = {m["repository"]: m for m in previous if m.get("source") != "kernelsu"}
+    floors: dict[str, int] = {}  # stars needed to skip the quality check
     repos: dict[str, dict] = {}
     for name in manual:
         repo = client.get_repo(name)
         repos[repo["full_name"]] = repo
-    for query in QUERIES:
+    for topic, minimum, trusted in TOPICS:
+        query = f"topic:{topic} fork:false archived:false stars:>={minimum}"
         for repo in client.search_repositories(query, sort="stars", limit=limit):
-            repos.setdefault(repo["full_name"], repo)
+            name = repo["full_name"]
+            if name not in repos:
+                repos[name] = repo
+                floors[name] = trusted
 
     entries = []
+    limited = False
     for name, repo in repos.items():
+        if name.lower() in listed:
+            continue
         try:
+            if limited:
+                raise GitHubError(429, "skipped after rate limit")
             picked = pick_asset(client.list_releases(name))
             if picked is None:
                 continue
             release, asset = picked
             cached = old.get(name)
             # Records written before versionCode existed are inspected again.
-            if cached and "versionCode" in cached and cached["asset"]["id"] == asset["id"]:
+            if cached and "versionCode" in cached and cached["asset"].get("id") == asset["id"]:
                 entry = {**cached, "stars": repo.get("stargazers_count", 0)}
             else:
                 entry = build_entry(repo, release, asset, fetch(asset["browser_download_url"]))
-        except RateLimitExceeded:
-            raise
+        except RateLimitExceeded as exc:
+            log.warning("%s: %s", name, exc)
+            limited = True
+            entry = old.get(name)
         except (GitHubError, ModuleZipError, OSError, KeyError) as exc:
             log.warning("%s: %s", name, exc)
             entry = old.get(name)  # keep the last good record
-        if entry and allowed(entry, datetime.now(timezone.utc)):
+        now = datetime.now(timezone.utc)
+        if entry and repo.get("stargazers_count", 0) < floors.get(name, 0) and not good_enough(entry, repo, now):
+            entry = None
+        if entry and allowed(entry, now):
             entries.append(entry)
 
-    # One entry per module id; the most starred repository wins.
+    # One entry per module id. The registry binds an id to a repository, so nobody else may claim it;
+    # among the rest the most starred repository wins.
+    entries = [e for e in entries if e["id"] not in reserved]
+    entries += [e for e in official if allowed(e, datetime.now(timezone.utc))]
     unique: dict[str, dict] = {}
     for entry in sorted(entries, key=lambda e: (-e["stars"], e["repository"])):
         unique.setdefault(entry["id"], entry)

@@ -45,7 +45,13 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 
 ### 模块目录
 
-`python -m orion_indexer.discovery.modules` 按 topic 和 `module-repos.txt` 找 GitHub 仓库，下载最新正式版 ZIP（上限 64 MB），只读解析后写 `modules.json`（含 SHA-256）。排除两年未发版的项目和无法解析的 ZIP，不执行任何脚本。
+`python -m orion_indexer.discovery.modules` 生成 `modules.json`，来源依次为：
+
+1. KernelSU 官方模块仓库（`modules.kernelsu.org/api/v1/`），取最新稳定版，ZIP 的大小、SHA-256 和模块 ID 必须与仓库记录一致。脚本类条目不收。仓库登记过的 ID 不允许被其他来源占用。
+2. `module-repos.txt` 手动清单。
+3. GitHub topic 搜索：`kernelsu-module` 10 星起、`magisk-module` 50 星起。低于 50 / 200 星的仓库还须有许可证、描述、`versionCode`，且一年内发过版。
+
+ZIP 上限 64 MB，只读解析，不执行任何脚本。排除两年未发版和无法解析的项目。
 
 ## 自动发布
 

@@ -241,6 +241,10 @@ def main(argv: list[str] | None = None) -> int:
                         help=f"also append an F-Droid repository ({', '.join(fdroid.REPOS)}); repeatable")
     parser.add_argument("--lsposed", nargs="?", const="", metavar="FILE",
                         help="also append the LSPosed module repository")
+    parser.add_argument("--lsposed-cache", type=Path,
+                        help="cache file for LSPosed upstream repo/media enrichment")
+    parser.add_argument("--lsposed-max-enrich", type=int, default=300,
+                        help="maximum LSPosed modules to inspect for upstream repos and icons per run")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if not args.base_url.startswith("https://"):
@@ -270,6 +274,12 @@ def main(argv: list[str] | None = None) -> int:
             items = lsposed.to_items(fetch_lsposed(args.lsposed))
             if not items:
                 raise CatalogError("lsposed: list yielded no apps")
+            # Enrich only when fetching live (or when a cache path is explicitly provided),
+            # keeping offline local-file tests fast and network-free.
+            if args.lsposed == "" or args.lsposed_cache is not None:
+                cache_path = args.lsposed_cache or (args.output_dir / "catalog" / "lsposed-cache.json")
+                resolved, icons = lsposed.enrich_items(items, cache_path=cache_path, max_fetch=args.lsposed_max_enrich)
+                log.info("lsposed enrichment: upstream_resolved=%d icons_added=%d", resolved, icons)
             extra.append(("lsposed", items))
     except (OSError, ValueError, KeyError, subprocess.SubprocessError, zipfile.BadZipFile, CatalogError) as exc:
         log.error("%s; nothing written", exc)

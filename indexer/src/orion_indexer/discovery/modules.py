@@ -10,10 +10,10 @@ import json
 import logging
 import os
 import re
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from .. import http
 from ..parsers.module_zip import ModuleZipError, inspect_module_zip
 from ..providers.github import GitHubClient, GitHubError, RateLimitExceeded
 from ..publisher.catalog import write_json
@@ -61,13 +61,16 @@ def pick_asset(releases: list[dict]) -> tuple[dict, dict] | None:
     return None
 
 
+def _id_key(module_id: str) -> str:
+    """Normalized module id matching Orion and module_store deduplication."""
+    return re.sub(r"[^a-z0-9]", "", module_id.lower())
+
+
 def download(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "orion-indexer/0.1"})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        data = response.read(MAX_ZIP + 1)
-    if len(data) > MAX_ZIP:
-        raise ModuleZipError("ZIP is too large")
-    return data
+    try:
+        return http.fetch_bytes(url, timeout=120.0, max_bytes=MAX_ZIP)
+    except http.HttpError as exc:
+        raise ModuleZipError(str(exc)) from exc
 
 
 def build_entry(repo: dict, release: dict, asset: dict, data: bytes) -> dict | None:
@@ -167,8 +170,20 @@ def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
     old = {m["repository"]: m for m in previous if m.get("source") != "kernelsu"}
     floors: dict[str, int] = {}  # stars needed to skip the quality check
     repos: dict[str, dict] = {}
+    limited = False
     for name in manual:
-        repo = client.get_repo(name)
+        if limited:
+            log.warning("manual %s: skipped after rate limit", name)
+            continue
+        try:
+            repo = client.get_repo(name)
+        except RateLimitExceeded as exc:
+            log.warning("manual %s: %s", name, exc)
+            limited = True
+            continue
+        except GitHubError as exc:
+            log.warning("manual %s: %s", name, exc)
+            continue
         repos[repo["full_name"]] = repo
     searches = []
     for topic, low, minimum, trusted in TOPICS:
@@ -176,15 +191,25 @@ def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
         # Searched separately: sorted by stars, new projects would never make the limit.
         searches.append((topic, f"{low}..{minimum - 1}", "updated", trusted))
     for topic, stars, sort, trusted in searches:
+        if limited:
+            break
         query = f"topic:{topic} fork:false archived:false stars:{stars}"
-        for repo in client.search_repositories(query, sort=sort, limit=limit):
+        try:
+            found = client.search_repositories(query, sort=sort, limit=limit)
+        except RateLimitExceeded as exc:
+            log.warning("search %r: %s", query, exc)
+            limited = True
+            break
+        except GitHubError as exc:
+            log.warning("search %r: %s", query, exc)
+            continue
+        for repo in found:
             name = repo["full_name"]
             if name not in repos:
                 repos[name] = repo
                 floors[name] = trusted
 
     entries = []
-    limited = False
     for name, repo in repos.items():
         if name.lower() in listed:
             continue
@@ -214,13 +239,14 @@ def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
         if entry and allowed(entry, now):
             entries.append(entry)
 
-    # One entry per module id. The registry binds an id to a repository, so nobody else may claim it;
-    # among the rest the most starred repository wins.
-    entries = [e for e in entries if e["id"] not in reserved]
+    # One entry per normalized module id. The registry binds an id to a repository, so nobody else
+    # may claim it; among the rest the most starred repository wins.
+    reserved_keys = {_id_key(mid) for mid in reserved}
+    entries = [e for e in entries if _id_key(e["id"]) not in reserved_keys]
     entries += [e for e in official if allowed(e, datetime.now(timezone.utc))]
     unique: dict[str, dict] = {}
     for entry in sorted(entries, key=lambda e: (-e["stars"], e["repository"])):
-        unique.setdefault(entry["id"], entry)
+        unique.setdefault(_id_key(entry["id"]), entry)
     return list(unique.values())
 
 

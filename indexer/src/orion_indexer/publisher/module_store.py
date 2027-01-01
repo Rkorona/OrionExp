@@ -5,10 +5,10 @@ import argparse
 import json
 import logging
 import re
-import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+from .. import http
 from .catalog import write_json
 
 log = logging.getLogger("orion_module_store")
@@ -59,9 +59,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
-        with urllib.request.urlopen(UPSTREAM, timeout=60) as response:
-            upstream = json.load(response)
-        if not upstream.get("modules"):
+        upstream = json.loads(http.fetch_bytes(UPSTREAM, timeout=60.0))
+        if not isinstance(upstream, dict) or not upstream.get("modules"):
             raise ValueError("upstream has no modules")
         ours = json.loads(args.modules.read_text(encoding="utf-8"))["modules"]
         merged = merge(upstream, ours)

@@ -11,9 +11,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from pathlib import Path
 from typing import Callable, Mapping
+
+from .. import http
 
 log = logging.getLogger(__name__)
 
@@ -41,19 +44,8 @@ class Response:
 Transport = Callable[[str, dict[str, str], float], Response]
 
 
-class _SafeRedirect(urllib.request.HTTPRedirectHandler):
-    """Never forward the token to a different host."""
-
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        new = super().redirect_request(req, fp, code, msg, headers, newurl)
-        if new is not None:
-            target = urllib.parse.urlsplit(newurl)
-            if target.scheme != "https" or target.hostname != urllib.parse.urlsplit(req.full_url).hostname:
-                new.remove_header("Authorization")
-        return new
-
-
-_opener = urllib.request.build_opener(_SafeRedirect)
+_SafeRedirect = http.SafeRedirect
+_opener = http.safe_opener
 
 
 def urllib_transport(url: str, headers: dict[str, str], timeout: float) -> Response:
@@ -116,9 +108,13 @@ class GitHubClient:
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
             fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-            with os.fdopen(fd, "w", encoding="utf-8") as handle:
-                json.dump({"etag": etag, "data": data}, handle)
-            os.replace(tmp, path)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                    json.dump({"etag": etag, "data": data}, handle)
+                os.replace(tmp, path)
+            finally:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
         except OSError as exc:  # a cache failure must not fail the run
             log.warning("cannot write cache: %s", exc)
 
@@ -134,9 +130,15 @@ class GitHubClient:
         """Return the wait in seconds if this response is a rate-limit rejection."""
         if response.status not in (403, 429):
             return None
-        retry_after = response.headers.get("retry-after", "")
+        retry_after = response.headers.get("retry-after", "").strip()
         if retry_after.isdigit():
             return float(retry_after)
+        if retry_after:
+            try:
+                dt = parsedate_to_datetime(retry_after)
+                return max(dt.timestamp() - self._clock(), 0.0)
+            except (TypeError, ValueError):
+                pass
         if response.headers.get("x-ratelimit-remaining") == "0":
             reset = response.headers.get("x-ratelimit-reset", "")
             return max(float(reset) - self._clock(), 0) + 1 if reset.isdigit() else 60.0
@@ -151,7 +153,7 @@ class GitHubClient:
         cached = self._cache_load(url)
         headers = {
             "Accept": "application/vnd.github+json",
-            "User-Agent": "orion-indexer/0.1",
+            "User-Agent": http.USER_AGENT,
             "X-GitHub-Api-Version": "2022-11-28",
         }
         if self._token:

@@ -20,6 +20,9 @@ def _token(pattern: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])")
 
 
+_COMPILED_ABIS = tuple((abi, _token(pattern)) for abi, pattern in _ABI_PATTERNS)
+
+
 # Dropped when anything else exists: debug builds. See select_release.
 _DEBUG = _token(r"debug")
 # Never offered. Bare "linux"/"alpine" may be part of an app name, so require a version or arch.
@@ -39,8 +42,7 @@ def asset_format(name: str) -> str | None:
 def infer_abis(name: str) -> list[str]:
     rest = name.lower()
     found = []
-    for abi, pattern in _ABI_PATTERNS:
-        regex = re.compile(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])")
+    for abi, regex in _COMPILED_ABIS:
         if regex.search(rest):
             found.append(abi)
             rest = regex.sub(" ", rest)

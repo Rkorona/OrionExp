@@ -7,17 +7,17 @@ from __future__ import annotations
 
 import logging
 import re
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 from typing import Callable
 from urllib.parse import urljoin, urlparse
+
+from .. import http
 
 log = logging.getLogger(__name__)
 
 MAX_SCREENSHOTS = 8
 MAX_README_BYTES = 512 * 1024
-USER_AGENT = "orion-indexer/0.1"
+USER_AGENT = http.USER_AGENT
 
 # Ordered icon paths aligned with Orion-Store's official submission detector.
 ICON_PATHS = (
@@ -163,23 +163,13 @@ def extract_media_from_readme(readme: str, repo: str, *, ref: str = "HEAD") -> t
 
 
 def _default_exists(url: str, timeout: float = 10.0) -> bool:
-    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            ctype = resp.headers.get("Content-Type", "").lower()
-            return 200 <= resp.status < 300 and (not ctype or ctype.startswith("image/"))
-    except (urllib.error.URLError, OSError):
-        return False
+    return http.fetch_head_ok(url, timeout=timeout, headers={"User-Agent": USER_AGENT}, content_type_prefix="image/")
 
 
 def _default_fetch_text(url: str, timeout: float = 15.0) -> str | None:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            if resp.status != 200:
-                return None
-            return resp.read(MAX_README_BYTES).decode("utf-8", errors="replace")
-    except (urllib.error.URLError, OSError):
+        return http.fetch_text(url, timeout=timeout, max_bytes=MAX_README_BYTES, headers={"User-Agent": USER_AGENT}, errors="replace")
+    except OSError:
         return None
 
 

@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
+from .. import http
 from ..providers import fdroid, fdroid_verify, lsposed
 from . import categories
 from .catalog import CatalogError, load_catalog, write_json
@@ -35,8 +36,9 @@ endorsed by Orion Store.
 - Original data: Copyright (C) 2025-2026 RookieEnough (RookieZ), GPL-3.0
 - Orion Store: https://github.com/RookieEnough/Orion-Store
 - Orion-Data: https://github.com/RookieEnough/Orion-Data
-- Changes: {added} entries with ids starting "oe-gh-" were appended to apps.json; the
-  app list address and announcement in config.json were changed. Official app entries
+- Changes: {added} entries with ids starting "oe-gh-" were appended to apps.json;
+  optional variant files also include "oe-fd-" and/or "oe-lsp-" entries. The app
+  list address and announcement in config.json were changed. Official app entries
   are unmodified.
 
 This catalog is distributed under GPL-3.0, see LICENSE. The apps it links to keep their
@@ -52,9 +54,9 @@ _HOST_PREFIX = "https://github.com/"
 def fetch_text(source: str) -> str:
     """Read a local file or an https URL."""
     if source.startswith("https://"):
-        request = urllib.request.Request(source, headers={"User-Agent": "orion-indexer/0.1"})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            return response.read().decode("utf-8")
+        return http.fetch_text(source, timeout=60.0)
+    if source.startswith("http://"):
+        raise ValueError(f"insecure http:// URL is not allowed: {source}")
     return Path(source).read_text(encoding="utf-8")
 
 
@@ -127,6 +129,8 @@ def append_fdroid(merged: list[dict], items: list[dict], *, skipped: list[dict] 
             continue
         merged.append(item)
         packages[package] = item["id"]
+        if source:
+            repos[source] = item["id"]
         added += 1
     return added
 
@@ -217,6 +221,8 @@ def merge(official: list[dict], records: list[dict], *, min_stars: int,
             merged.append(to_app_item(record))
             if package:
                 packages[package] = merged[-1]["id"]
+            if repo:
+                known[repo] = merged[-1]["id"]
             stats["added"] += 1
     return merged, stats
 
@@ -252,6 +258,8 @@ def main(argv: list[str] | None = None) -> int:
         extra = []
         for spec in args.fdroid:
             name, _, source = spec.partition("=")
+            if name not in fdroid.REPOS:
+                raise CatalogError(f"unknown F-Droid repository '{name}' (expected one of: {', '.join(fdroid.REPOS)})")
             # A local file is for testing and is trusted as is.
             index = fetch_json(source) if source else fdroid_verify.fetch_index(name, fdroid.REPOS[name][1])
             items = fdroid.to_items(index, name)

@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import io
 import struct
-import urllib.request
 import zipfile
 import zlib
 from http.client import HTTPException
+
+from .. import http
 
 BLOCK = 64 * 1024
 MAX_MANIFEST = 8 * 1024 * 1024
@@ -42,15 +43,7 @@ class RangeFile(io.RawIOBase):
         return self.pos
 
     def _fetch(self, start: int, end: int) -> bytes:
-        request = urllib.request.Request(
-            self.url, headers={"Range": f"bytes={start}-{end}", "User-Agent": "orion-indexer/0.1"})
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            if response.status != 206:
-                raise OSError(f"range request not honoured (HTTP {response.status})")
-            data = response.read(end - start + 1)
-        if len(data) != end - start + 1:
-            raise OSError("short range response")
-        return data
+        return http.fetch_range(self.url, start, end, timeout=self.timeout)
 
     def read(self, count=-1):
         end = self.size if count is None or count < 0 else min(self.size, self.pos + count)

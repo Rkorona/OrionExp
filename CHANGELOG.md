@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- 新增 LSPosed 官方模块仓库源，在 Bridge 中单独开关（默认关闭），重启 Orion 后生效。不限星数，预发布版和 debug 版有标注。
+- 模块目录接入 KernelSU 官方模块仓库，并放宽 GitHub 模块的星数门槛。
+
 ## 1.4.0
 
 - Orion 面具页合并显示扩展模块（需要新版 Bridge）。

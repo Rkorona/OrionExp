@@ -64,6 +64,11 @@ jobs:
           orion-aggregate --catalog ../site/catalog/candidates.json --output-dir ../site \
             --base-url "https://${OWNER,,}.github.io/$REPO" --min-stars "$MIN_STARS" \
             --fdroid izzy --fdroid fdroid
+      - name: Merge module list for Orion
+        working-directory: indexer
+        # A failure keeps the previously published list.
+        continue-on-error: true
+        run: python -m orion_indexer.publisher.module_store --modules ../site/catalog/modules.json --output ../site/magisk-modules.json
       - name: Publish
         working-directory: site
         env:

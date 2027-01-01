@@ -72,6 +72,7 @@ def build_entry(repo: dict, release: dict, asset: dict, data: bytes) -> dict | N
         "id": prop["id"],
         "name": prop.get("name") or repo["name"],
         "version": prop.get("version") or release["tag_name"],
+        "versionCode": int(code) if (code := str(prop.get("versionCode", "")).strip()).isdigit() else 0,
         "author": prop.get("author") or repo["full_name"].split("/")[0],
         "description": (prop.get("description") or repo.get("description") or "")[:500],
         "repository": repo["full_name"],
@@ -102,7 +103,8 @@ def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
                 continue
             release, asset = picked
             cached = old.get(name)
-            if cached and cached["asset"]["id"] == asset["id"]:
+            # Records written before versionCode existed are inspected again.
+            if cached and "versionCode" in cached and cached["asset"]["id"] == asset["id"]:
                 entry = {**cached, "stars": repo.get("stargazers_count", 0)}
             else:
                 entry = build_entry(repo, release, asset, fetch(asset["browser_download_url"]))

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Orion 面具页合并显示扩展模块（需要新版 Bridge）。
 - 扩展目录的 GitHub 和 F-Droid 条目按内容归入官方分类，不再全部是 Utility。
 - 应用目录和模块目录不再过滤 ReVanced/Morphe 类补丁项目。
 

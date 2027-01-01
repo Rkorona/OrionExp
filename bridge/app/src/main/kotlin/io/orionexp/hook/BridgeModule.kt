@@ -62,9 +62,34 @@ class BridgeModule : XposedModule() {
             } catch (t: Throwable) {
                 log(Log.ERROR, TAG, "probe failed: ${t.javaClass.name}")
             }
+            try {
+                val app = chain.getArg(0) as Application
+                hookModuleList(app.classLoader, apkPath)
+            } catch (t: Throwable) {
+                log(Log.ERROR, TAG, "module redirect failed: ${t.javaClass.name}")
+            }
             chain.proceed()
         }
         if (verbose) info("probe hook installed")
+    }
+
+    private fun hookModuleList(classLoader: ClassLoader, apkPath: String) {
+        val fetch = ModuleRedirect.find(classLoader, apkPath)
+        if (fetch == null) {
+            info("module redirect skipped: no unique fetch method")
+            return
+        }
+        hook(fetch).intercept { chain ->
+            val urls = ModuleRedirect.rewrite(chain.getArg(0), BridgeSettings.DEFAULT_MODULES_URL)
+            if (urls == null) {
+                chain.proceed()
+            } else {
+                val args = chain.args.toTypedArray()
+                args[0] = urls
+                chain.proceed(args)
+            }
+        }
+        info("module redirect applied")
     }
 
     private fun info(message: String) = log(Log.INFO, TAG, message)

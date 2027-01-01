@@ -14,6 +14,8 @@ object BridgeSettings {
     const val DEFAULT_EXPANSION_URL = "https://rkorona.github.io/OrionExp/apps.json"
     const val DEFAULT_NODEBUG_URL = "https://rkorona.github.io/OrionExp/apps-nodebug.json"
 
+    const val DEFAULT_MODULES_URL = "https://rkorona.github.io/OrionExp/magisk-modules.json"
+
     fun resolveUrl(
         customUrl: String?,
         hideDebug: Boolean,

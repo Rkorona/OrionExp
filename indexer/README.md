@@ -12,7 +12,7 @@ GITHUB_TOKEN=$(gh auth token) .venv/bin/orion-indexer --max-repos 30
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-输出默认写到 `../dist/catalog/candidates.json`。查询定义在 `queries/`。`repos.txt` 是手动收录清单（每行 `owner/repo`），不受 topic、`--max-repos` 和星数门槛限制。
+输出默认写到 `../dist/catalog/candidates.json`。查询定义在 `queries/`；带 `new_projects: true` 的是 3–19 星新项目通道，每次最多扫描 100 个（不占 `--max-repos`），要求有许可证、描述且一年内发过版。`repos.txt` 是手动收录清单（每行 `owner/repo`），不受 topic、`--max-repos` 和星数门槛限制。
 
 ## 行为
 
@@ -35,7 +35,7 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 .venv/bin/orion-aggregate --base-url https://<托管目录>
 ```
 
-读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 5 星以上（`--min-stars`）。扩展条目的 `packageName` 和版本号用 HTTP Range 从 APK 清单读取（`--max-apk`），按包名与官方去重；解析失败的条目没有包名。
+读取候选目录和官方 `apps.json` / `config.json`，输出到 `../dist/orion/`。同时生成署名用的 `README.md`、`NOTICE.md` 和 `LICENSE`，托管时需一并发布。官方条目原样保留，扩展条目跳过已收录仓库，默认要求 3 星以上（`--min-stars`）。扩展条目的 `packageName` 和版本号用 HTTP Range 从 APK 清单读取（`--max-apk`），按包名与官方去重；解析失败的条目没有包名。
 
 发布前检查官方数据的关键字段（覆盖率和类型），不符合时退出码 `2`、不写任何文件，线上保留上一版。被去重跳过的条目记录在 `dedupe-report.json`（仓库、包名、原因、匹配到的条目 id）。
 
@@ -49,7 +49,7 @@ APK 签名解析、`.apks/.xapk` 元数据、GitLab/Codeberg、线上模块目�
 
 1. KernelSU 官方模块仓库（`modules.kernelsu.org/api/v1/`），取最新稳定版，ZIP 的大小、SHA-256 和模块 ID 必须与仓库记录一致。脚本类条目不收。仓库登记过的 ID 不允许被其他来源占用。
 2. `module-repos.txt` 手动清单。
-3. GitHub topic 搜索：`kernelsu-module` 10 星起、`magisk-module` 50 星起。低于 50 / 200 星的仓库还须有许可证、描述、`versionCode`，且一年内发过版。
+3. GitHub topic 搜索：`kernelsu-module` 3 星起、`magisk-module` 10 星起（10 / 50 星以下按更新时间单独搜索）。低于 50 / 200 星的仓库还须有许可证、描述、`versionCode`，且一年内发过版。
 
 ZIP 上限 64 MB，只读解析，不执行任何脚本。排除两年未发版和无法解析的项目。
 

@@ -10,7 +10,7 @@ on:
         default: "200"
       min_stars:
         description: Minimum stars for discovered apps
-        default: "5"
+        default: "3"
 
 permissions:
   contents: write
@@ -57,7 +57,7 @@ jobs:
       - name: Aggregate
         working-directory: indexer
         env:
-          MIN_STARS: ${{ inputs.min_stars || '5' }}
+          MIN_STARS: ${{ inputs.min_stars || '3' }}
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.event.repository.name }}
         run: |

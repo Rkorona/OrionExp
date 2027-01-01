@@ -21,8 +21,8 @@ from ..publisher.catalog import write_json
 log = logging.getLogger("orion_modules")
 
 REGISTRY = "https://modules.kernelsu.org/"
-# (topic, search floor, stars at which a repository is listed without the quality check)
-TOPICS = (("kernelsu-module", 10, 50), ("magisk-module", 50, 200))
+# (topic, new-project floor, established floor, stars that skip the quality check)
+TOPICS = (("kernelsu-module", 3, 10, 50), ("magisk-module", 10, 50, 200))
 LOW_STAR_AGE = timedelta(days=365)
 MAX_ZIP = 64 * 1024 * 1024
 _HOST = "https://github.com/"
@@ -170,9 +170,14 @@ def run(client: GitHubClient, previous: list[dict], manual: list[str], *,
     for name in manual:
         repo = client.get_repo(name)
         repos[repo["full_name"]] = repo
-    for topic, minimum, trusted in TOPICS:
-        query = f"topic:{topic} fork:false archived:false stars:>={minimum}"
-        for repo in client.search_repositories(query, sort="stars", limit=limit):
+    searches = []
+    for topic, low, minimum, trusted in TOPICS:
+        searches.append((topic, f">={minimum}", "stars", trusted))
+        # Searched separately: sorted by stars, new projects would never make the limit.
+        searches.append((topic, f"{low}..{minimum - 1}", "updated", trusted))
+    for topic, stars, sort, trusted in searches:
+        query = f"topic:{topic} fork:false archived:false stars:{stars}"
+        for repo in client.search_repositories(query, sort=sort, limit=limit):
             name = repo["full_name"]
             if name not in repos:
                 repos[name] = repo

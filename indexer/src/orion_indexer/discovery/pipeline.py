@@ -51,6 +51,12 @@ def _discover(client: GitHubClient, queries: list[Query], now: datetime, result:
     return repos
 
 
+def _good_new(repo: dict, release: dict, now: datetime) -> bool:
+    """New projects need a license, a description and a release within a year."""
+    cutoff = (now - timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return bool(repo.get("license") and repo.get("description") and release["published_at"] >= cutoff)
+
+
 def run(
     client: GitHubClient,
     queries: list[Query],
@@ -58,6 +64,7 @@ def run(
     *,
     include_prereleases: bool = False,
     max_repos: int | None = None,
+    max_new: int = 100,
     now: datetime | None = None,
     scan_state: dict[str, str] | None = None,
     manual: list[str] | None = None,
@@ -91,8 +98,13 @@ def run(
         return old["verification"]["lastCheckedAt"] if old else ""
 
     pending = sorted(repos.items(), key=age)
+    # New projects rotate in their own quota so they cannot starve established ones.
+    new_ids = {q.id for q in queries if q.new_projects}
+    new = [item for item in pending if item[1][1] in new_ids][:max_new]
+    pending = [item for item in pending if item[1][1] not in new_ids]
     if max_repos is not None:
         pending = pending[:max_repos]
+    pending += new
     pending = picked + pending
 
     for repo_id, (repo, query_id) in pending:
@@ -119,6 +131,8 @@ def run(
         scan_state[str(repo_id)] = stamp
         try:
             selected = select_release(releases, include_prereleases=include_prereleases)
+            if selected is not None and query_id in new_ids and not _good_new(repo, selected[0], now):
+                selected = None
             if selected is None:
                 result.removed += records.pop(key, None) is not None
                 result.skipped += 1

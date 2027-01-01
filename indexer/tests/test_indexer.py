@@ -73,6 +73,17 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(select_release(releases, include_prereleases=True)[0]["tag_name"], "v2")
 
 
+class NewProjectTests(unittest.TestCase):
+    def test_own_quota_and_quality_gate(self):
+        queries = [Query("q", "topic:android"), Query("n", "topic:android stars:3..19", new_projects=True)]
+        good = {**REPO, "id": 2, "full_name": "o/good", "license": {"key": "mit"}, "description": "d"}
+        bare = {**REPO, "id": 3, "full_name": "o/bare"}
+        c, _, _ = client([search(REPO), search(good, bare), response(data=[release()]),
+                          response(data=[release()]), response(data=[release()])])
+        result = run(c, queries, [], max_repos=1, max_new=2, now=NOW)
+        self.assertEqual({a["id"] for a in result.apps}, {"app:github:1", "app:github:2"})
+
+
 class ClientTests(unittest.TestCase):
     def test_etag_cache(self):
         with tempfile.TemporaryDirectory() as tmp:

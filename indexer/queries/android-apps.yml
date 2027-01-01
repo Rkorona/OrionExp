@@ -63,3 +63,35 @@ queries:
     max_results: 200
     pushed_within_days: 730
     sort: stars
+
+  # New projects (3..19 stars): own scan quota and quality gate.
+  - id: android-app-new
+    expression: "topic:android-app fork:false archived:false stars:3..19"
+    max_results: 200
+    pushed_within_days: 180
+    sort: updated
+    new_projects: true
+  - id: android-application-new
+    expression: "topic:android-application fork:false archived:false stars:3..19"
+    max_results: 200
+    pushed_within_days: 180
+    sort: updated
+    new_projects: true
+  - id: foss-android-new
+    expression: "topic:android topic:foss fork:false archived:false stars:3..19"
+    max_results: 200
+    pushed_within_days: 180
+    sort: updated
+    new_projects: true
+  - id: lsposed-new
+    expression: "topic:lsposed fork:false archived:false stars:3..19"
+    max_results: 200
+    pushed_within_days: 180
+    sort: updated
+    new_projects: true
+  - id: xposed-module-new
+    expression: "topic:xposed-module fork:false archived:false stars:3..19"
+    max_results: 200
+    pushed_within_days: 180
+    sort: updated
+    new_projects: true

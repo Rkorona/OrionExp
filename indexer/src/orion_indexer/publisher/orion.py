@@ -230,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--official-notice", default=OFFICIAL_NOTICE, help="URL or file")
     parser.add_argument("--official-license", default=OFFICIAL_LICENSE, help="URL or file")
     parser.add_argument("--output-dir", type=Path, default=Path("../dist/orion"))
-    parser.add_argument("--min-stars", type=int, default=5)
+    parser.add_argument("--min-stars", type=int, default=3)
     parser.add_argument("--fdroid", action="append", default=[], metavar="NAME[=FILE]",
                         help=f"also append an F-Droid repository ({', '.join(fdroid.REPOS)}); repeatable")
     parser.add_argument("--lsposed", nargs="?", const="", metavar="FILE",

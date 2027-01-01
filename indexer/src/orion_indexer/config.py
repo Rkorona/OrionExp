@@ -20,9 +20,10 @@ class Query:
     max_results: int = 100
     pushed_within_days: int | None = None
     sort: str = "updated"
+    new_projects: bool = False  # low-star tier: own scan quota and quality gate
 
 
-_ALLOWED = {"id", "expression", "enabled", "max_results", "pushed_within_days", "sort"}
+_ALLOWED = {"id", "expression", "enabled", "max_results", "pushed_within_days", "sort", "new_projects"}
 
 
 def _is_int(value: object) -> bool:
@@ -55,6 +56,8 @@ def load_queries(path: Path) -> list[Query]:
             query = Query(**raw)
             if not isinstance(query.enabled, bool):
                 raise ConfigError(f"{file}: {query_id}: 'enabled' must be true or false")
+            if not isinstance(query.new_projects, bool):
+                raise ConfigError(f"{file}: {query_id}: 'new_projects' must be true or false")
             if not _is_int(query.max_results) or not 1 <= query.max_results <= 1000:
                 raise ConfigError(f"{file}: {query_id}: 'max_results' must be 1..1000")
             days = query.pushed_within_days

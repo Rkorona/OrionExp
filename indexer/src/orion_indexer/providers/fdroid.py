@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+from ..publisher import categories
+
 # name -> (index URL, repository base URL, package page prefix)
 REPOS = {
     "izzy": ("https://apt.izzysoft.de/fdroid/repo/index-v2.json",
@@ -71,7 +73,8 @@ def to_items(index: dict, repo: str, *, max_age_days: int = 365,
             "description": description,
             "icon": base + icon["name"] if icon else "",
             "author": meta.get("authorName") or repo,
-            "category": "Utility",
+            "category": categories.from_fdroid(
+                meta.get("categories") or [], f"{_text(meta.get('name'))} {_text(meta.get('summary'))}"),
             "platform": "Android",
             "githubRepo": "",
             "repoUrl": page + package,

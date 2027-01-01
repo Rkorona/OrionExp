@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 扩展目录的 GitHub 和 F-Droid 条目按内容归入官方分类，不再全部是 Utility。
 - 应用目录和模块目录不再过滤 ReVanced/Morphe 类补丁项目。
 
 ## 1.3.0

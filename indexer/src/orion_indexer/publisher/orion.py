@@ -18,6 +18,7 @@ from itertools import combinations
 from pathlib import Path
 
 from ..providers import fdroid, fdroid_verify
+from . import categories
 from .catalog import CatalogError, load_catalog, write_json
 
 log = logging.getLogger("orion_aggregate")
@@ -151,7 +152,8 @@ def to_app_item(record: dict) -> dict:
         "description": record.get("description", ""),
         "icon": media.get("icon", ""),
         "author": repo.split("/")[0],
-        "category": "Utility",
+        "category": categories.from_github(
+            record["name"], record.get("description", ""), record.get("topics", [])),
         "platform": "Android",
         "githubRepo": repo,
         "repoUrl": record["source"]["repositoryUrl"],

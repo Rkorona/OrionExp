@@ -243,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="also append the LSPosed module repository")
     parser.add_argument("--lsposed-cache", type=Path,
                         help="cache file for LSPosed upstream repo/media enrichment")
-    parser.add_argument("--lsposed-max-enrich", type=int, default=300,
+    parser.add_argument("--lsposed-max-enrich", type=int, default=1500,
                         help="maximum LSPosed modules to inspect for upstream repos and icons per run")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")

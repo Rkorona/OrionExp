@@ -5,6 +5,7 @@ so Orion must not compare or replace the download with them.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import json
 import logging
 import re
@@ -250,12 +251,55 @@ def _save_cache(path: Path | None, cache: dict[str, dict]) -> None:
         log.warning("lsposed: cannot write cache %s: %s", path, exc)
 
 
+def _enrich_one(
+    item: dict,
+    *,
+    fetch_text: Callable[[str], str | None],
+    media_fetcher: Callable[[str], dict[str, object]],
+    stamp: str,
+) -> tuple[str, dict]:
+    package = item["packageName"]
+    upstream = item.get("sourceCode") or ""
+    if not upstream:
+        mirror_readme = fetch_text(f"https://raw.githubusercontent.com/Xposed-Modules-Repo/{package}/HEAD/README.md")
+        if mirror_readme is None:
+            mirror_readme = fetch_text(f"https://raw.githubusercontent.com/Xposed-Modules-Repo/{package}/HEAD/readme.md")
+        if mirror_readme:
+            upstream = extract_upstream_repo(mirror_readme, package)
+    icon = item.get("icon") or ""
+    screenshots = list(item.get("screenshots") or [])
+    slug = _github_slug(upstream) if upstream else None
+    if not icon and slug:
+        try:
+            media = media_fetcher(slug)
+            icon = str(media.get("icon") or "")
+            if not screenshots and isinstance(media.get("screenshots"), list):
+                screenshots = list(media["screenshots"])
+        except OSError as exc:
+            log.warning("lsposed: media fetch failed for %s (%s): %s", package, slug, exc)
+    if not icon:
+        try:
+            mirror_media = media_fetcher(f"Xposed-Modules-Repo/{package}")
+            icon = str(mirror_media.get("icon") or "")
+            if not screenshots and isinstance(mirror_media.get("screenshots"), list):
+                screenshots = list(mirror_media["screenshots"])
+        except OSError as exc:
+            log.warning("lsposed: mirror media fetch failed for %s: %s", package, exc)
+    return package, {
+        "upstream": upstream,
+        "icon": icon,
+        "screenshots": screenshots,
+        "checkedAt": stamp,
+    }
+
+
 def enrich_items(
     items: list[dict],
     *,
     cache_path: Path | None = None,
-    max_fetch: int = 300,
+    max_fetch: int = 1500,
     max_age_days: int = 30,
+    max_workers: int = 8,
     fetch_text: Callable[[str], str | None] = repo_media._default_fetch_text,
     media_fetcher: Callable[[str], dict[str, object]] = repo_media.fetch_repo_media,
     now: datetime | None = None,
@@ -270,53 +314,41 @@ def enrich_items(
     cutoff = (current - timedelta(days=max_age_days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     stamp = current.strftime("%Y-%m-%dT%H:%M:%SZ")
     cache = _load_cache(cache_path)
-    fetched = resolved = icons = 0
+    resolved = icons = 0
 
+    to_fetch: list[dict] = []
     for item in items:
         package = item.get("packageName", "")
         if not package:
             continue
         cached = cache.get(package)
         if not isinstance(cached, dict) or (cached.get("checkedAt") or "") < cutoff:
-            if fetched >= max_fetch:
-                if not isinstance(cached, dict):
-                    continue
-            else:
-                fetched += 1
-                upstream = item.get("sourceCode") or ""
-                if not upstream:
-                    mirror_readme = fetch_text(f"https://raw.githubusercontent.com/Xposed-Modules-Repo/{package}/HEAD/README.md")
-                    if mirror_readme is None:
-                        mirror_readme = fetch_text(f"https://raw.githubusercontent.com/Xposed-Modules-Repo/{package}/HEAD/readme.md")
-                    if mirror_readme:
-                        upstream = extract_upstream_repo(mirror_readme, package)
-                icon = item.get("icon") or ""
-                screenshots = list(item.get("screenshots") or [])
-                slug = _github_slug(upstream) if upstream else None
-                if not icon and slug:
-                    try:
-                        media = media_fetcher(slug)
-                        icon = str(media.get("icon") or "")
-                        if not screenshots and isinstance(media.get("screenshots"), list):
-                            screenshots = list(media["screenshots"])
-                    except OSError as exc:
-                        log.warning("lsposed: media fetch failed for %s (%s): %s", package, slug, exc)
-                if not icon:
-                    try:
-                        mirror_media = media_fetcher(f"Xposed-Modules-Repo/{package}")
-                        icon = str(mirror_media.get("icon") or "")
-                        if not screenshots and isinstance(mirror_media.get("screenshots"), list):
-                            screenshots = list(mirror_media["screenshots"])
-                    except OSError as exc:
-                        log.warning("lsposed: mirror media fetch failed for %s: %s", package, exc)
-                cached = {
-                    "upstream": upstream,
-                    "icon": icon,
-                    "screenshots": screenshots,
-                    "checkedAt": stamp,
-                }
-                cache[package] = cached
+            if len(to_fetch) < max_fetch:
+                to_fetch.append(item)
 
+    if to_fetch:
+        if max_workers <= 1 or len(to_fetch) == 1:
+            results = [
+                _enrich_one(item, fetch_text=fetch_text, media_fetcher=media_fetcher, stamp=stamp)
+                for item in to_fetch
+            ]
+        else:
+            with ThreadPoolExecutor(max_workers=min(max_workers, len(to_fetch))) as pool:
+                results = list(pool.map(
+                    lambda it: _enrich_one(it, fetch_text=fetch_text, media_fetcher=media_fetcher, stamp=stamp),
+                    to_fetch,
+                ))
+        # Apply cache updates on the main thread to avoid shared mutable state races.
+        for package, entry in results:
+            cache[package] = entry
+
+    for item in items:
+        package = item.get("packageName", "")
+        if not package:
+            continue
+        cached = cache.get(package)
+        if not isinstance(cached, dict):
+            continue
         if cached.get("upstream") and not item.get("sourceCode"):
             item["sourceCode"] = cached["upstream"]
             item["repoUrl"] = cached["upstream"]

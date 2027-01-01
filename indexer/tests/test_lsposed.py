@@ -32,6 +32,15 @@ class LsposedTest(unittest.TestCase):
         self.assertEqual(items(release("1-1", "a.apk"), hide=True), [])
         self.assertEqual(items(release("1-1", "a.apk", "2025-01-01T00:00:00Z")), [])
 
+    def test_repo_url_prefers_author_repository(self):
+        mirror = "https://github.com/Xposed-Modules-Repo/a.b"
+        author = "https://github.com/someone/demo"
+        apk = release("1-1", "a.apk")
+        self.assertEqual(items(apk, url=mirror, sourceUrl=author)[0]["repoUrl"], author)
+        self.assertEqual(items(apk, url=mirror, homepageUrl=author)[0]["repoUrl"], author)
+        for other in ("https://example.com/demo", "https://github.com/someone"):
+            self.assertEqual(items(apk, url=mirror, sourceUrl=other)[0]["repoUrl"], mirror)
+
 
 if __name__ == "__main__":
     unittest.main()

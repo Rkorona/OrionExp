@@ -74,6 +74,9 @@ def to_items(modules: list[dict], *, max_age_days: int = 365, now: datetime | No
         version = re.sub(r"^\d+-", "", release.get("tagName") or release.get("name") or "")
         authors = module.get("collaborators") or []
         links = [module.get("sourceUrl"), module.get("homepageUrl")]
+        # The author's repository; "url" is only the Xposed-Modules-Repo release mirror.
+        upstream = next((u for u in links if isinstance(u, str) and u.startswith(_HOST)
+                         and "/" in u[len(_HOST):].strip("/")), "")
         items.append({
             "id": f"oe-lsp-{package}",
             "name": name,
@@ -83,7 +86,7 @@ def to_items(modules: list[dict], *, max_age_days: int = 365, now: datetime | No
             "category": categories.from_github(name, summary, ["lsposed", "xposed-module"]),
             "platform": "Android",
             "githubRepo": "",
-            "repoUrl": module.get("url") or f"{_HOST}Xposed-Modules-Repo/{package}",
+            "repoUrl": upstream or module.get("url") or f"{_HOST}Xposed-Modules-Repo/{package}",
             "packageName": package,
             "version": version,
             "latestVersion": version,
@@ -91,6 +94,6 @@ def to_items(modules: list[dict], *, max_age_days: int = 365, now: datetime | No
             "size": f"{variants[0]['size'] / 1024 ** 2:.1f} MB",
             "variants": variants,
             # Used for deduplication only and removed before publishing.
-            "sourceCode": next((u for u in links if isinstance(u, str) and u.startswith(_HOST)), ""),
+            "sourceCode": upstream,
         })
     return items

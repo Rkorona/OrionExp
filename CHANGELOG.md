@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 
 - Orion 面具页合并显示扩展模块（需要新版 Bridge）。
 - 扩展目录的 GitHub 和 F-Droid 条目按内容归入官方分类，不再全部是 Utility。

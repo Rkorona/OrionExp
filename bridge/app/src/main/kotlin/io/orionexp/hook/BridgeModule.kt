@@ -32,6 +32,7 @@ class BridgeModule : XposedModule() {
                 hideDebug,
                 izzy = prefs.getBoolean(BridgeSettings.KEY_SOURCE_IZZY, false),
                 fdroid = prefs.getBoolean(BridgeSettings.KEY_SOURCE_FDROID, false),
+                lsposed = prefs.getBoolean(BridgeSettings.KEY_SOURCE_LSPOSED, false),
             )
             if (verbose) {
                 info(

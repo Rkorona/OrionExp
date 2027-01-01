@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
 
-from ..providers import fdroid, fdroid_verify
+from ..providers import fdroid, fdroid_verify, lsposed
 from . import categories
 from .catalog import CatalogError, load_catalog, write_json
 
@@ -104,7 +104,7 @@ def strip_debug_entries(apps: list[dict]) -> list[dict]:
     return [
         app for app in apps
         if not (
-            str(app.get("id", "")).startswith("oe-gh-")
+            str(app.get("id", "")).startswith(("oe-gh-", "oe-lsp-"))
             and str(app.get("description", "")).startswith(DEBUG_PREFIX)
         )
     ]
@@ -129,6 +129,19 @@ def append_fdroid(merged: list[dict], items: list[dict], *, skipped: list[dict] 
         packages[package] = item["id"]
         added += 1
     return added
+
+
+def fetch_lsposed(source: str) -> list[dict]:
+    """A local file, or the official list with its backup."""
+    for url in (source,) if source else lsposed.URLS:
+        try:
+            modules = fetch_json(url)
+            if not isinstance(modules, list) or not modules:
+                raise ValueError("not a module list")
+            return modules
+        except (OSError, ValueError) as exc:
+            error = exc
+    raise error
 
 
 def to_app_item(record: dict) -> dict:
@@ -220,6 +233,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-stars", type=int, default=5)
     parser.add_argument("--fdroid", action="append", default=[], metavar="NAME[=FILE]",
                         help=f"also append an F-Droid repository ({', '.join(fdroid.REPOS)}); repeatable")
+    parser.add_argument("--lsposed", nargs="?", const="", metavar="FILE",
+                        help="also append the LSPosed module repository")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if not args.base_url.startswith("https://"):
@@ -243,6 +258,11 @@ def main(argv: list[str] | None = None) -> int:
             if not items:
                 raise CatalogError(f"{name}: index yielded no apps")
             extra.append((name, items))
+        if args.lsposed is not None:
+            items = lsposed.to_items(fetch_lsposed(args.lsposed))
+            if not items:
+                raise CatalogError("lsposed: list yielded no apps")
+            extra.append(("lsposed", items))
     except (OSError, ValueError, KeyError, subprocess.SubprocessError, zipfile.BadZipFile, CatalogError) as exc:
         log.error("%s; nothing written", exc)
         return 2
@@ -252,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     # One catalog per combination of optional repositories, so the Bridge can switch them
     # on and off. apps.json itself stays without them.
     variants = {}
-    extra.sort(key=lambda pair: list(fdroid.REPOS).index(pair[0]))
+    extra.sort(key=lambda pair: [*fdroid.REPOS, "lsposed"].index(pair[0]))
     for size in range(1, len(extra) + 1):
         for combo in combinations(extra, size):
             merged = list(apps)
@@ -267,7 +287,8 @@ def main(argv: list[str] | None = None) -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     # Attribution goes first, so the data is never written without it.
     readme = ATTRIBUTION.format(date=datetime.now(timezone.utc).date(), added=stats["added"], sources="".join(
-        f"\nEntries with ids starting \"oe-fd-\" in the apps-*{name}* files come from {fdroid.REPOS[name][1]}\n" for name, _ in extra))
+        f"\nEntries with ids starting \"{'oe-lsp-' if name == 'lsposed' else 'oe-fd-'}\" in the apps-*{name}* files "
+        f"come from {lsposed.SOURCE if name == 'lsposed' else fdroid.REPOS[name][1]}\n" for name, _ in extra))
     for name, text in (("README.md", readme), ("NOTICE.md", notice), ("LICENSE", license_text)):
         (args.output_dir / name).write_text(text, encoding="utf-8")
     write_json(apps, args.output_dir / "apps.json")

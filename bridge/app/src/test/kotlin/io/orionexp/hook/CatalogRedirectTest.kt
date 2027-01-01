@@ -37,6 +37,7 @@ class CatalogRedirectTest {
         val base = "https://rkorona.github.io/OrionExp/apps"
         assertEquals("$base-izzy.json", BridgeSettings.resolveUrl("", false, izzy = true))
         assertEquals("$base-fdroid.json", BridgeSettings.resolveUrl("", false, fdroid = true))
+        assertEquals("$base-lsposed.json", BridgeSettings.resolveUrl("", false, lsposed = true))
         assertEquals("$base-izzy-fdroid-nodebug.json", BridgeSettings.resolveUrl("", true, izzy = true, fdroid = true))
     }
 

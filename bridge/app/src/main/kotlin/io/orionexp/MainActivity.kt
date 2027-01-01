@@ -72,6 +72,9 @@ class MainActivity : ComponentActivity() {
                     val fdroid = remember(prefs) {
                         mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_SOURCE_FDROID, false) == true)
                     }
+                    val lsposed = remember(prefs) {
+                        mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_SOURCE_LSPOSED, false) == true)
+                    }
                     val verboseLog = remember(prefs) {
                         mutableStateOf(prefs?.getBoolean(BridgeSettings.KEY_VERBOSE_LOG, false) == true)
                     }
@@ -83,7 +86,7 @@ class MainActivity : ComponentActivity() {
                     }
                     var urlNotice by remember { mutableStateOf("") }
                     val effectiveUrl = BridgeSettings.resolveUrl(
-                        savedCustomUrl.value, hideDebug.value, izzy.value, fdroid.value,
+                        savedCustomUrl.value, hideDebug.value, izzy.value, fdroid.value, lsposed.value,
                     )
 
                     Column(
@@ -149,6 +152,7 @@ class MainActivity : ComponentActivity() {
                         listOf(
                             Triple("IzzyOnDroid 源", BridgeSettings.KEY_SOURCE_IZZY, izzy),
                             Triple("F-Droid 源", BridgeSettings.KEY_SOURCE_FDROID, fdroid),
+                            Triple("LSPosed 模块源", BridgeSettings.KEY_SOURCE_LSPOSED, lsposed),
                         ).forEach { (title, key, state) ->
                             ListItem(
                                 headlineContent = { Text(title) },

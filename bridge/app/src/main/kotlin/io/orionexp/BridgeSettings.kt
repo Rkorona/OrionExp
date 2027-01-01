@@ -8,6 +8,7 @@ object BridgeSettings {
     const val KEY_CUSTOM_URL = "custom_url"
     const val KEY_SOURCE_IZZY = "source_izzy"
     const val KEY_SOURCE_FDROID = "source_fdroid"
+    const val KEY_SOURCE_LSPOSED = "source_lsposed"
     const val KEY_VERBOSE_LOG = "verbose_log"
     const val TARGET_PACKAGE = "com.orion.store"
 
@@ -21,6 +22,7 @@ object BridgeSettings {
         hideDebug: Boolean,
         izzy: Boolean = false,
         fdroid: Boolean = false,
+        lsposed: Boolean = false,
     ): String {
         val trimmed = customUrl?.trim().orEmpty()
         if (trimmed.isNotEmpty() && trimmed.startsWith("https://")) {
@@ -29,6 +31,7 @@ object BridgeSettings {
         // File names match the ones written by orion-aggregate.
         val suffix = (if (izzy) "-izzy" else "") +
             (if (fdroid) "-fdroid" else "") +
+            (if (lsposed) "-lsposed" else "") +
             (if (hideDebug) "-nodebug" else "")
         return DEFAULT_EXPANSION_URL.removeSuffix(".json") + suffix + ".json"
     }

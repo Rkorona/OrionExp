@@ -1,0 +1,4755 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-02T09:30:24Z",
+  "modules": [
+    {
+      "id": "zygisk_lsposed",
+      "name": "LSPosed",
+      "version": "v2.2.3 (7982)",
+      "versionCode": 7982,
+      "author": "LSPosed Developers",
+      "description": "A Zygisk module providing an ART hooking framework powered by LSPlant, supporting Modern Xposed API (libxposed) and legacy Xposed API.",
+      "repository": "LSPosed/LSPosed",
+      "stars": 26609,
+      "publishedAt": "2026-12-18T13:53:17Z",
+      "asset": {
+        "url": "https://github.com/LSPosed/LSPosed/releases/download/v2.2.3/LSPosed-v2.2.3-7982-release.zip",
+        "size": 6155062,
+        "sha256": "1851c6e7a7decdb08620ee51377c2afc7051facfcd9a31d385bc7f8097190d31"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "zygisksu",
+      "name": "Zygisk Next",
+      "version": "1.5.4 (905-8e766fa-release)",
+      "versionCode": 905,
+      "author": "5ec1cff, Nullptr, Aviraxp, LSPosed Developers",
+      "description": "Standalone implementation of Zygisk",
+      "repository": "Dr-TSNG/ZygiskNext",
+      "stars": 11976,
+      "publishedAt": "2026-12-29T10:26:31Z",
+      "asset": {
+        "url": "https://github.com/Dr-TSNG/ZygiskNext/releases/download/v1.5.4/Zygisk-Next-1.5.4-905-8e766fa-release.zip",
+        "size": 7203196,
+        "sha256": "da8a16694d02d0670651d67e7f3398c260ded3bd7a7f15bdb575e5decc508cfa"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "playintegrityfix",
+      "name": "Play Integrity Fix",
+      "version": "v4.10-inject-s",
+      "versionCode": 4100,
+      "author": "KOWX712",
+      "description": "Universal modular fix for Play Integrity on devices running Android 8-17",
+      "repository": "KOWX712/PlayIntegrityFix",
+      "stars": 4401,
+      "publishedAt": "2026-12-16T05:57:44Z",
+      "asset": {
+        "url": "https://github.com/KOWX712/PlayIntegrityFix/releases/download/v4.10-inject-s/PlayIntegrityFix_v4.10-inject-s.zip",
+        "size": 700760,
+        "sha256": "b09329b77d10316b3b07005c0f2c4873625433bb5a3cb70e8fa792b0ffb1a92f"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ytm-morphe-arm",
+      "name": "YouTube-Music Morphe",
+      "version": "v9.30.53 (patches 2.2.0.mpp)",
+      "versionCode": 164,
+      "author": "NoName-exe",
+      "description": "YouTube-Music Morphe Module",
+      "repository": "NoName-exe/revanced-extended",
+      "stars": 4279,
+      "publishedAt": "2026-11-11T00:30:09Z",
+      "asset": {
+        "id": 733514036,
+        "url": "https://github.com/NoName-exe/revanced-extended/releases/download/164/youtube-music-morphe-module-v9.30.53-arm-v7a.zip",
+        "size": 66394473,
+        "sha256": "cae7b534c939e4a143b2857dcbd1792a298b2d6899dfb9949e7f1935b2e8811b"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "TA_utl",
+      "name": "Tricky Addon - Update Target List",
+      "version": "v4.4",
+      "versionCode": 679,
+      "author": "KOWX712",
+      "description": "A WebUI to conifgure tricky store target.txt",
+      "repository": "KOWX712/Tricky-Addon-Update-Target-List",
+      "stars": 3619,
+      "publishedAt": "2026-06-21T08:19:21Z",
+      "asset": {
+        "id": 453569967,
+        "url": "https://github.com/KOWX712/Tricky-Addon-Update-Target-List/releases/download/v4.4/TrickyAddonModule-v4.4.zip",
+        "size": 3203800,
+        "sha256": "b4a5f0397ce1dd06102223456c959e73d610cace58959b1afdca73ab7cdc0b10"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "integrity-box",
+      "name": ".𝙄𝙣𝙩𝙚𝙜𝙧𝙞𝙩𝙮 𝘽𝙤𝙭 📦",
+      "version": "v54",
+      "versionCode": 54000,
+      "author": "𝗠𝗘𝗢𝗪𝗻𝗮 💅",
+      "description": "Fun Fact: You can pass play integrity without OMK, tricky store or tee simulator",
+      "repository": "MeowDump/Integrity-Box",
+      "stars": 3008,
+      "publishedAt": "2026-12-18T14:51:33Z",
+      "asset": {
+        "id": 901553000,
+        "url": "https://github.com/MeowDump/Integrity-Box/releases/download/v54/v54-Integrity-Box-18-12-2026.zip",
+        "size": 4496287,
+        "sha256": "a142ddaaab605ee4d395319661d089cf04f863dc93983350a385c45c4571d728"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "susfs4ksu",
+      "name": "SUSFS-FOR-KERNELSU",
+      "version": "v1.5.2-R28",
+      "versionCode": 105002028,
+      "author": "sidex15 & simonpunk",
+      "description": "An addon root hiding service for KernelSU compiled with patched kernel source.",
+      "repository": "sidex15/susfs4ksu-module",
+      "stars": 2899,
+      "publishedAt": "2026-07-26T09:11:01Z",
+      "asset": {
+        "id": 490214327,
+        "url": "https://github.com/sidex15/susfs4ksu-module/releases/download/v1.5.2%2B_R28/ksu_module_susfs_1.5.2%2B.zip",
+        "size": 911798,
+        "sha256": "abcd6bf456ea8189298d9e496faa440201d90e4f0bd93b83c0527589001c9376"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "box_for_root",
+      "name": "Box for Magisk/KernelSU/APatch",
+      "version": "v1.10.2",
+      "versionCode": 20250905,
+      "author": "taamarin.t.me",
+      "description": "use sing-box, clash, v2ray, hysteria and xray for tunnel proxy on android device",
+      "repository": "taamarin/box_for_magisk",
+      "stars": 2563,
+      "publishedAt": "2025-09-05T12:45:22Z",
+      "asset": {
+        "id": 290009249,
+        "url": "https://github.com/taamarin/box_for_magisk/releases/download/v1.10.2/box_for_root-v1.10.2.zip",
+        "size": 76249,
+        "sha256": "50b016ce553bc12ed11229c899fc7bb705efc18e81c79e1999c1ee2b75066f3d"
+      },
+      "riskFlags": []
+    },
+    {
+      "id": "hybrid_mount",
+      "name": "Hybrid Mount",
+      "version": "6.3.0",
+      "versionCode": 603000999,
+      "author": "Hybrid Mount Developers",
+      "description": "Mix OverlayFS, Magic Mount, and VFS per module and path on KernelSU and APatch.",
+      "repository": "Hybrid-Mount/meta-hybrid_mount",
+      "stars": 2031,
+      "publishedAt": "2026-12-23T23:51:16Z",
+      "asset": {
+        "url": "https://github.com/Hybrid-Mount/meta-hybrid_mount/releases/download/v6.3.0/Hybrid-Mount-6.3.0-2209.zip",
+        "size": 6750144,
+        "sha256": "44273b05dc8ee4cbc09e5722f300141778edc95d74412b139f0c742892c57367"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "netproxy",
+      "name": "NetProxy",
+      "version": "v9.2.8",
+      "versionCode": 1356,
+      "author": "Fanju",
+      "description": "基于 sing-box 的跨平台透明代理工具；Android 模块支持 eBPF、TUN、订阅与应用代理。",
+      "repository": "NetProxy-Project/NetProxy-KernelSU",
+      "stars": 1637,
+      "publishedAt": "2027-01-02T06:54:36Z",
+      "asset": {
+        "url": "https://github.com/NetProxy-Project/NetProxy-KernelSU/releases/download/v9.2.8/netproxy-1356-v9.2.8.zip",
+        "size": 24307701,
+        "sha256": "31956415e02961dfe5885e4ebe4f885dd42dcf5c1ea5ab19cf2c6e97d417b140"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "device_faker",
+      "name": "Device Faker",
+      "version": "v1.7.0 (172-9ce1894-release)",
+      "versionCode": 20261109,
+      "author": "瓦力喀 / Seyud",
+      "description": "基于 Zygisk 的机型伪装模块：为每个应用单独配置设备型号与系统属性，只对配置的应用生效，无需重启系统。",
+      "repository": "Seyud/device_faker_release",
+      "stars": 989,
+      "publishedAt": "2026-11-09T10:29:46Z",
+      "asset": {
+        "url": "https://github.com/Seyud/device_faker_release/releases/download/v1.7.0/device_faker_v1.7.0.zip",
+        "size": 928204,
+        "sha256": "28ebf8d4791d63eff9d9a3a99831a438d84fde1f2c7ea2e9abaa2bb2e760c043"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "oh_my_keymint",
+      "name": "Oh My Keymint",
+      "version": "1.3.0-7742865",
+      "versionCode": 182,
+      "author": "James Clef",
+      "description": "Custom keystore implementation for Android Keystore Spoofer",
+      "repository": "qwq233/OhMyKeymint",
+      "stars": 963,
+      "publishedAt": "2026-11-22T09:25:29Z",
+      "asset": {
+        "url": "https://github.com/qwq233/OhMyKeymint/releases/download/1.3.0-7742865/OhMyKeymint-release-arm64-v8a-1.3.0-7742865.zip",
+        "size": 4511524,
+        "sha256": "8991387df497c2b0feb1a61f101d1cfc5513a859c54633358a45ef65a642d8c8"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "nomount",
+      "name": "NoMount",
+      "version": "v2.4.1 (900)",
+      "versionCode": 900,
+      "author": "maxsteeel",
+      "description": "A kernel-level VFS path redirection metamodule for KernelSU and APatch.",
+      "repository": "maxsteeel/nomount",
+      "stars": 925,
+      "publishedAt": "2026-12-28T22:19:23Z",
+      "asset": {
+        "url": "https://github.com/maxsteeel/nomount/releases/download/v2.4.1/NoMount-v2.4.1-release-900.zip",
+        "size": 829759,
+        "sha256": "a57a4f525b4e8a7cadb87787858ae679acd2dacd5984559a58f0cef8309036d2"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "playcurlNEXT",
+      "name": "playcurlNEXT",
+      "version": "v1.19",
+      "versionCode": 119,
+      "author": "daboynb",
+      "description": "Automatic fingerprint downloader for play integrity fix.",
+      "repository": "daboynb/playcurlNEXT",
+      "stars": 766,
+      "publishedAt": "2026-01-23T12:57:50Z",
+      "asset": {
+        "id": 344786241,
+        "url": "https://github.com/daboynb/playcurlNEXT/releases/download/v1.19/playcurlNEXT.zip",
+        "size": 18441,
+        "sha256": "361c7c57bdd9e6549024c2eac316640ce72e529b2d0e9f42ed5ffcb9c983df7e"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "ytm-rv-arm64",
+      "name": "YouTube-Music ReVanced",
+      "version": "v8.40.54 (patches 6.1.0.rvp)",
+      "versionCode": 120,
+      "author": "NoName-exe",
+      "description": "YouTube-Music ReVanced Magisk Module",
+      "repository": "NoName-exe/revanced",
+      "stars": 748,
+      "publishedAt": "2026-03-21T20:26:04Z",
+      "asset": {
+        "id": 378718618,
+        "url": "https://github.com/NoName-exe/revanced/releases/download/120/youtube-music-revanced-module-v8.40.54-arm64-v8a.zip",
+        "size": 60459772,
+        "sha256": "63d05f647a7aeaf3a4199e8f2c5c1c288979ef5a467dfd9d04fb92c0f288c8ab"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "magic_mount_rs",
+      "name": "Magic Mount-rs",
+      "version": "v4.3.1-1017",
+      "versionCode": 403001,
+      "author": "mmrs developers",
+      "description": "An implementation of a metamodule using Magic Mount, Based on MKSU, Template is from meta-overlay.",
+      "repository": "Tools-cx-app/meta-magic_mount-rs",
+      "stars": 697,
+      "publishedAt": "2026-12-26T13:08:23Z",
+      "asset": {
+        "url": "https://github.com/Tools-cx-app/meta-magic_mount-rs/releases/download/v4.3.1/magic_mount_rs-4.3.1-1017-universal.zip",
+        "size": 6227559,
+        "sha256": "3e69839e7ab7f36b312dbbf22a038dcdbc02b69c3b52ec608dba41b1c1e3f771"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "duck-toolbox",
+      "name": "Duck ToolBox",
+      "version": "0.2.3-Stable",
+      "versionCode": 198,
+      "author": "Eltavine, KOW, MhmRdd",
+      "description": "Android attestation toolbox with a Tricky Store, TEESimulator and OhMyKeymint manager, RKP workbench and Qualcomm device ID provisioning in one WebUI.",
+      "repository": "eltavine/Duck-ToolBox",
+      "stars": 578,
+      "publishedAt": "2026-12-23T21:49:10Z",
+      "asset": {
+        "url": "https://github.com/eltavine/Duck-ToolBox/releases/download/v0.2.3-Stable/duck-toolbox-0.2.3-Stable.zip",
+        "size": 12302337,
+        "sha256": "ff49e66d7a5238cf0a768360ee8a54b68156fcbe8e1822e7af84d7ba96df8e8c"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "SH_Blocker",
+      "name": "BlockADs",
+      "version": "v3.85",
+      "versionCode": 7,
+      "author": "Kninja",
+      "description": "🔥️ Say Goodbye To Ads Forever",
+      "repository": "pantsufan/Magisk-Ad-Blocking-Module",
+      "stars": 573,
+      "publishedAt": "2027-01-01T16:27:07Z",
+      "asset": {
+        "id": 984692093,
+        "url": "https://github.com/pantsufan/Magisk-Ad-Blocking-Module/releases/download/v3.85/BlockAds-v3.85.zip",
+        "size": 1033277,
+        "sha256": "1d91555d934d33cc866a42d7ab6e8491aa30aa41bdf7f9036867214e3a116142"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "magisk-tailscaled",
+      "name": "Magisk Tailscaled",
+      "version": "v2.0.0.1",
+      "versionCode": 2000001,
+      "author": "anasfanani",
+      "description": "Tailscale. The easiest, most secure way to use WireGuard and 2FA.",
+      "repository": "anasfanani/magisk-tailscaled",
+      "stars": 564,
+      "publishedAt": "2025-11-04T10:31:04Z",
+      "asset": {
+        "id": 312349812,
+        "url": "https://github.com/anasfanani/magisk-tailscaled/releases/download/v2.0.0.1/Magisk-Tailscaled-v2.0.0.1-full.zip",
+        "size": 11833970,
+        "sha256": "80fd8ae228a38eeac5e1c4a0b311c5197eabb69f0b5ae907beb7538b77d0dedb"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "encore",
+      "name": "Encore Tweaks",
+      "version": "5.2.2 (1571-47cdb70-main)",
+      "versionCode": 1571,
+      "author": "Rem01Gaming",
+      "description": "Special performance module for your Device.",
+      "repository": "Rem01Gaming/encore",
+      "stars": 558,
+      "publishedAt": "2026-10-05T23:04:56Z",
+      "asset": {
+        "id": 613837163,
+        "url": "https://github.com/Rem01Gaming/encore/releases/download/5.2.2/encore-5.2.2-1571-47cdb70-main.zip",
+        "size": 2309385,
+        "sha256": "4613856c5b87e79240d358c58baae1ec293c142cabc7d6ebd5a04788be49423b"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "Re-Malwack",
+      "name": "Re-Malwack | Not just a normal ad-blocker module ✨",
+      "version": "v8.2",
+      "versionCode": 820,
+      "author": "ZG089",
+      "description": "A fully-fledged ad-block module. Contains all your needs ✨",
+      "repository": "ZG089/Re-Malwack",
+      "stars": 533,
+      "publishedAt": "2026-04-01T18:03:37Z",
+      "asset": {
+        "id": 386440829,
+        "url": "https://github.com/ZG089/Re-Malwack/releases/download/v8.2/Re-Malwack_v8.2.zip",
+        "size": 2843070,
+        "sha256": "687100afaa9172a472f343509a84ca6ffbad92f514c4da75a7f9a0739c7a7290"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "adb_root",
+      "name": "ADB Root",
+      "version": "v2.0",
+      "versionCode": 2,
+      "author": "Denis Efremov (@evdenis)",
+      "description": "Allows to \"adb root\" regardless of props settings and skips usb keys auth. Kind of \"adbd Insecure\" as a Magisk Module. Arm64 only. Android 9/10 only.",
+      "repository": "evdenis/adb_root",
+      "stars": 510,
+      "publishedAt": "2026-02-27T10:25:07Z",
+      "asset": {
+        "id": 363414648,
+        "url": "https://github.com/evdenis/adb_root/releases/download/v2.0/adb_root-v2.0.zip",
+        "size": 677181,
+        "sha256": "15b8790d4b127e7863c0e0d2803fd159cf6c5f091c6d92ef9c3676c2e35b2829"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "sepolicy_changes",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "COPG",
+      "name": "COPG",
+      "version": "7.9.7",
+      "versionCode": 797,
+      "author": "AlirezaParsi",
+      "description": "Advanced Android customization & spoofing — per-app device, CPU, GPU, Build, SIM, DRM and ID control with a WebUI.",
+      "repository": "AlirezaParsi/COPG",
+      "stars": 463,
+      "publishedAt": "2026-12-25T12:08:27Z",
+      "asset": {
+        "url": "https://github.com/AlirezaParsi/COPG/releases/download/v7.9.7/COPG-v7.9.7.zip",
+        "size": 12133128,
+        "sha256": "7b2268ac3d4021186eb449ce7c42810186207141586db5858f1a207b58bc980c"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "abootloop",
+      "name": "Anti bootloop",
+      "version": "v1.3.4",
+      "versionCode": 8,
+      "author": "nedorazrab0",
+      "description": "Bootloop protection",
+      "repository": "Magisk-Modules-Alt-Repo/abootloop",
+      "stars": 457,
+      "publishedAt": "2025-03-10T06:10:12Z",
+      "asset": {
+        "id": 236088095,
+        "url": "https://github.com/Magisk-Modules-Alt-Repo/abootloop/releases/download/v1.3.4/abootloop.zip",
+        "size": 5011,
+        "sha256": "57507c2a58f7cab924cf775322d5850ef865ccb53d068656c13716e9d5174fe0"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "adguardcert",
+      "name": "AdGuard Certificate",
+      "version": "v2.3",
+      "versionCode": 38,
+      "author": "AdGuard",
+      "description": "Moves AdGuard's root CA certificate from the user certificate store to the system certificate store.",
+      "repository": "AdguardTeam/adguardcert",
+      "stars": 438,
+      "publishedAt": "2026-12-04T13:30:40Z",
+      "asset": {
+        "id": 832291691,
+        "url": "https://github.com/AdguardTeam/adguardcert/releases/download/v2.3/adguardcert-v2.3.zip",
+        "size": 6070,
+        "sha256": "70cb7bb57a0a84d611114aeef536ca6c739cf48ffb5e9607d6356f084df26198"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "NLSound",
+      "name": "NLSound",
+      "version": "v4.5",
+      "versionCode": 1720,
+      "author": "NLSound Team",
+      "description": "This module globally improves audio quality when recording video/audio and listening to audio on your device. Support: @nlsound_support | Channel: @nlsound_updates",
+      "repository": "Briclyaz/NLSound",
+      "stars": 382,
+      "publishedAt": "2026-09-27T18:20:28Z",
+      "asset": {
+        "id": 593492493,
+        "url": "https://github.com/Briclyaz/NLSound/releases/download/v4.5/NLSound.v4.5.Qcom.Devices.zip",
+        "size": 51262,
+        "sha256": "e1a69c5bef181ce18c1a96ba70aaf2062c783f9832c9ed9f32b936d80450a8c4"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "audio-misc-settings",
+      "name": "Audio misc. settings",
+      "version": "v1.3.12",
+      "versionCode": 1312,
+      "author": "zyhk",
+      "description": "Setting audio misc. configuration values (e.g. 100 volume steps, raising the resampling quality, disabling the effects framework, etc.)",
+      "repository": "Magisk-Modules-Alt-Repo/audio-misc-settings",
+      "stars": 359,
+      "publishedAt": "2026-10-26T14:45:37Z",
+      "asset": {
+        "id": 678460184,
+        "url": "https://github.com/Magisk-Modules-Alt-Repo/audio-misc-settings/releases/download/v1.3.12/magisk-module-audio-misc-v1.3.12.zip",
+        "size": 28426,
+        "sha256": "8638f60237d965c5e531af978217d797e5433ac64bf6cfd4278b00c988e3f36b"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "pixel_unlock_felica",
+      "name": "Unlock Felica for non-Japanese Pixel devices",
+      "version": "v2.3.2",
+      "versionCode": 181,
+      "author": "jjyao88",
+      "description": "Unlock Felica on non-Japanese Pixel devices that you can use Felica cards in Japan!",
+      "repository": "jjyao88/unlock-felica-pixel",
+      "stars": 341,
+      "publishedAt": "2026-06-22T14:06:02Z",
+      "asset": {
+        "id": 454640616,
+        "url": "https://github.com/jjyao88/unlock-felica-pixel/releases/download/v2.3.2/unlock-felica-pixel.zip",
+        "size": 19413,
+        "sha256": "bc4e17a42a351ab61d0aa54066a05d2d0fa4ad8f768e16cac1ce022b07e8eac8"
+      },
+      "riskFlags": []
+    },
+    {
+      "id": "stevenblock",
+      "name": "StevenBlock",
+      "version": "v5.0",
+      "versionCode": 5000,
+      "author": "mikropsoft",
+      "description": "🛡️ Zero-bloat systemless ad blocker • Lists, add-ons and fix packs • Block Recorder • Family Mode • Live apply • WebUI • Reboot to finish setup",
+      "repository": "mikropsoft/StevenBlock",
+      "stars": 339,
+      "publishedAt": "2026-12-28T09:02:19Z",
+      "asset": {
+        "id": 957349333,
+        "url": "https://github.com/mikropsoft/StevenBlock/releases/download/v5.0/StevenBlock.zip",
+        "size": 232781,
+        "sha256": "7b9ce705be312f593551b0b2b26adcb0e1dc9f81a9bcefd20d192a4e24040393"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "FreePPS",
+      "name": "FreePPS",
+      "version": "v1.7.0",
+      "versionCode": 20260821,
+      "author": "酷安@瓦力喀/GitHub@Seyud",
+      "description": "解锁并启用米系设备的公版 PPS 快充协议支持。",
+      "repository": "Seyud/FreePPS_release",
+      "stars": 338,
+      "publishedAt": "2026-10-12T09:00:55Z",
+      "asset": {
+        "url": "https://github.com/Seyud/FreePPS_release/releases/download/v1.7.0/FreePPS_v1.7.0.zip",
+        "size": 213346,
+        "sha256": "8b76c0c6483ab40eff6eb556661349d6c3a392afa467de4aa2c354cb51647d28"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "HyperUnlocked",
+      "name": "HyperUnlocked",
+      "version": "v2.4.0",
+      "versionCode": 240,
+      "author": "ukriu",
+      "description": "Unlock high-end Xiaomi features on all of your Xiaomi devices!",
+      "repository": "ukriu/HyperUnlocked",
+      "stars": 325,
+      "publishedAt": "2026-12-26T12:32:29Z",
+      "asset": {
+        "url": "https://github.com/ukriu/HyperUnlocked/releases/download/v2.4.0/HyperUnlocked.zip",
+        "size": 80353,
+        "sha256": "7c8b5fe5aa5b4ffdbdf6b5904a89a5b02d5b358bcc99ef906d41a987a552e02a"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "MAGNETAR",
+      "name": "MAGNETAR",
+      "version": "19.6.0 (YANKEE)",
+      "versionCode": 196000,
+      "author": "Kyliekyler",
+      "description": "Device Performance Optimizer — Aims To Provide An Optimal Experience At Every Usage Scenario",
+      "repository": "Kyliekyler/MAGNETAR",
+      "stars": 317,
+      "publishedAt": "2025-08-30T02:48:34Z",
+      "asset": {
+        "id": 287754018,
+        "url": "https://github.com/Kyliekyler/MAGNETAR/releases/download/v19.6.0/MAGNETAR.19.6.0.YANKEE.zip",
+        "size": 852186,
+        "sha256": "98543b60e1f61010f3dddd734d27b47335c5095559daf3f05a5f860664641b0c"
+      },
+      "riskFlags": []
+    },
+    {
+      "id": "Suu-Nyanya",
+      "name": "Suu-Nyanya",
+      "version": "V1.0.12_Release",
+      "versionCode": 250410,
+      "author": "YumeYuka&咲汀",
+      "description": "让杂乱无章的文件世界变得如同精美画卷般整洁可爱喵~✨",
+      "repository": "ShIroRRen/ShiroSU-Utils",
+      "stars": 296,
+      "publishedAt": "2025-04-10T13:52:26Z",
+      "asset": {
+        "id": 245230010,
+        "url": "https://github.com/ShIroRRen/ShiroSU-Utils/releases/download/250410/Suu-Nyanya.zip",
+        "size": 6293258,
+        "sha256": "a1abb6959e985fc0f6cdd5d994604d60ad7169abad84c68fe008a5330e389a38"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "system_app_nuker",
+      "name": "App Nuker",
+      "version": "v2.2.6",
+      "versionCode": 226,
+      "author": "ChiseWaguri & Contributors",
+      "description": "WebUI-based debloater and whiteout creator",
+      "repository": "chisewaguri/systemapp_nuker",
+      "stars": 281,
+      "publishedAt": "2026-10-03T04:36:33Z",
+      "asset": {
+        "id": 607142854,
+        "url": "https://github.com/chisewaguri/systemapp_nuker/releases/download/v2.2.6/SAN_v2.2.6.zip",
+        "size": 784050,
+        "sha256": "7440d60829929836cddcac8de04817872a4ec0d412864cc9c3a37425e4c74e91"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "selinux_permissive",
+      "name": "SELinux Permissive",
+      "version": "v3.1",
+      "versionCode": 4,
+      "author": "Denis Efremov (@evdenis)",
+      "description": "Switch SELinux to permissive mode and hide permissive state from apps.",
+      "repository": "evdenis/selinux_permissive",
+      "stars": 281,
+      "publishedAt": "2026-03-07T17:24:21Z",
+      "asset": {
+        "id": 368992122,
+        "url": "https://github.com/evdenis/selinux_permissive/releases/download/v3.1/selinux_permissive-v3.1.zip",
+        "size": 3466,
+        "sha256": "13f49c5d416bc1085c51c145687aae11729d07aa192cecbd7c4a3893cdc63b81"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "altdusb",
+      "name": "AltDusB",
+      "version": "v0.4.1",
+      "versionCode": 39,
+      "author": "Nullptr, yujincheng08",
+      "description": "ADB over TCP, vsock, or Unix sockets with optional USB rescue",
+      "repository": "LSPosed/AltDusB",
+      "stars": 273,
+      "publishedAt": "2026-12-25T14:18:15Z",
+      "asset": {
+        "url": "https://github.com/LSPosed/AltDusB/releases/download/v0.4.1/AltDusB-v0.4.1-arm64.zip",
+        "size": 1569983,
+        "sha256": "934254a1c21eb4b9285bd600f79c148fcb36f0bdc34f0e8cb3ff6181c5e92c5a"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "MagicNet",
+      "name": "MagicNet",
+      "version": "v1.9.52",
+      "versionCode": 10670,
+      "author": "LIghtJUNction",
+      "description": "Android root 设备上的 sing-box 透明网络工作台，支持 TUN、eBPF、订阅导入、应用与热点分流，以及 WebUI、CLI 和 MCP。",
+      "repository": "LIghtJUNction/MagicNet",
+      "stars": 261,
+      "publishedAt": "2027-01-02T05:04:00Z",
+      "asset": {
+        "url": "https://github.com/LIghtJUNction/MagicNet/releases/download/v1.9.52/MagicNet-full.zip",
+        "size": 53176569,
+        "sha256": "eb73e09ec533208b3fa44fe7ac9dfe329cba1a7506ecda4ba185212e302d4af2"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "cvchg",
+      "name": "恒压充电控制",
+      "version": "v2.5.0",
+      "versionCode": 157,
+      "author": "枫落1911",
+      "description": "欧加系(一加/OPPO/真我) Rust 统一多协议恒压充电控制：1S/2S 自适应、UFCS/SVOOC/PPS 加速、闭环温控、只读 T_FG 防断、旁路让渡、多 KMI 内核钩子与充电曲线记录",
+      "repository": "aapplle/op13-cvchg",
+      "stars": 259,
+      "publishedAt": "2026-12-27T05:50:11Z",
+      "asset": {
+        "id": 950578874,
+        "url": "https://github.com/aapplle/op13-cvchg/releases/download/v2.5.0/cvchg-universal-v2.5.0.zip",
+        "size": 1013416,
+        "sha256": "97d676bd7dfc9db19c31cc5ebcd87f71bf352c9b2142660b3071e940f8f2fc1b"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "yukizygisk",
+      "name": "YukiZygisk",
+      "version": "v0.7.0-10247",
+      "versionCode": 10247,
+      "author": "Rouyashiki Developers",
+      "description": "Standalone kernel-level Zygisk",
+      "repository": "Rouyashiki/YukiZygisk",
+      "stars": 249,
+      "publishedAt": "2026-12-31T20:16:46Z",
+      "asset": {
+        "url": "https://github.com/Rouyashiki/YukiZygisk/releases/download/ci-53031289413/YukiZygisk-v0.7.0-10247-all-kmi-arm64-v8a.zip",
+        "size": 5027361,
+        "sha256": "8ef860979b55b7890aa22ff1c2e46e3b2484f6fdadfb0df5e9f8cda1bcea5bfe"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ReSuSFS",
+      "name": "ReSuSFS",
+      "version": "v26.10.23",
+      "versionCode": 22,
+      "author": "ahmed-alnassif",
+      "description": "SuSFS for KernelSU (Built-in & LKM Supported) | Strong Hiding by Default | Powerful UserHub Script Manager with Scheduling | Clean Configs & Toggles",
+      "repository": "ahmed-alnassif/ReSuSFS",
+      "stars": 245,
+      "publishedAt": "2026-10-23T10:22:26Z",
+      "asset": {
+        "url": "https://github.com/ahmed-alnassif/ReSuSFS/releases/download/v26.10.23/ReSuSFS.zip",
+        "size": 267182,
+        "sha256": "e09e71645170f715c3ce98ce74aa0f17fa1faba3e9533862010e905260e6dd34"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "zaprett",
+      "name": "zaprett-hosts",
+      "version": "7.2",
+      "versionCode": 72,
+      "author": "egor-white, Cherret",
+      "description": "Ускорение CDN серверов Google. ТГК: https://t.me/zaprett_module",
+      "repository": "egor-white/zaprett",
+      "stars": 227,
+      "publishedAt": "2026-12-02T11:32:44Z",
+      "asset": {
+        "id": 821957234,
+        "url": "https://github.com/egor-white/zaprett/releases/download/7.2.0/zaprett-hosts.zip",
+        "size": 5656920,
+        "sha256": "14d7627f3ae7fb53d15404e0fe1248ee91fbb17a2af056100851a952cc40fdd7"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "COPG-VD",
+      "name": "COPG-VD",
+      "version": "v6.27-vd",
+      "versionCode": 602700,
+      "author": "VD171",
+      "description": "Globally spoof your device fingerprint and build properties so that even system apps and the whole device see the forged values.",
+      "repository": "VD171/COPG-VD",
+      "stars": 215,
+      "publishedAt": "2026-12-28T18:49:58Z",
+      "asset": {
+        "url": "https://github.com/VD171/COPG-VD/releases/download/v6.27-vd/COPG-VD-v6.27-vd.zip",
+        "size": 971654,
+        "sha256": "dcabaf4c7880dfc3535f4dfbd54580bc9fa6cce46db79b0ea1ee9ba47a844e36"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "openlist",
+      "name": "OpenList(online)",
+      "version": "2026.11.24-4",
+      "versionCode": 2078103,
+      "author": "Alien-Et",
+      "description": "【已停止】点\"操作\"启动程序。项目地址：https://github.com/Alien-Et/OpenList-Magisk",
+      "repository": "Alien-Et/OpenList-Magisk",
+      "stars": 210,
+      "publishedAt": "2026-11-24T09:55:19Z",
+      "asset": {
+        "id": 786603020,
+        "url": "https://github.com/Alien-Et/OpenList-Magisk/releases/download/2026.11.24-4/openlist-magisk-online.zip",
+        "size": 86852,
+        "sha256": "f311da0dc9eca062ff3257f1e852797fb78686ac13d9b9c115c0a653a08d9a01"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "TermuxRootMods",
+      "name": "Termux Root Modifications",
+      "version": "v1.0.22",
+      "versionCode": 122,
+      "author": "Rompelhd 🥵",
+      "description": "Termux Root Modifications - The Way It Should Be",
+      "repository": "rompelhd/TermuxRootMods",
+      "stars": 205,
+      "publishedAt": "2026-05-05T23:20:12Z",
+      "asset": {
+        "id": 413046446,
+        "url": "https://github.com/rompelhd/TermuxRootMods/releases/download/v.1.0.22/TermuxRootMods-v1.0.22.zip",
+        "size": 313626,
+        "sha256": "1f614ca6a03c71df499105cf482817edd4abdf5226fe378e27a70691071cf871"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "hifi-maximizer-mod",
+      "name": "Hifi Maximizer",
+      "version": "v2.6.0",
+      "versionCode": 2600,
+      "author": "zyhk",
+      "description": "A module for maximizing the digital audio fidelity by reducing jitters on audio outputs (USB DACs, Bluetooth a2dp, DLNA, etc.)",
+      "repository": "yzyhk904/hifi-maximizer-mod",
+      "stars": 203,
+      "publishedAt": "2026-08-30T15:47:06Z",
+      "asset": {
+        "id": 536774100,
+        "url": "https://github.com/yzyhk904/hifi-maximizer-mod/releases/download/v2.6.0/magisk-hifi-maximizer-mod-v2.6.0.zip",
+        "size": 48182,
+        "sha256": "f498ccb0aeb0aae85d7fda42cf935e1fe88a767e7f8cff9d7323b7bbbc5ff41e"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "simple_flag_secure_zygisk",
+      "name": "Simple Flag Secure (Zygisk)",
+      "version": "v10.1",
+      "versionCode": 101,
+      "author": "@BuildBytes (@ShivamXD6 aka @ShastikXD)",
+      "description": "Bypasses screenshot restrictions and hides screenshot detection via Zygisk.",
+      "repository": "ShivamXD6/Simple-Flag-Secure",
+      "stars": 202,
+      "publishedAt": "2026-10-19T11:51:20Z",
+      "asset": {
+        "id": 656132705,
+        "url": "https://github.com/ShivamXD6/Simple-Flag-Secure/releases/download/v10.1/Simple_Flag_Secure_Zygisk_v10.1.zip",
+        "size": 19446,
+        "sha256": "655131b211c4ad437ca8cbaabf08f37d3bb2b95cb14e97ecf837be826720c9a7"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "vdgoogle",
+      "name": "VD Google",
+      "version": "v1.23",
+      "versionCode": 102300,
+      "author": "VD171",
+      "description": "Read your RCS, Google Wallet and Play Integrity attestation state on-device, via root, from a WebUI.",
+      "repository": "VD171/VD-Google",
+      "stars": 185,
+      "publishedAt": "2026-12-31T16:49:40Z",
+      "asset": {
+        "url": "https://github.com/VD171/VD-Google/releases/download/v1.23/VDGoogle-WebUI-v1.23.zip",
+        "size": 4241615,
+        "sha256": "853b5cc2129d96463749a29405849c0ea3ba09754a912915cffc3236606b0a3b"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "magisk-brick-guardian",
+      "name": "Brick Guardian (自动防砖守护)",
+      "version": "v260531",
+      "versionCode": 260531,
+      "author": "Kirk Lin (https://github.com/kirklin)",
+      "description": "模块特性：1)自动检测并防止模块导致的系统无法启动 2)支持智能白名单机制 3)OTA升级保护 4)模块状态查看(点击action按钮) 5)支持 Magisk / KernelSU / KSU Next / APatch。首次启动后请等待1.5分钟以确认模块正常运行。GitHub: https://github.com/kirklin/magisk-brick-guardian",
+      "repository": "kirklin/magisk-brick-guardian",
+      "stars": 179,
+      "publishedAt": "2026-05-29T01:22:17Z",
+      "asset": {
+        "id": 432605378,
+        "url": "https://github.com/kirklin/magisk-brick-guardian/releases/download/v260531/magisk-brick-guardian-v260531.zip",
+        "size": 16183,
+        "sha256": "d2ced3b59ddb6082a48ad15ae869378b8a427cef858b68c595c083d34e43e8c8"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "noogle-unbundle",
+      "name": "Noogle Unbundle Hard",
+      "version": "v2026.11.13",
+      "versionCode": 2026111300,
+      "author": "SelfRef",
+      "description": "Removes Google apps, phone basics and Google system components from system",
+      "repository": "SelfRef/noogle-magisk",
+      "stars": 171,
+      "publishedAt": "2026-11-13T03:07:44Z",
+      "asset": {
+        "id": 742061284,
+        "url": "https://github.com/SelfRef/noogle-magisk/releases/download/v2026.11.13/noogle-unbundle-hard-v2026.11.13.zip",
+        "size": 7515,
+        "sha256": "9a2b2b5578b904e4760fca18a41d486327b66dcdb7bdc61bcf2c9806f92952b9"
+      },
+      "riskFlags": []
+    },
+    {
+      "id": "AZenith",
+      "name": "AZenith火",
+      "version": "5.6.0 (3566-b3eeeb4c-MoonShot)",
+      "versionCode": 3566,
+      "author": "Liliya, Xia, Kanao",
+      "description": "A Dynamic Performance Module to tweak gaming experience while keeping user preferences",
+      "repository": "Liliya2727/AZenith",
+      "stars": 170,
+      "publishedAt": "2026-12-28T07:27:54Z",
+      "asset": {
+        "url": "https://github.com/Liliya2727/AZenith/releases/download/AZenith-5.6.0/AZenith-5.6.0-3566-b3eeeb4c-MoonShot.zip",
+        "size": 11010199,
+        "sha256": "f0ab4d2a3b8f767d170f015427f9f7b3bba31b4df278131229aea05080d806b8"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "PixelXpert-Next",
+      "name": "PixelXpert-Next",
+      "version": "v6.1.7",
+      "versionCode": 549,
+      "author": "PixelXpert-Next Team",
+      "description": "Xposed based module for customizations on Pixel roms. Android 13+",
+      "repository": "anirudhgupta109/PixelXpert-Next",
+      "stars": 166,
+      "publishedAt": "2026-12-06T20:54:48Z",
+      "asset": {
+        "id": 842529212,
+        "url": "https://github.com/anirudhgupta109/PixelXpert-Next/releases/download/v6.1.7/PixelXpert-Next.zip",
+        "size": 2722211,
+        "sha256": "297c9688f6df9d72fef3e904ecc6cf1b211d24713d74b112cf5c2e497ab21d62"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "zapret",
+      "name": "zapret",
+      "version": "v74",
+      "versionCode": 74,
+      "author": "sevcator",
+      "description": "⚡ Bypass censorship via zapret on rooted Android devices",
+      "repository": "sevcator/zapret-pocket",
+      "stars": 165,
+      "publishedAt": "2026-11-21T21:00:45Z",
+      "asset": {
+        "id": 776859928,
+        "url": "https://github.com/sevcator/zapret-pocket/releases/download/74/zapret-pocket.zip",
+        "size": 27605922,
+        "sha256": "afdcd6a48ba97d3e43192bbed3b654e3e0afded4e4cd0e586a936b382cc9a3c2"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "SAM",
+      "name": "SmartDNS + AdGuardHome + Mihomo",
+      "version": "20260907",
+      "versionCode": 2026090700,
+      "author": "棕果核",
+      "description": "模块未启动",
+      "repository": "5MayRain/SAM",
+      "stars": 161,
+      "publishedAt": "2026-09-07T11:48:00Z",
+      "asset": {
+        "id": 583993362,
+        "url": "https://github.com/5MayRain/SAM/releases/download/20260907/SAM_20260907_release.zip",
+        "size": 58075930,
+        "sha256": "47511254d8242c6d1b922028266079026a25b643ba1d15e115687e744ade0e63"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "altdb",
+      "name": "altdb",
+      "version": "v0.4.0",
+      "versionCode": 35,
+      "author": "Nullptr",
+      "description": "Alternative adb server over TCP or guest-to-host vsock",
+      "repository": "Dr-TSNG/altdb",
+      "stars": 161,
+      "publishedAt": "2026-12-06T04:34:43Z",
+      "asset": {
+        "url": "https://github.com/Dr-TSNG/altdb/releases/download/0.4.0/altdb-v0.4.0-arm64.zip",
+        "size": 1465923,
+        "sha256": "c79c54505c48a63e5d470ae6c679f2a29cbbe6efce79533deef016ce9c4d8070"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "rkp_mfr_auto",
+      "name": "RKP Manufacturer Auto-Match",
+      "version": "v0.5.0",
+      "versionCode": 1799981321,
+      "author": "Najip",
+      "description": "Auto-detect RKP keybox map[3] manufacturer and match props at boot with Zygisk per-app restore.",
+      "repository": "Najip/RKP-Mfr-Auto-Match",
+      "stars": 155,
+      "publishedAt": "2027-01-02T08:41:15Z",
+      "asset": {
+        "url": "https://github.com/Najip/RKP-Mfr-Auto-Match/releases/download/v0.5.0/rkp-mfr-auto-v0.5.0.zip",
+        "size": 785249,
+        "sha256": "1b8c91fdfcfe96f8f6d86dc21e50f596260a74c2d92200af447480b10952fe68"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "meta-zeromount",
+      "name": "ZeroMount",
+      "version": "v2.0.216-dev",
+      "versionCode": 20216,
+      "author": "Enginex0",
+      "description": "Mountless module loading via VFS redirection with SUSFS integration. Supports OverlayFS and magic mount fallback. GHOST👻",
+      "repository": "Enginex0/zeromount",
+      "stars": 154,
+      "publishedAt": "2026-04-15T02:44:54Z",
+      "asset": {
+        "id": 396686408,
+        "url": "https://github.com/Enginex0/zeromount/releases/download/v2.0.216-dev/zeromount-v2.0.216-dev.zip",
+        "size": 44400088,
+        "sha256": "12f9fde9edde5317b86e3672b4b20981eaa16581d8e736ef781b7a628b1bd30f"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "uvctl",
+      "name": "欧加电池解容 (uvctl)",
+      "version": "13.0.0",
+      "versionCode": 40,
+      "author": "枫落1911",
+      "description": "欧加系（一加/OPPO/真我）跨机型硅碳电池关机电压与 DDRC 渐进锁容控制模块（高通+天玑、Linux 6.1–6.18）。统一默认纯用户态免 .ko / 零写电量计，卸载无残留；白名单机型可选多 KMI 内核模块进行电量计学习校准；内置 COUI 风格三页 WebUI 与只读 recon 侦察。",
+      "repository": "aapplle/op13-battery-unlock",
+      "stars": 154,
+      "publishedAt": "2026-12-18T12:17:25Z",
+      "asset": {
+        "id": 900961466,
+        "url": "https://github.com/aapplle/op13-battery-unlock/releases/download/v13.0.0/uvctl-universal-v13.0.0.zip",
+        "size": 347742,
+        "sha256": "0a09c751afb7afd552eeeb9ccad58401edb7568cb581ed540834158e85affd34"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "Turkish-Ad-Hosts",
+      "name": "Turkish Ad Hosts - v1.0.10",
+      "version": "v26090418",
+      "versionCode": 26090418,
+      "author": "Ali Beyaz",
+      "description": "Türkiye'de yaygın kullanılan mobil uygulamalardaki (ve muhtemelen WEB sayfalarındaki) izleme (ve beraberinde muhtemelen reklam) ağlarını engellemek için gerekli hosts dosyası",
+      "repository": "symbuzzer/Turkish-Ad-Hosts",
+      "stars": 150,
+      "publishedAt": "2026-09-04T18:14:21Z",
+      "asset": {
+        "id": 544717865,
+        "url": "https://github.com/symbuzzer/Turkish-Ad-Hosts/releases/download/v26090418/turkish-ad-hosts-magisk-kernelsu-apatch-module.zip",
+        "size": 34614,
+        "sha256": "8e01e59bc6bfa45a1509857fadf4ff49b72e97a690725b96579e8ec157b1a207"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "audio-jitter-silencer",
+      "name": "Audio jitter silencer",
+      "version": "v1.0.13",
+      "versionCode": 1013,
+      "author": "zyhk",
+      "description": "Disabling very large audio jitter generators (w.r.t. battery draining & optimizations, and wireless connectivity) for reducing audio jitter distortion on all digital audio outputs.",
+      "repository": "Magisk-Modules-Alt-Repo/audio-jitter-silencer",
+      "stars": 149,
+      "publishedAt": "2026-11-29T14:31:41Z",
+      "asset": {
+        "id": 808662307,
+        "url": "https://github.com/Magisk-Modules-Alt-Repo/audio-jitter-silencer/releases/download/v1.0.13/magisk-module-audio-jitter-silencer-v1.0.13.zip",
+        "size": 20654,
+        "sha256": "47e11d5b5f85aa9ec85dbeef4c1be3969dcdcaceb714b02423b55536c43028eb"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "zygisknextsu",
+      "name": "ZNNext",
+      "version": "v3.3.2 (576-f39886f-release)",
+      "versionCode": 576,
+      "author": "VeryBaaad",
+      "description": "A from-scratch, standalone implementation of the Zygisk Next API",
+      "repository": "VeryBaaad/ZNNext",
+      "stars": 144,
+      "publishedAt": "2026-12-29T14:33:40Z",
+      "asset": {
+        "url": "https://github.com/VeryBaaad/ZNNext/releases/download/v3.3.2/ZNNext-v3.3.2-576-f39886f-release.zip",
+        "size": 9064945,
+        "sha256": "143b3aa7e7960c5bc9a906793cc63e46ef324c1aa80eb0bdeff5384e626d3190"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "anti_safetycore",
+      "name": "Anti SafetyCore",
+      "version": "1.3.0",
+      "versionCode": 130,
+      "author": "Astoritin",
+      "description": "GET LOST, SafetyCore & KeyVerifier!",
+      "repository": "Astoritin/AntiSafetyCore",
+      "stars": 140,
+      "publishedAt": "2026-01-30T15:59:18Z",
+      "asset": {
+        "id": 348254915,
+        "url": "https://github.com/Astoritin/AntiSafetyCore/releases/download/1.3.0/AntiSafetyCore-1.3.0.zip",
+        "size": 23277,
+        "sha256": "c8a15de393d6b3751c51df382c74d3816cd03a6257c3825d0cd0c91d60850082"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "fluttertap",
+      "name": "FlutterTap",
+      "version": "v1.0.0",
+      "versionCode": 1,
+      "author": "Eduardo Lopes",
+      "description": "Redirects the network traffic of selected Flutter apps to a configurable proxy and bypasses TLS certificate verification, for traffic analysis purposes. Configure via the FlutterTap manager app.",
+      "repository": "script-or-script/FlutterTap",
+      "stars": 136,
+      "publishedAt": "2026-07-29T06:06:11Z",
+      "asset": {
+        "id": 495587873,
+        "url": "https://github.com/script-or-script/FlutterTap/releases/download/v1.0.0/FlutterTap-v1.0.0.zip",
+        "size": 1226580,
+        "sha256": "e6fdf960812123b573344eba5335c9632ef02da8e2439500433995e4071ba5d8"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "perfmtk",
+      "name": "PerfMTK",
+      "version": "v18.4",
+      "versionCode": 184,
+      "author": "JUANIMAN",
+      "description": "Just type \"su -c perfmtk\" in terminal(Termux) or install PerfMTK Manager App",
+      "repository": "JUANIMAN/PerfMTK",
+      "stars": 132,
+      "publishedAt": "2026-12-29T05:48:05Z",
+      "asset": {
+        "id": 963114140,
+        "url": "https://github.com/JUANIMAN/PerfMTK/releases/download/v18.4/PerfMTK-v18.4.zip",
+        "size": 897821,
+        "sha256": "7448e115fbd894002bda66556bb8520d0a17176a7f23d7c2bbf76f6b64d86ca1"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "usb-samplerate-unlocker",
+      "name": "USB Samplerate Unlocker",
+      "version": "v1.5.11",
+      "versionCode": 1511,
+      "author": "zyhk",
+      "description": "USB (HAL) audio class drivers have a limiter of sample rates at 96kHz. This mod unlocks the limiter.",
+      "repository": "Magisk-Modules-Alt-Repo/usb-samplerate-unlocker",
+      "stars": 132,
+      "publishedAt": "2026-04-03T14:38:46Z",
+      "asset": {
+        "id": 387961757,
+        "url": "https://github.com/Magisk-Modules-Alt-Repo/usb-samplerate-unlocker/releases/download/v1.5.11/magisk-module-usb-samplerate-unlocker-v1.5.11.zip",
+        "size": 20199,
+        "sha256": "8f5122f3d59d01de772b6ae85b3f112536d2259850856e0d28c47e0b5a0a89ba"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "lin_os_swap_mod",
+      "name": "Lineage OS SWAP mod",
+      "version": "v2.0-c-debug-3",
+      "versionCode": 11,
+      "author": "janithcooray",
+      "description": "Enable / Change Swap config for Android 7+",
+      "repository": "janithcooray/lin_os_swap_mod",
+      "stars": 124,
+      "publishedAt": "2026-04-09T21:37:59Z",
+      "asset": {
+        "id": 392718649,
+        "url": "https://github.com/janithcooray/lin_os_swap_mod/releases/download/v2.0-b3/4096_60_99999.zip",
+        "size": 4393,
+        "sha256": "bf7f0cfdfaa9fde6e3ff2c087d79a5b878b76c1f0cf29d6648bb0fa0c41c16ef"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "MaxManager",
+      "name": "MaxManager",
+      "version": "V5.3",
+      "versionCode": 952,
+      "author": "MaxManager Project",
+      "description": "MaxManager - adaptive, chip-aware performance tuning for your device.",
+      "repository": "nader295/MaxManager",
+      "stars": 119,
+      "publishedAt": "2026-12-13T04:36:04Z",
+      "asset": {
+        "id": 873049414,
+        "url": "https://github.com/nader295/MaxManager/releases/download/v5.3/MaxManager-V5.3.zip",
+        "size": 30564355,
+        "sha256": "c70d0a1269857b2e9a6b99c571f0c1890f21e221e963129fbd268bdd0875f7b8"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "stellar",
+      "name": "Stellar Tweaks",
+      "version": "23.0-(Ataraxia)",
+      "versionCode": 0,
+      "author": "Skizoverse Developers",
+      "description": "[Starting...] Personalized device performance for all cases.",
+      "repository": "kanaodnd/Stellar-Tweaks",
+      "stars": 118,
+      "publishedAt": "2026-12-17T18:52:49Z",
+      "asset": {
+        "id": 897299925,
+        "url": "https://github.com/kanaodnd/Stellar-Tweaks/releases/download/23.0/Stellar-V23.0-release-Ataraxia-181226.zip",
+        "size": 2879337,
+        "sha256": "6368e111ea5e4752aa02eb386524df6ed1df701fbdd46ca034f1d608780cd3a5"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "magic_v2ray",
+      "name": "Magic V2Ray",
+      "version": "v8.1.6",
+      "versionCode": 269,
+      "author": "HuskyDG, vincentng295",
+      "description": "System-level transparent proxy for rooted Android, built on Xray-core, with a full management app. Tap Action after installing to get the app.",
+      "repository": "vincentng295/Magic_V2Ray",
+      "stars": 118,
+      "publishedAt": "2026-12-31T09:01:46Z",
+      "asset": {
+        "url": "https://github.com/vincentng295/Magic_V2Ray/releases/download/v8.1.6/magic_v2ray-v8.1.6-stub.zip",
+        "size": 3451,
+        "sha256": "ddf392f3abdb861aadd1dabc922edb96ec375e813bb69ec2d3ce31744569da18"
+      },
+      "riskFlags": [],
+      "source": "kernelsu"
+    },
+    {
+      "id": "android_black_on_pink_boot_qmg",
+      "name": "Android Black on Pink SMbootFX",
+      "version": "3.1.0",
+      "versionCode": 310,
+      "author": "John0n1",
+      "description": "Android Black on Pink boot & shutdown animations for Samsung devices via Magisk overlay",
+      "repository": "John0n1/SMbootFX",
+      "stars": 107,
+      "publishedAt": "2026-08-30T00:22:24Z",
+      "asset": {
+        "id": 535920471,
+        "url": "https://github.com/John0n1/SMbootFX/releases/download/3.1.0/android-black-on-pink-bootfx-3.1.0-magisk.zip",
+        "size": 3623164,
+        "sha256": "232c38ed60a090f38fecef6f372825752b9804576e261d66f7321e977eb87ff8"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "adblocker",
+      "name": "ADBlocker",
+      "version": "v0.1.27",
+      "versionCode": 28,
+      "author": "Mercury Li",
+      "description": "Blocks ads and trackers in the apps you choose with browser ad-blocking lists (EasyList, uBlock Origin, AdGuard), including inside HTTPS.",
+      "repository": "lihenggui/ADBlocker",
+      "stars": 103,
+      "publishedAt": "2026-12-27T15:26:37Z",
+      "asset": {
+        "url": "https://github.com/lihenggui/ADBlocker/releases/download/v0.1.27/adblocker-v0.1.27.apk.zip",
+        "size": 24638174,
+        "sha256": "9160b6dcf84fee04971fcefa6dc2476f5499177a49d01af0bfc06c7d0bcebe77"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "CertBridge",
+      "name": "证书桥",
+      "version": "v5.2.1",
+      "versionCode": 50210,
+      "author": "许小墨",
+      "description": "把 Reqable / ProxyPin / 自定义 PEM 注入系统信任库，兼容 Magisk、KernelSU、APatch。",
+      "repository": "Eikeitsu/CertBridge",
+      "stars": 102,
+      "publishedAt": "2026-12-03T08:13:53Z",
+      "asset": {
+        "url": "https://github.com/Eikeitsu/CertBridge/releases/download/v5.2.1/CertBridge_v5.2.1_arm64.zip",
+        "size": 5623227,
+        "sha256": "3b2593dbaf1f6fb733a64099a464ae063aabf27572a40d365f63c67adf73e45f"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "Custom-Certificate-Authorities",
+      "name": "Custom Certificate Authorities",
+      "version": "1.2.0",
+      "versionCode": 120,
+      "author": "whalehub & Loukious",
+      "description": "Moves user-installed CA certificates to the system trust store with automatic DER-to-PEM conversion and full Android 14+ support (APEX + legacy paths).",
+      "repository": "Magisk-Modules-Alt-Repo/custom-certificate-authorities",
+      "stars": 99,
+      "publishedAt": "2026-06-15T05:39:00Z",
+      "asset": {
+        "id": 447874135,
+        "url": "https://github.com/Magisk-Modules-Alt-Repo/custom-certificate-authorities/releases/download/1.2.0/Custom_Certificate_Authorities_v1.2.0.zip",
+        "size": 3774,
+        "sha256": "f41950015f2da0ad09d4e95a3d6a8d8bc8cfadc2fbc546d4e72dbe07902b4ff4"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "QSC_Battery",
+      "name": "充电控制",
+      "version": "2026.12.09",
+      "versionCode": 2026120901,
+      "author": "top大佬, 许小墨",
+      "description": "电量/温度停充与可选电流控制，附 WebUI、伴侣 APP 与可选守护进程。",
+      "repository": "Eikeitsu/QSC-Battery",
+      "stars": 98,
+      "publishedAt": "2026-12-09T09:56:16Z",
+      "asset": {
+        "url": "https://github.com/Eikeitsu/QSC-Battery/releases/download/v2026.12.09/QSC-Battery_v2026.12.09-full.zip",
+        "size": 4852672,
+        "sha256": "2281929bd6d7cbcdc562fb0c517f7f59a31a026c70a04c8345c992288a4ac05c"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "high_perf_dac",
+      "name": "High Performance DAC",
+      "version": "v7.0-beta",
+      "versionCode": 70,
+      "author": "ahkehra",
+      "description": "Kernel-level audio tuning module for Qualcomm devices that enables existing WCD9xx codec performance modes when supported by the kernel.",
+      "repository": "ahkehra/high_perf_dac",
+      "stars": 97,
+      "publishedAt": "2026-01-08T06:18:15Z",
+      "asset": {
+        "id": 337756900,
+        "url": "https://github.com/ahkehra/high_perf_dac/releases/download/v7/high_perf_dac-v7.0-beta.zip",
+        "size": 18038,
+        "sha256": "9970caa22fdf2347cd0e21765d6cb614cbed866072925e6c20e225c3b899bbed"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "specter",
+      "name": "Specter",
+      "version": "2.1.0",
+      "versionCode": 21022,
+      "author": "dpejoh",
+      "description": "Unified Play Integrity and root hiding stack for Android",
+      "repository": "krishna3163/best-root-apps-for-android",
+      "stars": 93,
+      "publishedAt": "2027-01-01T14:38:05Z",
+      "asset": {
+        "id": 984208498,
+        "url": "https://github.com/krishna3163/best-root-apps-for-android/releases/download/specter-v2.1.0/specter-v2.1.0.zip",
+        "size": 602304,
+        "sha256": "40d640fff77f903be0a7da2249d5696804b927a71b570cc9e59c59b023e65dcc"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "hypercool",
+      "name": "HyperCool - Heat & Battery Fix",
+      "version": "v2.6.2",
+      "versionCode": 262,
+      "author": "Yudharn",
+      "description": "Cuts overheating and battery drain on Qualcomm and MediaTek phones, with a built-in WebUI to choose what runs.",
+      "repository": "yudharn/HyperCool",
+      "stars": 93,
+      "publishedAt": "2026-12-29T22:10:04Z",
+      "asset": {
+        "url": "https://github.com/yudharn/HyperCool/releases/download/v2.6.2/HyperCool_v2.6.2.zip",
+        "size": 956098,
+        "sha256": "c0ddbc126a608274dc5aa73438fdf75723c9232627e7fadc6a454187776fa134"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "droidbridge",
+      "name": "DroidBridge",
+      "version": "0.9.11",
+      "versionCode": 9011,
+      "author": "DroidBridge",
+      "description": "DroidBridge root backend; installs the DroidBridge Root app",
+      "repository": "zephyr7030/DroidBridge",
+      "stars": 88,
+      "publishedAt": "2027-01-02T03:51:20Z",
+      "asset": {
+        "id": 987480356,
+        "url": "https://github.com/zephyr7030/DroidBridge/releases/download/magisk-v0.9.11/droidbridge-magisk-0.9.11.zip",
+        "size": 43694807,
+        "sha256": "12000890c9bd0192634684e68d02551d870d10b27d80d07d2aba5c0969dcce55"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "HyperOptimize_Tatsh",
+      "name": "Hyper Optimize",
+      "version": "v1.0.0",
+      "versionCode": 20260728,
+      "author": "Tatsh",
+      "description": "Tune HyperOS System and Kernel parameters to reduce power consumption",
+      "repository": "TatshSiow/HyperOptimize",
+      "stars": 87,
+      "publishedAt": "2026-07-28T11:34:54Z",
+      "asset": {
+        "id": 492641816,
+        "url": "https://github.com/TatshSiow/HyperOptimize/releases/download/1.0.0/HyperOptimize_v1.0.0.zip",
+        "size": 17984,
+        "sha256": "e02929f6c9b1104d472fce33a54188a4fa5e6bc51afc5232db86ae0eb6b42f5e"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "LuminPro",
+      "name": "LuminPro丨日用屏幕亮度强化",
+      "version": "V2.5.0",
+      "versionCode": 2050090,
+      "author": "酷安@Yule",
+      "description": "本模块旨在让你的 Android 设备随时可以使用高亮度显示屏幕内容。无论设备当前亮度如何，只要满足设定的前台触发亮度条件，模块便会自动且平滑地提升屏幕亮度至硬件支持的峰值状态，确保你在强光室外也能获得清晰的显示效果",
+      "repository": "YuleBest/LuminPro",
+      "stars": 84,
+      "publishedAt": "2026-09-11T19:07:44Z",
+      "asset": {
+        "id": 557840001,
+        "url": "https://github.com/YuleBest/LuminPro/releases/download/v2.5.0/LuminPro_V2.5.0.zip",
+        "size": 1534028,
+        "sha256": "d21ce629bf744d0d431a4645036db8a342a7e4dae344b868cb32de5e3ffbffec"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "shellscaled",
+      "name": "Shellscaled",
+      "version": "1.106.7",
+      "versionCode": 110600702,
+      "author": "KyuubiRan",
+      "description": "Run Tailscale natively on rooted Android, with a KernelSU WebUI and offline installation.",
+      "repository": "KyuubiRan/Shellscaled",
+      "stars": 82,
+      "publishedAt": "2026-12-22T02:55:56Z",
+      "asset": {
+        "url": "https://github.com/KyuubiRan/Shellscaled/releases/download/v1.106.7-r2/Shellscaled-1.106.7-r2-arm64.zip",
+        "size": 13619005,
+        "sha256": "3b44875bb6eea30f745b9235df04c69f4044ed44cb7635eeecf518601c08d1a0"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "unicode_font_set",
+      "name": "Unicode Font Set - 字体集",
+      "version": "V18.0.0 Alpha.20260210.135 [COLRv1]",
+      "versionCode": 20260210135,
+      "author": "Losketch",
+      "description": "Expand the font to achieve full Unicode glyph coverage. / 扩充字体，实现Unicode全字形覆盖。GitHub project URL: https://github.com/Losketch/UnicodeFontSet-magisk-module.",
+      "repository": "Losketch/UnicodeFontSet-magisk-module",
+      "stars": 82,
+      "publishedAt": "2026-02-10T13:53:48Z",
+      "asset": {
+        "id": 353633932,
+        "url": "https://github.com/Losketch/UnicodeFontSet-magisk-module/releases/download/V1.7.4/UnicodeFontSet-CBDT-module.zip",
+        "size": 58067969,
+        "sha256": "4811c274834d127b33f715f0ff8e33b443f65fec1006469ce2deb59d9dbf2d8d"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "py2droid",
+      "name": "Py2Droid",
+      "version": "v0.3.9",
+      "versionCode": 20261219,
+      "author": "Mrakorez",
+      "description": "CPython 3.14.11 for Android",
+      "repository": "Mrakorez/py2droid",
+      "stars": 81,
+      "publishedAt": "2026-12-19T19:34:38Z",
+      "asset": {
+        "id": 907415489,
+        "url": "https://github.com/Mrakorez/py2droid/releases/download/v0.3.9/py2droid-v0.3.9.zip",
+        "size": 18113705,
+        "sha256": "7253573cc615f984b06509090b39dfc9f9fe86610e3362e7c90c126a40890432"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "Mediatek_Mali_GPU_Governor",
+      "name": "天玑 GPU 调速器",
+      "version": "v2.12.5",
+      "versionCode": 20261012,
+      "author": "瓦力喀 / Seyud, Tools-cx-app",
+      "description": "适用于联发科 Mali GPU 的动态调速器：Rust 引擎实时监控 GPU 负载并动态调整频率，在游戏性能与功耗之间取得平衡。",
+      "repository": "Seyud/Mediatek_Mali_GPU_Governor_release",
+      "stars": 81,
+      "publishedAt": "2026-10-12T04:39:36Z",
+      "asset": {
+        "url": "https://github.com/Seyud/Mediatek_Mali_GPU_Governor_release/releases/download/v2.12.5/Mediatek_Mali_GPU_Governor_v2.12.5.zip",
+        "size": 975589,
+        "sha256": "d636a9ab8bf3dbfedc6648a95d12a1ef6139836a2ff4012d38c3d71142c44876"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "wipe_cache",
+      "name": "ClearBox",
+      "version": "V5.2.2",
+      "versionCode": 102,
+      "author": "FlyCome",
+      "description": "A Magisk module dedicated to automatic cleaning and optimization of Android",
+      "repository": "FLYCOM-E/ClearBox",
+      "stars": 73,
+      "publishedAt": "2026-11-16T00:53:00Z",
+      "asset": {
+        "url": "https://github.com/FLYCOM-E/ClearBox/releases/download/102-V5.2.2/ClearBox-V5.2.2-102.zip",
+        "size": 3283835,
+        "sha256": "f13ff3e567c36f76c4181444deb56a182b43252bbf0cbe84e38a791bbb62fdc2"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ksuGrantToast",
+      "name": "KernelSU Grant Toast",
+      "version": "2.6",
+      "versionCode": 17,
+      "author": "NativeStar",
+      "description": "Show a root granted toast like Magisk.让KSU像Magisk一样显示超级用户授权Toast.",
+      "repository": "NativeStar/KernelSUGrantToast",
+      "stars": 70,
+      "publishedAt": "2026-12-11T15:35:37Z",
+      "asset": {
+        "url": "https://github.com/NativeStar/KernelSUGrantToast/releases/download/2.6/KernelSUGrantToast.zip",
+        "size": 642906,
+        "sha256": "1a229ea64ae03832621a5fbf288f902c7918cfc2177e69b9afea047222f49c87"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "Greenify4MagiskKSUReborn",
+      "name": "Greenify Systemizer",
+      "version": "5.1.1.3",
+      "versionCode": 5113,
+      "author": "DrSexo",
+      "description": "Integrates Greenify as a privileged system app to enable boost mode™, with automatic bulk app list generation.",
+      "repository": "Drsexo/Greenify4Magisk-KSU-Reborn",
+      "stars": 66,
+      "publishedAt": "2026-02-16T14:37:02Z",
+      "asset": {
+        "id": 356776413,
+        "url": "https://github.com/Drsexo/Greenify4Magisk-KSU-Reborn/releases/download/v5.1.1.3/Greenify4Magisk-KSU-Reborn-v5.1.1.3.zip",
+        "size": 3154802,
+        "sha256": "ea6deaaeca302060581b94a1bc259d1f608791d35faa797fe37f8bd127514bc1"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "big_brother",
+      "name": "Big Brother",
+      "version": "v0.8.2",
+      "versionCode": 27,
+      "author": "Mercury Li",
+      "description": "Records which apps access shared files or request device identifiers and other private data. Jail lets you isolate selected apps and control what they can access.",
+      "repository": "lihenggui/bigbrother",
+      "stars": 65,
+      "publishedAt": "2026-12-30T16:54:21Z",
+      "asset": {
+        "url": "https://github.com/lihenggui/bigbrother/releases/download/v0.8.2/big_brother-v0.8.2.apk.zip",
+        "size": 12634396,
+        "sha256": "5ab82fa6f2d001bc9d473b11a241afc8960e0b526505fa1d2d01a5c7b8c953be"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "RescueX",
+      "name": "RescueX 自动救砖",
+      "version": "v3.5.11",
+      "versionCode": 350204,
+      "author": "jiayuxuan123",
+      "description": "[守护中] 自动救砖守护、跨厂商 OTA 检测与可切换 WebUI 外观 | v3.5.11",
+      "repository": "jiayuxuan123/RescueX",
+      "stars": 64,
+      "publishedAt": "2026-08-24T08:07:31Z",
+      "asset": {
+        "id": 527284797,
+        "url": "https://github.com/jiayuxuan123/RescueX/releases/download/v3.5.11/RescueX-v3.5.11.zip",
+        "size": 187679,
+        "sha256": "2d90217df8182cd2213a5f370a02197117c53991aafd3957d1f833747f311e1d"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "auriya",
+      "name": "Auriya",
+      "version": "2.3.0 (1108-cfbbf67-release)",
+      "versionCode": 1108,
+      "author": "Pavelc4",
+      "description": "Yet Another Android Performance Optimizer",
+      "repository": "pavelc4/auriya",
+      "stars": 64,
+      "publishedAt": "2026-12-10T17:42:07Z",
+      "asset": {
+        "url": "https://github.com/pavelc4/auriya/releases/download/v2.3.0/auriya-2.3.0-1108-cfbbf67-release.zip",
+        "size": 4673703,
+        "sha256": "b715f24c8ef7d92b53489edc44467d6c3f6f6dbd9ea3a34e053d4e1d21f32ad9"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "magpie",
+      "name": "Magpie AI 网关",
+      "version": "v1.4.11",
+      "versionCode": 1126,
+      "author": "Ru1n9527",
+      "description": "Magpie AI 网关常驻服务 | 点 [执行] 开音量键菜单：切网关、启停、看地址",
+      "repository": "Ru1n9527/magpie-magisk",
+      "stars": 63,
+      "publishedAt": "2026-12-24T11:35:09Z",
+      "asset": {
+        "id": 934146477,
+        "url": "https://github.com/Ru1n9527/magpie-magisk/releases/download/v1.4.11/magpie-v1.4.11.zip",
+        "size": 170469,
+        "sha256": "f0f06cb3cb066b813aa3cbb63decf12baefaec0ea2c6a546b3da6b7148e80d9d"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "CRecordEvolution",
+      "name": "CRecord Evolution",
+      "version": "1.4.5",
+      "versionCode": 45,
+      "author": "f1owkang, hcnk3HrzQe",
+      "description": "在 root 管理器的模块描述里实时显示电池健康度，内置 WebUI 估算曲线，刷入即用、零配置。 | Real-time battery health in your root manager's module description, with a built-in WebUI — flash and go, zero configuration.",
+      "repository": "f1owkang/CRecordEvolution",
+      "stars": 63,
+      "publishedAt": "2026-12-27T15:33:19Z",
+      "asset": {
+        "url": "https://github.com/f1owkang/CRecordEvolution/releases/download/v1.4.5/CRecordEvolution-45-1.4.5.zip",
+        "size": 3463918,
+        "sha256": "998b077119ebf86afa3cb6d2bf4a1546305bcd29c770a742f13d76f1393bf318"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "SvcHub",
+      "name": "SvcHub",
+      "version": "1.6.3",
+      "versionCode": 19,
+      "author": "LimpidMo",
+      "description": "Termux and binary service launcher with boot auto-start, keep-alive, start/stop strategies, binary updates, and a unified WebUI.",
+      "repository": "LimpidMo/SvcHub",
+      "stars": 61,
+      "publishedAt": "2026-12-31T17:57:29Z",
+      "asset": {
+        "url": "https://github.com/LimpidMo/SvcHub/releases/download/v1.6.3/SvcHub-19-1.6.3.zip",
+        "size": 212815,
+        "sha256": "0bcb828d95a1c3015794c51d2d435e7e69a552ef43161dc35c733939e4069320"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "targetedhide",
+      "name": "TargetedHide",
+      "version": "v3",
+      "versionCode": 300,
+      "author": "Vision/VisionR1",
+      "description": "Ηide files, folders, and packages from specific target apps.",
+      "repository": "VisionR1/TargetedHide",
+      "stars": 60,
+      "publishedAt": "2026-10-11T16:36:46Z",
+      "asset": {
+        "id": 631241125,
+        "url": "https://github.com/VisionR1/TargetedHide/releases/download/v3/TargetedHide-v3.zip",
+        "size": 173715,
+        "sha256": "4ae40d3712f1f82bda6f11741d1511eb56f3a7e486797a41c0e67e3518931392"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "MagiskDNSServers",
+      "name": "Magisk DNS Servers",
+      "version": "v2.0.0",
+      "versionCode": 200,
+      "author": "DedBash",
+      "description": "Use a custom DNS server system-lessly. The DNS server is chosen during installation.",
+      "repository": "DedBash/Magisk-DNS-Servers",
+      "stars": 59,
+      "publishedAt": "2026-12-09T11:03:54Z",
+      "asset": {
+        "id": 854990227,
+        "url": "https://github.com/DedBash/Magisk-DNS-Servers/releases/download/v2.0.0/MagiskDNSServers-v2.0.0.zip",
+        "size": 5086,
+        "sha256": "56e90cd40c3f5e6680560f0c305ae28206a24ce138c426a0a0f8647c5f197e54"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "zygisk_fusehide",
+      "name": "Zygisk - FuseHide",
+      "version": "1.250 (250-ebe569a-release)",
+      "versionCode": 250,
+      "author": "XiaoTong",
+      "description": "Hide /sdcard paths per-UID in MediaProvider using Zygisk.",
+      "repository": "XiaoTong6666/zygisk_fusehide",
+      "stars": 59,
+      "publishedAt": "2026-12-28T17:35:37Z",
+      "asset": {
+        "url": "https://github.com/XiaoTong6666/zygisk_fusehide/releases/download/v250-ebe569a/FuseHide-1.250_250-ebe569a-release.zip",
+        "size": 9307505,
+        "sha256": "52900db6c89c4fbc41014ddf97db076a128bb3eac73ad82701f6b32d2aad8092"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "vdinstaller",
+      "name": "VD Installer",
+      "version": "v1.13",
+      "versionCode": 101300,
+      "author": "VD171",
+      "description": "Frictionless root sideload installer for single, batch and split APKs, with a Play Protect verifier toggle and install-source spoof, driven from a KernelSU/APatch/Magisk WebUI.",
+      "repository": "VD171/VD-Installer",
+      "stars": 58,
+      "publishedAt": "2026-12-28T17:59:48Z",
+      "asset": {
+        "url": "https://github.com/VD171/VD-Installer/releases/download/v1.13/VD-Installer-v1.13-universal.zip",
+        "size": 4200449,
+        "sha256": "230ecb2d351f2f40050289de85eaa77552c6edea9c3d6b6cb7bbed10ef071128"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "lkm4ctr",
+      "name": "lkm4ctr Kernel Module",
+      "version": "4.0.5",
+      "versionCode": 40005,
+      "author": "cyanmint",
+      "description": "Auto-load lkm4ctr.ko enables Docker and containers on all currently released arm64 Android GKI KMIs; no custom kernel flash.",
+      "repository": "cyanmint/lkm4ctr",
+      "stars": 58,
+      "publishedAt": "2026-10-17T16:50:14Z",
+      "asset": {
+        "url": "https://github.com/cyanmint/lkm4ctr/releases/download/4.0.5/lkm4ctr-kernelsu-module.zip",
+        "size": 27300879,
+        "sha256": "7922a8a36522549f338c9c5dbfa5d2c063311e61cf55e6db4177a6e7e421f58e"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "fastcharge-next",
+      "name": "FastCharge Next",
+      "version": "2.0.2",
+      "versionCode": 200,
+      "author": "DEV",
+      "description": "Safely nudge charging current with thermal guard.",
+      "repository": "Dev97633/Fastcharge-next",
+      "stars": 56,
+      "publishedAt": "2026-04-12T11:17:26Z",
+      "asset": {
+        "id": 395979801,
+        "url": "https://github.com/Dev97633/Fastcharge-next/releases/download/v2.0.2/fastcharge-next-v2.0.2.zip",
+        "size": 20647,
+        "sha256": "95a68a40bf3cbb8ca6f66517f91fb2a9e23663e79d32fbc69e4b98c5183b2c58"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "task_optimizer",
+      "name": "Core Task Optimizer",
+      "version": "3.1.0",
+      "versionCode": 310000,
+      "author": "c0d3h01 @ github",
+      "description": "A small daemon that gives the app you are using priority and keeps background work out of its way, all by itself. Undoes its changes when disabled.",
+      "repository": "c0d3h01/CoreTaskOptimizer",
+      "stars": 56,
+      "publishedAt": "2026-12-27T13:58:19Z",
+      "asset": {
+        "id": 952511535,
+        "url": "https://github.com/c0d3h01/CoreTaskOptimizer/releases/download/v3.1.0/CoreTaskOptimizer.zip",
+        "size": 920943,
+        "sha256": "5620dbc5c4b25bf270e82c943c464fb3a4867f2335c3a1813628b8477c39a6ce"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "sidewire",
+      "name": "sidewire",
+      "version": "1.3.0",
+      "versionCode": 39,
+      "author": "mzggr0914",
+      "description": "native bridge for controlling rooted Android devices from Windows, macOS, or Linux. It does not rely on ADB.",
+      "repository": "mzggr0914/sidewire",
+      "stars": 53,
+      "publishedAt": "2026-12-26T00:10:23Z",
+      "asset": {
+        "url": "https://github.com/mzggr0914/sidewire/releases/download/v1.3.0/SideWire-KernelSU-v1.3.0-arm64.zip",
+        "size": 1257861,
+        "sha256": "10ecf82bfc7562a0ed0863b03cfacd16c9caffa262cbde9c36384ee2ca34fde9"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "meta-nomount",
+      "name": "NoMount Suite",
+      "version": "v1.4.3",
+      "versionCode": 104003,
+      "author": "XxxY",
+      "description": "Mountless module loading - hookless VFS + RRO, no overlayfs or tmpfs. 🫥",
+      "repository": "Bouteillepleine/NoMount-Suite",
+      "stars": 52,
+      "publishedAt": "2026-12-31T15:27:42Z",
+      "asset": {
+        "id": 978772625,
+        "url": "https://github.com/Bouteillepleine/NoMount-Suite/releases/download/v1.4.3/00_NoMount-Module-v1.4.3.zip",
+        "size": 2767083,
+        "sha256": "d5806d8e0397b4073bfa6ca46f8a8efe9f36f458c12597826f9b4bfc7743af9f"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "wifi-force-country",
+      "name": "WiFi Force Country Code",
+      "version": "3.0",
+      "versionCode": 5,
+      "author": "burakgon",
+      "description": "Force WiFi country code to unlock restricted channels. Configurable via WebUI.",
+      "repository": "burakgon/KernelSU-WiFi-Country-Code",
+      "stars": 51,
+      "publishedAt": "2026-04-10T13:38:05Z",
+      "asset": {
+        "id": 393284529,
+        "url": "https://github.com/burakgon/KernelSU-WiFi-Country-Code/releases/download/v3.0/WiFi-Force-Country-Code-v3.0.zip",
+        "size": 13090,
+        "sha256": "a1deced48351faeeeee2c99368b553c611b571481024a008f8cae86d6f780005"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "magisk-swapspace",
+      "name": "Magisk SwapSpace",
+      "version": "3.0",
+      "versionCode": 30,
+      "author": "chkndrp",
+      "description": "Create a persistent swap space on android (use action, or magiskswap in terminal)",
+      "repository": "chkndrp/magisk-swapspace",
+      "stars": 51,
+      "publishedAt": "2026-12-28T22:41:38Z",
+      "asset": {
+        "id": 961299765,
+        "url": "https://github.com/chkndrp/magisk-swapspace/releases/download/3.0/magisk-swapspace-3.0.zip",
+        "size": 38468,
+        "sha256": "f28fac90abda003434cdd96100160d0bf7bffa35ce73a235481ca54f87eaf4fc"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "Clear_Rubbish",
+      "name": "AutoPurge Pro",
+      "version": "v5.4.2",
+      "versionCode": 5420,
+      "author": "liancan",
+      "description": "Android ARM64 源码公开（非商业许可）的 Root 清理与存储管理模块，提供一键清理、省流模式、可恢复安全隔离区、微信/QQ/Telegram 专项清理、目录钻取与趋势分析、电量温控感知调度与 WebUI 管理。",
+      "repository": "yunyu614/AutoPurge-Pro",
+      "stars": 51,
+      "publishedAt": "2027-01-01T17:11:00Z",
+      "asset": {
+        "url": "https://github.com/yunyu614/AutoPurge-Pro/releases/download/v5.4.2/Clear_Rubbish-5420-v5.4.2.zip",
+        "size": 229910,
+        "sha256": "09cb55772afc5e1831b14663b970c44212efad952fdcfb1b7452a6e7a991689c"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "unityfix",
+      "name": "UnityFix",
+      "version": "10",
+      "versionCode": 10,
+      "author": "Lean",
+      "description": "Improves the performance of Call of Duty Mobile, Genshin Impact and other Unity engine games (You can add the library for a game or app via the web UI.)",
+      "repository": "LeanxModulostk/UnityFix",
+      "stars": 46,
+      "publishedAt": "2026-11-22T02:07:31Z",
+      "asset": {
+        "url": "https://github.com/LeanxModulostk/UnityFix/releases/download/v10/UnityFix_v10.zip",
+        "size": 856934,
+        "sha256": "5d7c6412b9d3b8e915961ba7bd57fe3fe3bf30a0a24cf31360fe57d40fdd5f49"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "strace",
+      "name": "Strace",
+      "version": "v2",
+      "versionCode": 3,
+      "author": "Denis Efremov (@evdenis)",
+      "description": "Strace v6.19 for ARM64, ARM, x86_64, and x86.",
+      "repository": "evdenis/strace",
+      "stars": 46,
+      "publishedAt": "2026-03-24T11:50:46Z",
+      "asset": {
+        "id": 380413315,
+        "url": "https://github.com/evdenis/strace/releases/download/v2/strace-v2.zip",
+        "size": 3939215,
+        "sha256": "42a2f5439dd6a734b97a5dd72cd32651c28dcc369d62bb78d8a2323209225f86"
+      },
+      "riskFlags": []
+    },
+    {
+      "id": "aktune",
+      "name": "AKTune (Android Kernel Tweaker)",
+      "version": "v2.2",
+      "versionCode": 4,
+      "author": "NSLabs (KaijinLab)",
+      "description": "Adaptive kernel auto-tuner for CPU/GPU/scheduler/memory/I-O with capability detection and baseline restore.",
+      "repository": "iodn/android-kernel-tweaker",
+      "stars": 45,
+      "publishedAt": "2026-09-07T19:39:41Z",
+      "asset": {
+        "id": 549288081,
+        "url": "https://github.com/iodn/android-kernel-tweaker/releases/download/v2.2/AKTune-v2.2.zip",
+        "size": 16718,
+        "sha256": "d26155c8379c6f6fed60a67a27a6523d672f189acdc2dda624768d7789a58df6"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "mmrl_wpd",
+      "name": "WiFi Password Viewer for MMRL",
+      "version": "7.0.0",
+      "versionCode": 700,
+      "author": "Der_Googler, veez21 @ xda-developers",
+      "description": "View all your WiFi passwords and bluetooth devices inside MMRL",
+      "repository": "Googlers-Repo/wpd",
+      "stars": 44,
+      "publishedAt": "2026-10-10T15:44:37Z",
+      "asset": {
+        "id": 628336840,
+        "url": "https://github.com/Googlers-Repo/wpd/releases/download/v7.0.0/mmrl_wpd-7.0.0.zip",
+        "size": 293353,
+        "sha256": "0e1cebe5bafc5ae66119a6111358232c97c40fc1cf1771294e324a97b4ce968a"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "vddropbear",
+      "name": "VD Dropbear",
+      "version": "v1.22",
+      "versionCode": 102200,
+      "author": "VD171",
+      "description": "Standalone, fully configurable Dropbear SSH server for KernelSU/APatch/Magisk, with port, keys, passwords and start behaviour all set from its WebUI.",
+      "repository": "VD171/VD-dropbear",
+      "stars": 44,
+      "publishedAt": "2026-12-28T18:28:24Z",
+      "asset": {
+        "url": "https://github.com/VD171/VD-dropbear/releases/download/v1.22/VD-dropbear-v1.22.zip",
+        "size": 3132071,
+        "sha256": "d16f3f17f1dfc2bcfa543118b4b211808514180a0ec1fa6cde6fc48603437a6c"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "hma_oss_zygisk",
+      "name": "HMA-OSS Zygisk",
+      "version": "oss-179",
+      "versionCode": 7304662,
+      "author": "frknkrc44",
+      "description": "A Zygisk module to hide your app list, settings, package installers and some more.",
+      "repository": "wangziyuan609-hub/cx_rootkit",
+      "stars": 43,
+      "publishedAt": "2026-12-26T17:44:06Z",
+      "asset": {
+        "id": 957559571,
+        "url": "https://github.com/wangziyuan609-hub/cx_rootkit/releases/download/v3.2.0/HMA-OSS-oss-179-module.zip",
+        "size": 2654490,
+        "sha256": "b8d3db85b080ec2b5f58314d49d3a804669e60db52f3b8984cf710a2e37e7af1"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "playstore_xray_privacy_filter",
+      "name": "Play Store Xray Privacy Filter",
+      "version": "1.10",
+      "versionCode": 11,
+      "author": "D3SOX (AI-Assisted)",
+      "description": "Blocks the Play Store's downloads and most of its traffic, but keeps Play Integrity working. Action pauses it for 10 minutes so you can install apps.",
+      "repository": "D3SOX/microg-play-store-workarounds",
+      "stars": 41,
+      "publishedAt": "2026-12-28T19:04:31Z",
+      "asset": {
+        "id": 960332476,
+        "url": "https://github.com/D3SOX/microg-play-store-workarounds/releases/download/v2026.12.28/playstore_xray_privacy_filter-v1.10-arm64.zip",
+        "size": 15276,
+        "sha256": "f4612b8aeb9fd5904bd9ca8e8cac0efca5c240b21390063df9b21c3d3d1c173d"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "Komodo_beta_Props",
+      "name": "Pixel 9 Pro XL (KOMODO_BETA) Props",
+      "version": "2026-12-05",
+      "versionCode": 261205,
+      "author": "Elcapitanoe, Tesla",
+      "description": "Spoof your device props to KOMODO_BETA [DP21.261204.009] (Dec 2026)",
+      "repository": "Elcapitanoe/Komodo-Build-Prop",
+      "stars": 41,
+      "publishedAt": "2026-12-18T06:03:45Z",
+      "asset": {
+        "id": 899635238,
+        "url": "https://github.com/Elcapitanoe/Komodo-Build-Prop/releases/download/v26.1218/Komodo_beta_DP21.261204.009.zip",
+        "size": 71508,
+        "sha256": "10ef0e23d578d97329d35df2a82442c52515d9ab35d8d4868c41d10378c72204"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "reconbridge",
+      "name": "ReconBridge 逆向工作台",
+      "version": "M5.9",
+      "versionCode": 7,
+      "author": "limo",
+      "description": "通用逆向能力后端：静态接口(拉包/读文件/列so/procfs/shell) + 动态 Zygisk native hook + Runtime Command 远程控制/状态事件 + Runtime Program 签名模块与权限策略(Phase 8)。Java 运行时侦察由独立 LSPosed 模块 ReconBridge-Tracer.apk 提供。",
+      "repository": "lm060719/reconbridge",
+      "stars": 41,
+      "publishedAt": "2026-12-30T15:56:16Z",
+      "asset": {
+        "id": 972597414,
+        "url": "https://github.com/lm060719/reconbridge/releases/download/v1.5.0/ReconBridge-M5.9.zip",
+        "size": 1978143,
+        "sha256": "7625ac918cf69c06acc6443b6dec2b46dd8e5a9f866bc27975964b3da45cdfd0"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "Logd_Disabler_ColorOS16",
+      "name": "ColorOS 优化",
+      "version": "v2.3.39",
+      "versionCode": 70,
+      "author": "starlifezzz",
+      "description": "ColorOS（一加 / OPPO）系统精简与隐私优化。图形界面逐项关闭日志、遥测、云控域名与冗余服务，所有改动可一键还原。",
+      "repository": "starlifezzz/Logd_Disabler_ColorOS16",
+      "stars": 41,
+      "publishedAt": "2026-12-26T08:34:52Z",
+      "asset": {
+        "url": "https://github.com/starlifezzz/Logd_Disabler_ColorOS16/releases/download/v2.3.39/Logd_Disabler_ColorOS16-70-v2.3.39.zip",
+        "size": 678561,
+        "sha256": "f41460e89233816b159a3c00c683710966a9a5883018848dac2d5adec23242a9"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "cellularpro_df",
+      "name": "CellularPro 会员解锁 (lib 补丁)",
+      "version": "2.0.16.1-df-v2",
+      "versionCode": 2,
+      "author": "ldxm666",
+      "description": "自动把 libQualcommAdapter.so 的会员谓词补成 return true。开机自动修补, 应用升级后按锚点校验就地重打; 锚点不匹配则跳过不写入。附带 LSPosed 模块(入口补全)。",
+      "repository": "ldxm666/CellularPro-Unlocker",
+      "stars": 40,
+      "publishedAt": "2026-10-27T16:48:03Z",
+      "asset": {
+        "id": 682224955,
+        "url": "https://github.com/ldxm666/CellularPro-Unlocker/releases/download/v1.0/CellularPro_df_KSU_v1.0.zip",
+        "size": 1531842,
+        "sha256": "8356b9b63bd5df09c1a4dd5bab0b8a5e08c9fd72305dd5d416f3efd5a5f4480c"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "zygisk-sui",
+      "name": "Zygisk - Sui",
+      "version": "v13.5.4.3 (621-e79cb0c-release)",
+      "versionCode": 621,
+      "author": "XiaoTong, RikkaW, Sui Contributors",
+      "description": "Fork by XiaoTong. Modern super user interface implementation on Android.",
+      "repository": "XiaoTong6666/zygisk-sui",
+      "stars": 39,
+      "publishedAt": "2026-12-29T11:59:21Z",
+      "asset": {
+        "url": "https://github.com/XiaoTong6666/zygisk-sui/releases/download/v621-e79cb0c/Sui-v13.5.4.3_621-e79cb0c-release.zip",
+        "size": 1715311,
+        "sha256": "832919931ed23a53d327deecd7765aa10283c741ea4fe81ca63b0a12315cf109"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "jxtweaks",
+      "name": "JX Tweaks",
+      "version": "V1.6",
+      "versionCode": 7,
+      "author": "Jv3xz0",
+      "description": "Built to make your device better.",
+      "repository": "jv3xz03/JXTweaks",
+      "stars": 37,
+      "publishedAt": "2026-12-27T10:33:41Z",
+      "asset": {
+        "id": 951656982,
+        "url": "https://github.com/jv3xz03/JXTweaks/releases/download/V1.6/JXTweaks.V1.6.Source.zip",
+        "size": 5668241,
+        "sha256": "5f3b57e343c5783113447b36c4da05727496355dca203c2411e9167c48c5b5d2"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "KernelSU-Tuner",
+      "name": "KernelSU Tuner",
+      "version": "v3.6.2",
+      "versionCode": 30062,
+      "author": "ylh440104",
+      "description": "Kernel-level tuning for rooted Android. Performance profiles that switch themselves based on temperature, screen state and charging, plus charge limiting, per-app policies and a WebUI console.",
+      "repository": "ylh440104/KernelSU-Tuner",
+      "stars": 37,
+      "publishedAt": "2026-12-13T04:46:05Z",
+      "asset": {
+        "url": "https://github.com/ylh440104/KernelSU-Tuner/releases/download/v3.6.2/KernelSU-Tuner-30062-v3.6.2.zip",
+        "size": 108380,
+        "sha256": "ab1418d3deb03a2000ed832d5ea17bdb85360510c7bca22b44ad4cc98ee3bdc7"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "early_boot_inject"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "liboemcrypto_disabler",
+      "name": "liboemcrypto Disabler",
+      "version": "v2.0.1",
+      "versionCode": 20001,
+      "author": "Abdul Moez",
+      "description": "Neutralizes the OEM Widevine library (liboemcrypto.so) to bypass Widevine-level root detection on rooted devices. Fixes EXO-1004 (Crunchyroll), DRM playback errors, and streaming-app root detection by forcing fallback to Google's stock Widevine. Now handles both the standard /vendor path and the /odm path used by OnePlus, Oppo and Realme, plus /product, /system_ext and legacy layouts. Fully systemless and reversible.",
+      "repository": "Anonym0usWork1221/liboemcrypto-disabler",
+      "stars": 36,
+      "publishedAt": "2026-07-08T09:44:28Z",
+      "asset": {
+        "id": 470125081,
+        "url": "https://github.com/Anonym0usWork1221/liboemcrypto-disabler/releases/download/v2.0.1/liboemcrypto-disabler.zip",
+        "size": 6269,
+        "sha256": "e3c4cad4328e5efbc99a888469b888054f8321086a2aedbe99835cfb42512daa"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "pixel_5g_toggle_fix_By_Oxytocin",
+      "name": "Pixel 5G Toggle Fix By Oxytocin",
+      "version": "v4.0",
+      "versionCode": 4,
+      "author": "𝐎𝐗𝐘𝐓𝐎᪰᪳𝐂𝐈𝐍",
+      "description": "NR Only, NR/LTE... Preferred Network Toggle, VoLTE, VoNR, VoWIFI, ViWIFI, Floating Windows & Couple Of More Flagged Complimentary Services Are Forced Unlocked in Unsupported Regions. Compatible on Pixel Phones With Android 14+",
+      "repository": "mrfinxd-ctrl/Pixel-5G-Toggle-Fix-By-Oxytocin",
+      "stars": 35,
+      "publishedAt": "2026-01-30T21:13:14Z",
+      "asset": {
+        "id": 348361450,
+        "url": "https://github.com/mrfinxd-ctrl/Pixel-5G-Toggle-Fix-By-Oxytocin/releases/download/v4.0/Pixel_5G_Toggle_Fix_By_Oxytocin.zip",
+        "size": 6041,
+        "sha256": "6e4378b80eae0ffb61c12a26e94e1a7a4896c084a5eb57dba49d0b2d2f51c2af"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "kexec",
+      "name": "Kexec Tools for Android",
+      "version": "v3.0",
+      "versionCode": 3,
+      "author": "Denis Efremov (@evdenis)",
+      "description": "Kexec-tools v2.0.32 for ARM64, ARM, x86_64, and x86.",
+      "repository": "evdenis/kexec",
+      "stars": 34,
+      "publishedAt": "2026-03-25T11:13:51Z",
+      "asset": {
+        "id": 381180509,
+        "url": "https://github.com/evdenis/kexec/releases/download/v3.0/kexec-v3.0.zip",
+        "size": 1987597,
+        "sha256": "b936dd1af14e401fb45d4aa4d26112f8ded7d40b851dd8bc80e0522a93f278fc"
+      },
+      "riskFlags": []
+    },
+    {
+      "id": "ssmcp",
+      "name": "SSMCP",
+      "version": "v0.30.78",
+      "versionCode": 3078,
+      "author": "LIghtJUNction",
+      "description": "连接 SSMCP 中继服务器，让 AI Agent 经由单一 MCP 入口直接操作手机及本机其他 MCP 服务。Connect your phone to an SSMCP relay so AI agents can operate it and its local MCP servers via one MCP endpoint.",
+      "repository": "LIghtJUNction/ssmcp",
+      "stars": 33,
+      "publishedAt": "2026-12-30T09:55:25Z",
+      "asset": {
+        "url": "https://github.com/LIghtJUNction/ssmcp/releases/download/v0.30.78/ssmcp-magisk-arm64.zip",
+        "size": 7688780,
+        "sha256": "4bf4bce90bc10db5319a02fbb38d6eefa4d9aad9b4ee925a5daa87d7a57e9255"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "EvilFont",
+      "name": "EvilFont",
+      "version": "v1.2",
+      "versionCode": 12,
+      "author": "DeDeadend",
+      "description": "Change your Arabic/Persian font to Teshrin + iOS emojis (systemless)",
+      "repository": "dedeadend/EvilFont",
+      "stars": 33,
+      "publishedAt": "2026-02-17T00:18:28Z",
+      "asset": {
+        "id": 357013756,
+        "url": "https://github.com/dedeadend/EvilFont/releases/download/v1.2/EvilFont-v1.2.zip",
+        "size": 46482515,
+        "sha256": "46945a788e9dfcc238d200b011ecb6c1a54a110da8b708aff8bc8768df69a658"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "acc",
+      "name": "Advanced Charging Controller (ACC) with WebUI",
+      "version": "v1.7.0 (ACC: dev-2025-06-06)",
+      "versionCode": 10700,
+      "author": "Infiniti151, VR25",
+      "description": "Extend your battery's service life by controlling charging current, temperature, and voltage.",
+      "repository": "Infiniti151/acc-with-webui",
+      "stars": 31,
+      "publishedAt": "2026-12-03T12:23:21Z",
+      "asset": {
+        "url": "https://github.com/Infiniti151/acc-with-webui/releases/download/v1.7.0/acc-with-webui_v1.7.0_10700.zip",
+        "size": 391550,
+        "sha256": "cbeb9a7d2605f181ddebc8027d488da0cc465f409886ffa9a8eba7a5ba1ef019"
+      },
+      "riskFlags": [],
+      "source": "kernelsu"
+    },
+    {
+      "id": "VanadiumWebviewManager",
+      "name": "Vanadium WebView Manager",
+      "version": "3.1",
+      "versionCode": 31,
+      "author": "Lean",
+      "description": "Vanadium GrapheneOS hardened Chromium-based browser and WebView, focused on security and privacy. Installs and updates WebView, Browser and Config, with WebUI.",
+      "repository": "LeanxModulostk/VanadiumWebviewManager",
+      "stars": 31,
+      "publishedAt": "2026-11-13T21:31:26Z",
+      "asset": {
+        "url": "https://github.com/LeanxModulostk/VanadiumWebviewManager/releases/download/v31/Vanadium_Webview_Manager_v3.1.zip",
+        "size": 4060477,
+        "sha256": "534a84938d3d5cd7bf8c8b80e3b8591a070aab04742569d6afedc6275ea8c67b"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "Network_Enhance",
+      "name": "网络增强",
+      "version": "v1.1.6",
+      "versionCode": 116,
+      "author": "寒碑听风",
+      "description": "AxManager 免Root 网络优化 | 5G假满格自动降级4G | 游戏模式锁定LTE防4G+跳频 | 代理稳定模式(VPN优化)+白名单小工具 | 修复WiFi频段误判与RSSI正数问题 | 多品牌兼容 | 双卡运营商识别",
+      "repository": "ScarletHanami/Network_Enhance",
+      "stars": 30,
+      "publishedAt": "2026-07-29T10:36:34Z",
+      "asset": {
+        "id": 493919421,
+        "url": "https://github.com/ScarletHanami/Network_Enhance/releases/download/v1.1.6/Network_Enhance_v1.1.6.zip",
+        "size": 325386,
+        "sha256": "59b14cd525d6bace6cebb6ffeb1430aa7f79528040e34cceda010d3538ecbfdf"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "nzapret",
+      "name": "nzapret",
+      "version": "v4.0.0",
+      "versionCode": 13,
+      "author": "nikitos4683",
+      "description": "Android DPI-bypass utility built on nfqws2 and iptables, inspired by ideas from bol-van/zapret2.",
+      "repository": "nikitos4683/nzapret",
+      "stars": 30,
+      "publishedAt": "2026-10-18T09:52:04Z",
+      "asset": {
+        "id": 653119870,
+        "url": "https://github.com/nikitos4683/nzapret/releases/download/v4.0.0/nzapret-v4.0.0.zip",
+        "size": 18171098,
+        "sha256": "32ee2305a96878769ffaf210d9671bf158f5c3f21ad68b14fe92b068c5aa3679"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "Astra_MaxRefresh_Pro",
+      "name": "极速高刷 Astra_MaxRefresh_Pro",
+      "version": "6.1",
+      "versionCode": 61,
+      "author": "穆远星",
+      "description": "极速高刷 Astra_MaxRefresh_Pro 基础配置文件，如果在安装后看到此描述，说明customize.sh脚本执行异常。",
+      "repository": "MuYuanXing/Astra_MaxRefresh_Pro",
+      "stars": 29,
+      "publishedAt": "2026-10-28T10:18:05Z",
+      "asset": {
+        "id": 684599016,
+        "url": "https://github.com/MuYuanXing/Astra_MaxRefresh_Pro/releases/download/6.1/Astra_MaxRefresh_Pro_6.1.zip",
+        "size": 158816,
+        "sha256": "636091834bd346df3d91e96abcaf938538167b7b3203d302360b888d0cf84ba8"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "nextboard",
+      "name": "NextBoard",
+      "version": "1.1.0",
+      "versionCode": 122,
+      "author": "AlirezaParsi",
+      "description": "More keyboard for your Gboard. A clipboard without a limit for texts and pictures, PC keys, 58 text fonts, every symbol, your own keyboard font and emoji, and a scanner that reads QR codes, barcodes and text from the camera, a picture or the screen.",
+      "repository": "AlirezaParsi/NextBoard",
+      "stars": 28,
+      "publishedAt": "2027-01-01T15:02:47Z",
+      "asset": {
+        "url": "https://github.com/AlirezaParsi/NextBoard/releases/download/v1.1.0/NextBoard-1.1.0.zip",
+        "size": 534019,
+        "sha256": "5388add1c5d9638b2ba80679da1f952e043ff0d80de4a841861914aaa73e9ad8"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "CHERWIN_FRPC",
+      "name": "CHERWIN_FRPC 内网穿透客户端",
+      "version": "v1.2.2",
+      "versionCode": 122,
+      "author": "CHERWIN",
+      "description": "加载中...",
+      "repository": "CHERWING/CHERWIN_FRPC",
+      "stars": 27,
+      "publishedAt": "2026-06-18T04:06:10Z",
+      "asset": {
+        "id": 450855489,
+        "url": "https://github.com/CHERWING/CHERWIN_FRPC/releases/download/v1.2.2/CHERWIN_FRPC_magisk_module.zip",
+        "size": 5854711,
+        "sha256": "fe0ce20ee89402b26cd0174662490dc46d577872f97835ca16756d6b67512181"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "smallbattery",
+      "name": "Small Battery",
+      "version": "v2",
+      "versionCode": 2,
+      "author": "Lean",
+      "description": "This module makes the system think that it has a smaller battery than normal, which will apply more precise adjustments to save battery.",
+      "repository": "LeanxModulostk/SmallBattery",
+      "stars": 27,
+      "publishedAt": "2026-11-16T15:22:29Z",
+      "asset": {
+        "url": "https://github.com/LeanxModulostk/SmallBattery/releases/download/v2/Small-Battery-v2.zip",
+        "size": 984132,
+        "sha256": "5f7c3c324f7d6643626000c12164286af76f7013236c4ba9f853305a7d8a0709"
+      },
+      "riskFlags": [],
+      "source": "kernelsu"
+    },
+    {
+      "id": "QuantitativeStopCharging_switch",
+      "name": "QSC定量停充_独立开关版_安卓5-17适配",
+      "version": "20261004-v20",
+      "versionCode": 2026100424,
+      "author": "单走一个6",
+      "description": "[ 未知状态 ] 到达指定电量自动停止充电、自动恢复充电，配置路径：/data/adb/modules/QuantitativeStopCharging_switch/config.conf，日志log.log。支持管理器内更新。安卓1-5老系统请用遗留root实验版。",
+      "repository": "L0NE-6/QSC-StopCharging",
+      "stars": 25,
+      "publishedAt": "2026-12-29T10:17:28Z",
+      "asset": {
+        "id": 964348624,
+        "url": "https://github.com/L0NE-6/QSC-StopCharging/releases/download/v20/QSC-StopCharging_A5-17_v20_20261004.zip",
+        "size": 18763,
+        "sha256": "0cf95c7d441cead0e5597598f3370c03cdd6bee456d1f0dc337198aaa87ae658"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "kernelsu-tailscaled",
+      "name": "KernelSU-Tailscaled",
+      "version": "2.0.7",
+      "versionCode": 20000022,
+      "author": "WayneShao, ryukora, ANASFANANI",
+      "description": "Tailscale for rooted Android with KernelSU WebUI, service health monitoring, and a bundled Android compatibility engine.",
+      "repository": "WayneShao/KernelSU-Tailscaled",
+      "stars": 25,
+      "publishedAt": "2026-12-15T15:10:30Z",
+      "asset": {
+        "url": "https://github.com/WayneShao/KernelSU-Tailscaled/releases/download/v2.0.7/KernelSU-Tailscaled-v2.0.7.zip",
+        "size": 37819482,
+        "sha256": "e1f085946f340e55baa64ff79334529124e8c6c28444c734ffb5d933f82ef6ed"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ihateads",
+      "name": "IHateAds",
+      "version": "v1.0.187",
+      "versionCode": 287,
+      "author": "ihateads",
+      "description": "[⚡ Ready] Ultra-lightweight Rust DNS + HTTPS AdBlocker with WebUI",
+      "repository": "ash-iir/ihateads",
+      "stars": 25,
+      "publishedAt": "2027-01-01T16:15:23Z",
+      "asset": {
+        "id": 984638720,
+        "url": "https://github.com/ash-iir/ihateads/releases/download/v1.0.187/ihateads-v1.0.187-universal.zip",
+        "size": 18446414,
+        "sha256": "a4908b1824904d8fa3528bbc3f1aa183364b38d1eb0c3678358c561526a9d21a"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "LiteBlur",
+      "name": "Lite Blur HyperOS 2.0 & 2.2",
+      "version": "Lite (Animation ver.)",
+      "versionCode": 100,
+      "author": "Fakh",
+      "description": "Release blur on HyperOS 2.0 & 2.2 but LIGHTER! (some features are disabled so that's why it's lighter) ported from garnet",
+      "repository": "fakerieh/Lite-Blur-Control-Center-for-HyperOS",
+      "stars": 25,
+      "publishedAt": "2026-05-16T09:35:22Z",
+      "asset": {
+        "id": 421721464,
+        "url": "https://github.com/fakerieh/Lite-Blur-Control-Center-for-HyperOS/releases/download/RELEASE-16-MAY-2026/Lite.Blur.HyperOS.2.0.2.2.-.Animation.zip",
+        "size": 32038310,
+        "sha256": "b34d8b8e941cc09fb9bda26b0c61cc2f0661c09513c8aee5089736819b054a0f"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "trustanycert",
+      "name": "TrustAnyCert",
+      "version": "v1.0",
+      "versionCode": 1,
+      "author": "gorkemgun",
+      "description": "WebUI-based CA certificate installer for the Android System trust store. Upload any PEM/DER/CRT/CER/P7B/P7C; subject_hash is computed in-browser. Supports Magisk/KernelSU/SukiSU/APatch. Android 5.0-15 with APEX bypass for Android 14+.",
+      "repository": "gorkemgun/TrustAnyCert",
+      "stars": 25,
+      "publishedAt": "2026-04-22T12:08:57Z",
+      "asset": {
+        "id": 402475096,
+        "url": "https://github.com/gorkemgun/TrustAnyCert/releases/download/v1.0/TrustAnyCert-v1.0.zip",
+        "size": 32546,
+        "sha256": "714f502020ff4b3d63d5a5a060f4d3549e68ed28ae41bb5f00a60519c4228b4d"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "AD_Killer_By_NFQUEUE",
+      "name": "AD Killer (by NFQUEUE)",
+      "version": "v1.2.18",
+      "versionCode": 13801,
+      "author": "fengwenhua",
+      "description": "基于 NFQUEUE 的 Android 本地去广告模块，提供规则管理、应用名单和离线 WebUI。需要内核支持 NFQUEUE。",
+      "repository": "fengwenhua/AD_Killer_By_NFQUEUE",
+      "stars": 24,
+      "publishedAt": "2026-12-31T03:10:52Z",
+      "asset": {
+        "url": "https://github.com/fengwenhua/AD_Killer_By_NFQUEUE/releases/download/v1.2.18/AD_Killer_By_NFQUEUE-v1.2.18.zip",
+        "size": 833632,
+        "sha256": "fc73794b9f73d915c8153e74cac1b74f6c6a4e66dd3caf19ec6d07bf8db80376"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "mirage_forge",
+      "name": "蜃楼工坊 · MirageForge",
+      "version": "1.5.0",
+      "versionCode": 1500,
+      "author": "jjh138792",
+      "description": "千面万象，一念幻化 —— 基于 Zygisk 的应用级多机型伪装引擎。",
+      "repository": "jjh138792/MirageForge",
+      "stars": 24,
+      "publishedAt": "2026-12-27T04:01:01Z",
+      "asset": {
+        "url": "https://github.com/jjh138792/MirageForge/releases/download/1.5.0/MirageForge-Zygisk-1.5.0.zip",
+        "size": 6833695,
+        "sha256": "7cebeacaa6ef8ddb88f9adad039e19b7aa89768703b3889a976d164ced1ec70f"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "coloros_wifi_sense",
+      "name": "ColorOS WIFI感知",
+      "version": "v1.7.0",
+      "versionCode": 12,
+      "author": "酷安@NVMEX夜莺",
+      "description": "弱信号时自动断开当前 Wi-Fi 接入点，可选原生流体云倒计时与手动断开。",
+      "repository": "mazemingw/coloros-wifi-sense",
+      "stars": 24,
+      "publishedAt": "2026-11-23T02:20:24Z",
+      "asset": {
+        "url": "https://github.com/mazemingw/coloros-wifi-sense/releases/download/v1.7.0/coloros-wifi-sense-v1.7.0.zip",
+        "size": 141595,
+        "sha256": "72c4aac4b06c3dfc610305c40aee81310c0366ca8b3b8cb26251e224575a4144"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "susfs_allinone",
+      "name": "LKM SUSFS管理器",
+      "version": "1.3.5",
+      "versionCode": 27,
+      "author": "1stDawn; LKM by inforcqb (GPL-2.0); ksu_susfs by sidex15 & simonpunk (AGPL-3.0)",
+      "description": "自动匹配 8 种 KMI；含 WebUI、规则管理、Probe PID Guard 与内核版本匿名统计",
+      "repository": "DawnyFY/lkm-susfs-manager",
+      "stars": 23,
+      "publishedAt": "2026-12-30T06:58:06Z",
+      "asset": {
+        "id": 970007766,
+        "url": "https://github.com/DawnyFY/lkm-susfs-manager/releases/download/v1.3.5/susfs_allinone-1.3.5.zip",
+        "size": 45546740,
+        "sha256": "f8edebe634c5ec3ee5c3c5ebb0e40c7d0f396fb6d9ed8dddcd55a452316888fd"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "hyperos-accessibility-fix",
+      "name": "HyperOS Accessibility Fix",
+      "version": "1.0.6",
+      "versionCode": 106,
+      "author": "chkndrp",
+      "description": "Stop HyperOS from randomly disabling accessibillity services",
+      "repository": "chkndrp/hyperos-accessibility-fix",
+      "stars": 23,
+      "publishedAt": "2026-11-21T10:37:15Z",
+      "asset": {
+        "url": "https://github.com/chkndrp/hyperos-accessibility-fix/releases/download/1.0.6/hyperos-accessibility-fix-1.0.6.zip",
+        "size": 23726,
+        "sha256": "6dd6d0dd02ada973ae51845cd1abbea985e531bad7baf2ff6fab64889dadfce1"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "disk",
+      "name": "Disk Tools for Android",
+      "version": "v3.0",
+      "versionCode": 3,
+      "author": "Denis Efremov (@evdenis)",
+      "description": "Disk tools (fdisk, sfdisk, cgdisk, gdisk, sgdisk, fixparts, parted) for Android (aarch64).",
+      "repository": "evdenis/disk",
+      "stars": 23,
+      "publishedAt": "2026-03-25T11:46:46Z",
+      "asset": {
+        "id": 381197196,
+        "url": "https://github.com/evdenis/disk/releases/download/v3.0/disk-v3.0.zip",
+        "size": 4060684,
+        "sha256": "fb796d43f67e4f639b2fa87529700af8d2b93d08032070f5e2c1750c3c6646d3"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "bootmask",
+      "name": "Boot Integrity Mask",
+      "version": "v3.6",
+      "versionCode": 360,
+      "author": "ExchNow (by Lolokeksu)",
+      "description": "Скрывает модификации загрузочных разделов (boot, vbmeta, super и др.) от проверок через by-name. Адаптивный watchdog, защита от bootloop. Magisk 27+/KernelSU/APatch.",
+      "repository": "lolokeksu/Boot-Integrity-Mask",
+      "stars": 22,
+      "publishedAt": "2026-06-09T14:05:25Z",
+      "asset": {
+        "id": 442770644,
+        "url": "https://github.com/lolokeksu/Boot-Integrity-Mask/releases/download/New/BootMask3.6.zip",
+        "size": 102756,
+        "sha256": "938cf46acad094a325b768e5214dab03d90a48e0a4bf8287d75a01af7cb01fc3"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "bootanimation-module-ronux",
+      "name": "Bootanimation",
+      "version": "v1.3-stable",
+      "versionCode": 12,
+      "author": "readonlynux",
+      "description": "Bootanimation module without OverlayFS",
+      "repository": "readonlynux/bootanimation-module",
+      "stars": 22,
+      "publishedAt": "2026-10-17T15:58:42Z",
+      "asset": {
+        "id": 650887992,
+        "url": "https://github.com/readonlynux/bootanimation-module/releases/download/v1.3-stable/bootanimation-module-v1.3-stable.zip",
+        "size": 13974,
+        "sha256": "b46a83365d53a2a483c072d5b280398b8eb9d2dce0461c4d5a9fed0acd5f4600"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "macdroid",
+      "name": "MacDroid",
+      "version": "v2.0",
+      "versionCode": 200,
+      "author": "MacDroid",
+      "description": "Advanced MAC address controller for Android. Persistent spoofing, multi-interface support, OUI vendor lookup, MAC history, boot-time apply. Works on Android 6.0 - 16.",
+      "repository": "X-croot/MacDroid",
+      "stars": 21,
+      "publishedAt": "2026-07-27T12:19:01Z",
+      "asset": {
+        "id": 491423852,
+        "url": "https://github.com/X-croot/MacDroid/releases/download/1.1.0/MacDroid-v2.0.zip",
+        "size": 41118,
+        "sha256": "334d722fa0afb685cc62f46554de2825c42153c040e98b025290f4da5e37fbe3"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "susfs4ksu_unified",
+      "name": "SUSFS4LKM",
+      "version": "v0.1.1",
+      "versionCode": 101,
+      "author": "小骨@Xiaogu_zcr521",
+      "description": "为KSU LKM适配SUSFS，让LKM也能使用无敌环境",
+      "repository": "Xiaogugtfgdfhgrh/SUSFS4LKM",
+      "stars": 21,
+      "publishedAt": "2026-10-14T06:12:27Z",
+      "asset": {
+        "id": 639435910,
+        "url": "https://github.com/Xiaogugtfgdfhgrh/SUSFS4LKM/releases/download/v0.1.1/SUSFS4LKM-arm64.zip",
+        "size": 9675428,
+        "sha256": "0658ce4abf05882f55e08bf28d5fda61eceab2cdb117c25908a8e644ab737bd5"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "android-bridge",
+      "name": "Android Bridge",
+      "version": "v1.2.0",
+      "versionCode": 10200,
+      "author": "ravindu644",
+      "description": "Lets root in a container open a shell on Android as the shell user, like adb shell. Add a bind mount of /dev/android-bridge to each container that needs it.",
+      "repository": "ravindu644/android-bridge",
+      "stars": 21,
+      "publishedAt": "2026-11-03T10:34:49Z",
+      "asset": {
+        "id": 705216124,
+        "url": "https://github.com/ravindu644/android-bridge/releases/download/v1.2.0/android-bridge-module-v1.2.0-023bee7.zip",
+        "size": 249759,
+        "sha256": "82f57ad3063d6e045f747d5b03e06ca808ea5eb9f944193c5e34784d87fd348c"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "debloater_systemless_x1",
+      "name": "OP Debloater - OverPowered for all Android",
+      "version": "v2.2.0",
+      "versionCode": 2200,
+      "author": "Ox1d3x3",
+      "description": "Status appears here after a reboot: System Watcher, System optimised, debloated apps, No Sleep.",
+      "repository": "ox1d3x3/op-debloat",
+      "stars": 20,
+      "publishedAt": "2026-12-30T21:25:16Z",
+      "asset": {
+        "id": 974164625,
+        "url": "https://github.com/ox1d3x3/op-debloat/releases/download/v2.2.0/OP-Debloater-v2.2.0.zip",
+        "size": 173407,
+        "sha256": "759969f540f8d1a19ad0b6c6fa19cfd9d62831db0a2428dfc3441f4f98891f55"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "A-STEPS",
+      "name": "拟步[HyperOS]",
+      "version": "1204",
+      "versionCode": 20261204,
+      "author": "xiaoji0308",
+      "description": "拟步 · 智能步数与步数管理",
+      "repository": "xiaoji0308/Steps",
+      "stars": 20,
+      "publishedAt": "2026-12-04T10:05:17Z",
+      "asset": {
+        "url": "https://github.com/xiaoji0308/Steps/releases/download/1204/26.1204.zip",
+        "size": 121650,
+        "sha256": "8d732096d14ca7b6347221d9c18b9bf56cee87556d275fcdc6f4f5a22b1035f4"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "reqable-cert-installer",
+      "name": "Reqable Certificate Installer",
+      "version": "v2.3",
+      "versionCode": 23,
+      "author": "firdausmntp",
+      "description": "Install Reqable CA certificate to System CA Store. Supports Magisk/KernelSU/SukiSU/APatch. Android 5.0-15 compatible with APEX bypass for Android 14+.",
+      "repository": "firdausmntp/reqable-cert-installer",
+      "stars": 19,
+      "publishedAt": "2026-01-18T08:00:52Z",
+      "asset": {
+        "id": 342220308,
+        "url": "https://github.com/firdausmntp/reqable-cert-installer/releases/download/v2.3/Reqable-Cert-Installer-v2.3.zip",
+        "size": 18390,
+        "sha256": "db0386a6bd88e98d41d223b8ded6d0e0f3e6a39caf37c322c37c726bfdf57d0f"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "NOSAuraKiller",
+      "name": "NOS Aura Killer",
+      "version": "v2.1",
+      "versionCode": 2,
+      "author": "Re*Index.(ot_inc)",
+      "description": "Nothing OSのAuraを自害させる魔法だよ。",
+      "repository": "reindex-ot/NOS_AuraKiller",
+      "stars": 19,
+      "publishedAt": "2026-02-01T09:08:19Z",
+      "asset": {
+        "id": 349026128,
+        "url": "https://github.com/reindex-ot/NOS_AuraKiller/releases/download/v2.1/NOS_AuraKiller.zip",
+        "size": 4051,
+        "sha256": "b9cb729b6a6440b72fa82b09501df6ee9900bd5a5e9a79d5b05d620dea483c35"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "fresh-emoji",
+      "name": "FreshEmoji",
+      "version": "v18.0.0",
+      "versionCode": 180000,
+      "author": "yuk7",
+      "description": "Fresh Emoji to Your Android",
+      "repository": "yuk7/FreshEmoji",
+      "stars": 19,
+      "publishedAt": "2026-10-19T18:55:14Z",
+      "asset": {
+        "id": 657140731,
+        "url": "https://github.com/yuk7/FreshEmoji/releases/download/v18.0.0/FreshEmoji.zip",
+        "size": 9967578,
+        "sha256": "957d450870fac39124d570b9c36717db80e1284054feda4668d65d2df9a358fa"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "irqbalance",
+      "name": "IRQ Kernel Sync",
+      "version": "v5",
+      "versionCode": 5,
+      "author": "Lean",
+      "description": "Syncs kernel IRQ IDs into msm_irqbalance.conf (necessary when changing kernel) and lets you edit from a WebUI.",
+      "repository": "LeanxModulostk/IRQ-Balancer-Configuration",
+      "stars": 18,
+      "publishedAt": "2026-11-20T03:37:57Z",
+      "asset": {
+        "url": "https://github.com/LeanxModulostk/IRQ-Balancer-Configuration/releases/download/v5/IRQ_Kernel_Sync_v5.zip",
+        "size": 1139511,
+        "sha256": "f271cfc8db061f5eae3f0dc753c2383022381a7c8257530ca93494440b985298"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "lune_bridge",
+      "name": "Lune Bridge",
+      "version": "v2.0.5",
+      "versionCode": 20005,
+      "author": "uraniam9",
+      "description": "Warmer, darker, calmer screens. Candlelight to 1700K, dimming below the panel minimum, flicker-safe mode for PWM eye strain, and Quiet Field to stop apps waking you. Companion to SonoLune.",
+      "repository": "uraniam9/lune-bridge",
+      "stars": 18,
+      "publishedAt": "2026-10-01T09:18:20Z",
+      "asset": {
+        "id": 602874428,
+        "url": "https://github.com/uraniam9/lune-bridge/releases/download/v2.0.5/LuneBridge-v2.0.5.zip",
+        "size": 63692,
+        "sha256": "a92feec4e2c5aa86b81af6d040a935abe95741bc936337a6f9898416fcad98c6"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "oplus-cloud-block",
+      "name": "ColorOS 温控与云控",
+      "version": "01.7.77",
+      "versionCode": 188,
+      "author": "谋事在人成事在天",
+      "description": "解除 ColorOS/一加出厂 CPU 频率上限（大核 58%→100%），拦截 OTA 与云控，带温度保护与内存面板。",
+      "repository": "706412584/ColorOS-thermal",
+      "stars": 17,
+      "publishedAt": "2026-12-02T10:51:00Z",
+      "asset": {
+        "url": "https://github.com/706412584/ColorOS-thermal/releases/download/v01.7.77/oplus-cloud-block-v01.7.77.zip",
+        "size": 171816,
+        "sha256": "3ccc48745dbcf1fd86462c07a06aa5ef77acef331d061afec85ca52ebe363008"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "p9pxl_supercharger",
+      "name": "Pixel 9 Series Supercharger",
+      "version": "v2.6.7",
+      "versionCode": 26007,
+      "author": "Drizzy_07",
+      "description": "Status: v2.6.7 | Integrated Thermal | Thermal off by default",
+      "repository": "Drizzy07x/Supercharger_Pixel_9_Series",
+      "stars": 17,
+      "publishedAt": "2026-07-30T22:23:12Z",
+      "asset": {
+        "id": 495927683,
+        "url": "https://github.com/Drizzy07x/Supercharger_Pixel_9_Series/releases/download/v2.6.7/Pixel-9-Series-Supercharger-v2.6.7.zip",
+        "size": 68740,
+        "sha256": "3c61b3da7e8657c22e95fdb9d35d51911ac04e12bf454bba8d7a2bd08b3d1340"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "virtumic_privilege",
+      "name": "VirtuMic Privilege Extension",
+      "version": "v0.1.1",
+      "versionCode": 1199,
+      "author": "IndiDevs",
+      "description": "Permission injection module targeting com.indidevs.virtumic. Grants privileged audio routing permissions.",
+      "repository": "IndiTheo/VirtuMic",
+      "stars": 17,
+      "publishedAt": "2026-12-30T17:27:24Z",
+      "asset": {
+        "id": 972547921,
+        "url": "https://github.com/IndiTheo/VirtuMic/releases/download/app-v0.1.1/virtumic-privilege-extension.zip",
+        "size": 28227406,
+        "sha256": "e10a728ea43e6e701485dd3267fdefface01e498964630ef2f837f71ec9f07e5"
+      },
+      "riskFlags": [
+        "system_overlay"
+      ]
+    },
+    {
+      "id": "ByeBlur",
+      "name": "Bye Blur",
+      "version": "v9",
+      "versionCode": 9,
+      "author": "Lean",
+      "description": "Disable the blur effect, this improves performance by discarding this complex visual effect.",
+      "repository": "LeanxModulostk/Bye-Blur",
+      "stars": 17,
+      "publishedAt": "2026-11-13T21:57:55Z",
+      "asset": {
+        "url": "https://github.com/LeanxModulostk/Bye-Blur/releases/download/v9/Bye.Blur-v9.zip",
+        "size": 629462,
+        "sha256": "690385a9b9f3ed7c785f1bc8a33df66328d56f1977c6a880b000488a69014dc5"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "mi_thermal_m3",
+      "name": "Kelvin",
+      "version": "v2.5.4",
+      "versionCode": 254,
+      "author": "chuanyi",
+      "description": "小米温控调度模块，适用于小米与 Redmi 设备。通过 mi_thermald 场景配置覆盖实现，提供多套预设方案、按应用与系统状态切换方案、过热保护、充电加速、应用刷新率锁定、Joyose 游戏调度调整及规则编辑功能。安装后请在 WebUI 中完成配置。",
+      "repository": "MiChongs/Kelvin",
+      "stars": 17,
+      "publishedAt": "2026-12-23T08:55:15Z",
+      "asset": {
+        "id": 926911686,
+        "url": "https://github.com/MiChongs/Kelvin/releases/download/v2.5.4/Kelvin-v2.5.4.zip",
+        "size": 1294916,
+        "sha256": "dd35c59a0ceedf1a4ca3f89ccd6b9492012e97e8f3136c3084b3a0d10aeb4b26"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "khush",
+      "name": "KHush",
+      "version": "v0.1",
+      "versionCode": 10,
+      "author": "RabehX",
+      "description": "Shhh... nothing to see here.",
+      "repository": "RabehX/KHush",
+      "stars": 17,
+      "publishedAt": "2026-12-16T19:05:55Z",
+      "asset": {
+        "id": 892080389,
+        "url": "https://github.com/RabehX/KHush/releases/download/v0.1/KHush-v0.1-release.zip",
+        "size": 813259,
+        "sha256": "e5813e42097a40ad90ba2f7b49e2054f332deca536e8b75d18c168d7c899e2dd"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "quickcharge",
+      "name": "Quick Charge",
+      "version": "4.0.0",
+      "versionCode": 4000000,
+      "author": "Xiaohao",
+      "description": "❌ 请重启 · 重启后开始工作",
+      "repository": "XiaohaoQvQ/QuickCharge",
+      "stars": 17,
+      "publishedAt": "2026-12-26T14:00:42Z",
+      "asset": {
+        "id": 946754575,
+        "url": "https://github.com/XiaohaoQvQ/QuickCharge/releases/download/v4.0.0/QuickCharge-v4.0.0.zip",
+        "size": 972215,
+        "sha256": "cb519ecab0b35809e174ae701323001a6c2051c9ca137657a70b8540819c394d"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "disable-gpsu",
+      "name": "Disable GPSU APEX Updates",
+      "version": "v1.0",
+      "versionCode": 1,
+      "author": "neel",
+      "description": "Prevents Google Play System Update APEX modules from staging and causing bootloops on legacy Exynos devices (S9/S9+/Note9).",
+      "repository": "dyrok/disable-gpsu-bootloops",
+      "stars": 17,
+      "publishedAt": "2026-01-30T17:19:37Z",
+      "asset": {
+        "id": 348281152,
+        "url": "https://github.com/dyrok/disable-gpsu-bootloops/releases/download/v1.0/disable-gpsu-v1.0.zip",
+        "size": 956,
+        "sha256": "f2ea11d18b5f26279358e36fdb1dc030faeebab37d7a629213c24caeb71644e7"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "lockscreen-powermenu-blocker",
+      "name": "Lockscreen powermenu blocker",
+      "version": "v2.0.0",
+      "versionCode": 3,
+      "author": "sadiq-bd",
+      "description": "Blocks power menu while screen is locked",
+      "repository": "sadiq-bd/lockscreen-powermenu-blocker",
+      "stars": 17,
+      "publishedAt": "2026-06-15T12:30:28Z",
+      "asset": {
+        "id": 448159916,
+        "url": "https://github.com/sadiq-bd/lockscreen-powermenu-blocker/releases/download/v2.0.0/lockscreen-powermenu-blocker.zip",
+        "size": 4862,
+        "sha256": "e88845b6af36ca3fbfd44396dc011ab871486532c522f9438897a0c78387d15d"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "ancli",
+      "name": "AnCLI",
+      "version": "v1.3.0",
+      "versionCode": 101,
+      "author": "AHLLX",
+      "description": "在 Root 安卓设备上运行 Ubuntu Linux 命令行工具和 AI Agent。",
+      "repository": "AHLLX/AnCLI",
+      "stars": 16,
+      "publishedAt": "2026-12-29T00:00:25Z",
+      "asset": {
+        "url": "https://github.com/AHLLX/AnCLI/releases/download/v1.3.0/ancli-101-v1.3.0.zip",
+        "size": 1242633,
+        "sha256": "c8215a9306cf828e1aaff00dbf986b1616a3c132ea445578147a885c51c7aef6"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ksuwebui_demo",
+      "name": "KSU WebUI demo",
+      "version": "v3.3.0",
+      "versionCode": 330,
+      "author": "KOWX712",
+      "description": "KernelSU WebUI javascript interface demo",
+      "repository": "KOWX712/ksu-webui-demo",
+      "stars": 16,
+      "publishedAt": "2026-10-30T12:47:29Z",
+      "asset": {
+        "url": "https://github.com/KOWX712/ksu-webui-demo/releases/download/v3.3.0/KSU_WebUI_demo.zip",
+        "size": 84755,
+        "sha256": "f98de9f3208bf245c1e952b2379c8bf79d0d84ef9e4f5b5b3d33274aa5ab298e"
+      },
+      "riskFlags": [],
+      "source": "kernelsu"
+    },
+    {
+      "id": "deadhand",
+      "name": "deadhand",
+      "version": "v0.3.5",
+      "versionCode": 8,
+      "author": "VD171",
+      "description": "Panic wipe module that crypto-shreds the FBE keys and factory-resets the device on a configurable key-hold gesture, shipping disarmed and in dry-run by default.",
+      "repository": "VD171/deadhand",
+      "stars": 16,
+      "publishedAt": "2026-12-29T16:12:48Z",
+      "asset": {
+        "url": "https://github.com/VD171/deadhand/releases/download/v0.3.5/deadhand-v0.3.5.zip",
+        "size": 108723,
+        "sha256": "0a39f3193885f4d3c213f05e6221ed1b22368cfb6de99060ae1f3f3e2c8c0a27"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "spk_eq_master",
+      "name": "一加13 全场景杜比 + 扬声器精校",
+      "version": "v4.1",
+      "versionCode": 451,
+      "author": "600斤的立子",
+      "description": "一加13 (PJZ110 / Android 17) 一体化 NoMount 音频模块：内置完整杜比全景声/AC-4/游戏杜比/HRIR头部模型栈 + 原生1.5ms扬声器时域精校引擎 + 统一 WebUI 调音台（免装第三方杜比 App）。",
+      "repository": "lizi600jin/OnePlus13-Dolby-Atmos",
+      "stars": 16,
+      "publishedAt": "2026-12-16T10:31:59Z",
+      "asset": {
+        "id": 890547342,
+        "url": "https://github.com/lizi600jin/OnePlus13-Dolby-Atmos/releases/download/v4.1/spk-eq-v4.1.zip",
+        "size": 11429739,
+        "sha256": "8a3e77cee0eec05570cb3d7633433effbcd2e42824d26f3a3b631a0655a4a1a4"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "sepolicy_changes",
+        "boot_scripts",
+        "early_boot_inject",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "android17-lhdc-a2dp-universal",
+      "name": "LHDC A2DP Enabler (Android 17 universal)",
+      "version": "v2.2.1",
+      "versionCode": 20021,
+      "author": "Makuro-Arisaka",
+      "description": "自动定位 audio_policy_configuration.xml，把 A2DP 输出端口迁进 bluetooth module 并声明 AUDIO_FORMAT_LHDC，让 Android 17 的原生 LHDC 真正出声。面向「LHDC 协商成功但完全无声」的 AOSP 蓝牙栈 + 高通音频 HAL 混合架构设备。",
+      "repository": "Makuro-Arisaka/android17-lhdc-a2dp-universal",
+      "stars": 14,
+      "publishedAt": "2026-11-30T22:42:00Z",
+      "asset": {
+        "id": 814767338,
+        "url": "https://github.com/Makuro-Arisaka/android17-lhdc-a2dp-universal/releases/download/v2.2.1/android17-lhdc-a2dp-universal.zip",
+        "size": 46144,
+        "sha256": "cdae59032e9719eb5ed9ffddba2e8405f5778dea8148b8f537c9f07a4c4ce738"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "magisk-netbird",
+      "name": "Magisk NetBird",
+      "version": "v1.5.12-0.85.2",
+      "versionCode": 10512,
+      "author": "ahsaboy",
+      "description": "NetBird mesh VPN client for rooted Android devices",
+      "repository": "ahsaboy/magisk-netbird",
+      "stars": 14,
+      "publishedAt": "2026-12-28T17:04:42Z",
+      "asset": {
+        "url": "https://github.com/ahsaboy/magisk-netbird/releases/download/v1.5.12/magisk-netbird-10512-v1.5.12-0.85.2.zip",
+        "size": 3804072,
+        "sha256": "ec909b5819f33efd062eb3a4778a7920bc1d69161c09d65df34251a45795d699"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "play-detach",
+      "name": "Play Detach",
+      "version": "v1.5.3",
+      "versionCode": 16,
+      "author": "Tears Burn",
+      "description": "Stops the Play Store from updating the apps you choose. Auto-detach of sideloaded apps, backups and a self-check.",
+      "repository": "nikakvo/play-detach",
+      "stars": 14,
+      "publishedAt": "2026-12-12T23:53:24Z",
+      "asset": {
+        "id": 872284484,
+        "url": "https://github.com/nikakvo/play-detach/releases/download/v1.5.3/play-detach-v1.5.3.zip",
+        "size": 517249,
+        "sha256": "135400b93fbcefb1b9295b89aa5c366b29c031615aa696875182df86140bcd99"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "keybox_auto",
+      "name": "Keybox Auto",
+      "version": "v2.2.0",
+      "versionCode": 220,
+      "author": "DSH",
+      "description": "自动/手动更新 TEE keybox 的一体化模块，支持 Tricky Store 与 OMK/CMK。通用 WebUI 兼容层，适配 KernelSU / KernelSU-Next / SukiSU / APatch 等管理器执行接口。证书来源 evoker.qzz.io 实时索引，只取三绿、链完整、密钥配对、未吊销且未过期的条目，并按本机厂商优先匹配；下载后校验 SHA256 与文件结构，更新前自动备份，内置 Google 官方 CRL 吊销检测。OMK/CMK 写入为原子替换并保留属主与 SELinux 上下文；默认轻量模式，无常驻进程。交流群 1139481814",
+      "repository": "wanghao12hhh/keybox-auto",
+      "stars": 14,
+      "publishedAt": "2026-12-23T12:01:14Z",
+      "asset": {
+        "id": 927780737,
+        "url": "https://github.com/wanghao12hhh/keybox-auto/releases/download/v2.2.0/keybox_auto-v2.2.0.zip",
+        "size": 32051,
+        "sha256": "10090f5b535e14bbe6217ed6e058182c8e20289151c4687b3afc96e88ac76f6a"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "mtk_bwmod",
+      "name": "MTK Network Tuning",
+      "version": "v2.3",
+      "versionCode": 25092026,
+      "author": "Elvan",
+      "description": "MediaTek-only TCP profile tuning with optional BBR and restorable buffer limits. No radio, DNS, firewall, CPU-affinity, scheduler, or vendor-file modifications.",
+      "repository": "Elvandito/mtk-bwmod",
+      "stars": 13,
+      "publishedAt": "2026-09-25T10:12:44Z",
+      "asset": {
+        "id": 588092336,
+        "url": "https://github.com/Elvandito/mtk-bwmod/releases/download/v2.3/mtk-bwmod-v2.3.zip",
+        "size": 10842,
+        "sha256": "37bb248c787de03933587bca01b4b56fab0f4f517ba01e286388bd4b4904c155"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "vpn-to-hotspot-usb",
+      "name": "VPN Tether",
+      "version": "v3.31.0",
+      "versionCode": 33100,
+      "author": "Kubarev",
+      "description": "Раздача Wi-Fi/USB через VPN или напрямую: защита от утечек, зашифрованный DNS (DoH), обход блокировок. Action — переключить VPN/напрямую.",
+      "repository": "JagKubarev/vpn-tethering-ultra",
+      "stars": 13,
+      "publishedAt": "2026-12-30T07:38:03Z",
+      "asset": {
+        "id": 970178617,
+        "url": "https://github.com/JagKubarev/vpn-tethering-ultra/releases/download/v3.31.0/VPN_Tethering_Ultra_v3.31.0.zip",
+        "size": 41620856,
+        "sha256": "00ac57733113689488d628da5a7c132a52c7ec457a08001290dc9a50d167cb91"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "tailscale-bindhosts",
+      "name": "tailscale-bindhosts",
+      "version": "v1.0.0",
+      "versionCode": 1,
+      "author": "PEMessage",
+      "description": "Generate MagicDNS hosts entries for tailscaled and apply them through bindhosts.",
+      "repository": "PEMessage/tailscale-bindhosts",
+      "stars": 13,
+      "publishedAt": "2026-11-05T09:15:09Z",
+      "asset": {
+        "url": "https://github.com/PEMessage/tailscale-bindhosts/releases/download/v1.0.0/tailscale-bindhosts-1-v1.0.0.zip",
+        "size": 32979,
+        "sha256": "447c69fbe91574486209570cb78ec79b51a0e34a723004bb6186ad7280d7601a"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "clipshield",
+      "name": "别动我的剪切板",
+      "version": "v1.2.1",
+      "versionCode": 7,
+      "author": "klmmlk",
+      "description": "按应用拦截剪贴板窥探并弹提示：Zygisk hook 剪贴板 API，智能模式仅在用户主动粘贴时放行",
+      "repository": "klmmlk/KernelSU-ClipShield",
+      "stars": 13,
+      "publishedAt": "2026-10-13T16:51:13Z",
+      "asset": {
+        "url": "https://github.com/klmmlk/KernelSU-ClipShield/releases/download/v1.2.1/clipshield-7-v1.2.1.zip",
+        "size": 1504829,
+        "sha256": "fd170278a41d4d20007a87116de716550c2deafe50a17abecd1fd8630c14b921"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "susdock",
+      "name": "SusDock",
+      "version": "0.4.0",
+      "versionCode": 400,
+      "author": "Nix24",
+      "description": "A SuSFS Manager for LKM Setups",
+      "repository": "Nixie24/susdock",
+      "stars": 12,
+      "publishedAt": "2026-11-07T15:16:46Z",
+      "asset": {
+        "url": "https://github.com/Nixie24/susdock/releases/download/v0.4.0-400/susdock-v0.4.0-400.zip",
+        "size": 30505,
+        "sha256": "87525d1f735b2098396a15c77d01e502ed61e05cef9896f13be8db0eb0f872dd"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "droidspaces",
+      "name": "Droidspaces Container Engine & WebUI",
+      "version": "v7.6.0",
+      "versionCode": 7600,
+      "author": "ravindu644 & latifangren",
+      "description": "Headless Container Engine for Android (C Musl Daemon + Svelte 5 WebUI Dashboard on port 84) with App Marketplace, Multi-pane Terminal, and Live Resource Graph",
+      "repository": "latifangren/droidspaces-webui",
+      "stars": 12,
+      "publishedAt": "2026-12-22T19:50:56Z",
+      "asset": {
+        "id": 923606318,
+        "url": "https://github.com/latifangren/droidspaces-webui/releases/download/v7.6.0/droidspaces-unified-v7.6.0.zip",
+        "size": 3663448,
+        "sha256": "a709866b4ecbd3ef25b6840ecaed98738fd75592798e7d656eb4ce1de7f32ba1"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "zapret-ksu",
+      "name": "zapret KSU",
+      "version": "1.4.0",
+      "versionCode": 140,
+      "author": "soufi",
+      "description": "zapret (nfqws1 and nfqws2) DPI bypass with nftables/iptables routing. Controlled by the zapret-ksu app. Works with KernelSU, KernelSU-Next. Untested for Magisk and APatch.",
+      "repository": "soufied/zapret-ksu",
+      "stars": 12,
+      "publishedAt": "2026-12-08T01:30:45Z",
+      "asset": {
+        "id": 848184967,
+        "url": "https://github.com/soufied/zapret-ksu/releases/download/v1.4.0/zapret-ksu-module-1.4.0.zip",
+        "size": 56369,
+        "sha256": "a55de91d34e39ae4d45484fb19565a5e6f86275f3aa20c9f68a6aa0b6ac73217"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "LiteFont",
+      "name": "LiteFont",
+      "version": "v1.0.8",
+      "versionCode": 108,
+      "author": "LikeZHY",
+      "description": "极致轻量化的 ColorOS 16/17 换字体模块 (~35 KB，仅支持永久 Root)：零裁剪主字体、默认零 XML 覆写、支持 NoMount / meta-overlayfs / HybridMount、内置 Zygisk 预热、智能字体解析与冲突检测 WebUI",
+      "repository": "LikeZHY/LiteFont",
+      "stars": 11,
+      "publishedAt": "2026-12-31T10:48:41Z",
+      "asset": {
+        "url": "https://github.com/LikeZHY/LiteFont/releases/download/v1.0.8/LiteFont_v1.0.8.zip",
+        "size": 38773,
+        "sha256": "d1168d6962fc54786faa419185f11710710dbcd717ba7c6df06ebaf039d799eb"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "tricky_store",
+      "name": "Tricky Luke",
+      "version": "v1.0.0",
+      "versionCode": 100,
+      "author": "Lukemat",
+      "description": "Tricky OSS by beakthoven, changed by Lukemat. Hardware Operation Proxy for fix TEE. https://t.me/lukeprivacy",
+      "repository": "LukeMatPyt/TrickyLuke",
+      "stars": 11,
+      "publishedAt": "2026-08-09T09:26:43Z",
+      "asset": {
+        "id": 507344495,
+        "url": "https://github.com/LukeMatPyt/TrickyLuke/releases/download/v1.0.0/trickyluke-v1.0.0.zip",
+        "size": 1126011,
+        "sha256": "d33fc9787a9b1af59a429dee78b726329eb66f2a79aa7ef35abe6f56640972c0"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "disable-hw-overlays",
+      "name": "Disable Hardware Overlays",
+      "version": "v1.0.0",
+      "versionCode": 100,
+      "author": "Veutexus",
+      "description": "A module that disables HW overlays and forces GPU rendering.",
+      "repository": "Veutexus/disable-hw-overlays",
+      "stars": 11,
+      "publishedAt": "2026-01-07T04:24:09Z",
+      "asset": {
+        "id": 338743003,
+        "url": "https://github.com/Veutexus/disable-hw-overlays/releases/download/v1.0.0/disable-hw-overlays.zip",
+        "size": 1841,
+        "sha256": "4278e5a45b65598db624c3bb558ce338c55c887741f09e99ab0831d1e6ca9246"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "zygisk-updguard",
+      "name": "UpdGuard",
+      "version": "v1.0.0",
+      "versionCode": 17,
+      "author": "CK",
+      "description": "阻止所选应用的商店更新",
+      "repository": "ZQZCC/zygisk-updguard",
+      "stars": 11,
+      "publishedAt": "2026-09-21T23:40:45Z",
+      "asset": {
+        "id": 580093053,
+        "url": "https://github.com/ZQZCC/zygisk-updguard/releases/download/v1.0.0/UpdGuard-v1.0.0.zip",
+        "size": 13626,
+        "sha256": "5427366c78ee588b35c3ce5b9b344ccb06a113901c65dc8c68558e5053f6d852"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "xiaomiplaystorefix",
+      "name": "Xiaomi Play Store Fix",
+      "version": "1.3",
+      "versionCode": 4,
+      "author": "leapdragon",
+      "description": "Fixes Google Play Store crashes, stalled downloads and high CPU on Xiaomi/HyperOS ROMs with a buggy built-in Cronet (libcronet in the Tethering APEX). Zygisk only; no Xposed/LSPosed/Vector.",
+      "repository": "leapdragon/XiaomiPlayStoreFix",
+      "stars": 11,
+      "publishedAt": "2026-10-27T08:14:21Z",
+      "asset": {
+        "id": 680913601,
+        "url": "https://github.com/leapdragon/XiaomiPlayStoreFix/releases/download/v1.3/XiaomiPlayStoreFix-1.3.zip",
+        "size": 174398,
+        "sha256": "d4cdca4799eb022c4267b0df25ea9150e8558de6b7511e08458a2ae93065cf59"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "kelvin",
+      "name": "Kelvin",
+      "version": "v0.10.0",
+      "versionCode": 1000,
+      "author": "Abdul Moez",
+      "description": "AI-aware thermal governor + gaming performance engine for rooted Android. Detects on-device LLM inference (llama.cpp, MediaPipe, ONNX, QNN) and foreground games, then dynamically reshapes thermal trip points, CPU/GPU frequency and (on gaming phones) fans to sustain AI throughput or maximize FPS. Ships a hard skin-temp ceiling, stock-config backup and a bootloop watchdog. Qualcomm-first. Pairs with the Kelvin app for a transparent floating HUD.",
+      "repository": "Anonym0usWork1221/Kelvin",
+      "stars": 10,
+      "publishedAt": "2026-07-28T01:44:30Z",
+      "asset": {
+        "id": 492149546,
+        "url": "https://github.com/Anonym0usWork1221/Kelvin/releases/download/v0.10.0/kelvin.zip",
+        "size": 61716,
+        "sha256": "edebebbfc5a78bda393890d2e223e62aca02fbdad89cc6b60913c9cd5ead8831"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "xiaomi_usb_sec_bypass",
+      "name": "Xiaomi USB Security Bypass",
+      "version": "v1.1",
+      "versionCode": 2,
+      "author": "CHERWIN",
+      "description": "Enable \"USB debugging (Security settings)\" / \"USB install\" / fastboot on rooted MIUI without Mi account & SIM. Sets persist.security.adbinstall, persist.security.adbinput, persist.fastboot.enable to 1 on every boot so scrcpy/Total Control etc. can inject input.",
+      "repository": "CHERWING/xiaomi_usb_security_bypass",
+      "stars": 10,
+      "publishedAt": "2026-12-20T16:58:50Z",
+      "asset": {
+        "id": 911643634,
+        "url": "https://github.com/CHERWING/xiaomi_usb_security_bypass/releases/download/v1.1/xiaomi_usb_security_bypass_v1.1.zip",
+        "size": 11885,
+        "sha256": "7b0c999b24c8af79bd0e7064651bf7870ec76ca4592cb553aedd81d7d2da79eb"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "oxygenos16-ota-remover",
+      "name": "OxygenOS 16 OTA Remover",
+      "version": "v1.0.0",
+      "versionCode": 1,
+      "author": "crankshift",
+      "description": "Removes OTA update components from OxygenOS 16",
+      "repository": "crankshift/oxygenos-ota-remover",
+      "stars": 10,
+      "publishedAt": "2026-02-15T22:13:35Z",
+      "asset": {
+        "id": 356414783,
+        "url": "https://github.com/crankshift/oxygenos-ota-remover/releases/download/v1.0.0/oxygenos16-ota-remover-v1.0.0.zip",
+        "size": 5380,
+        "sha256": "ce86ffc4c7da848fd3dbb187d51f3c3866544bab277c0968ff5a987dafc9286e"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "opbandcontrol",
+      "name": "OP Band Control",
+      "version": "0.2.0",
+      "versionCode": 200,
+      "author": "OP Band Control contributors",
+      "description": "Inspect runtime LTE/NR carriers and request guarded Android band selections with automatic rollback.",
+      "repository": "nhCoder/OP-Band-Control",
+      "stars": 10,
+      "publishedAt": "2026-08-13T03:30:17Z",
+      "asset": {
+        "id": 512435906,
+        "url": "https://github.com/nhCoder/OP-Band-Control/releases/download/v0.2.0/op-band-control-v0.2.0.zip",
+        "size": 78967,
+        "sha256": "51eda3012d88128ae6b4fc8b57c6ffe23b1461580e51b2d430156b4a6e4867ba"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "scr01_sms_receive",
+      "name": "SCR01 SMS Receive",
+      "version": "0.2.2",
+      "versionCode": 6,
+      "author": "Aaron / Earrmouth",
+      "description": "Adds SMS send and receive to the SCR01 (SCR01KDU1AVK2).",
+      "repository": "27Aaron/SCR01-SMS-Receive",
+      "stars": 9,
+      "publishedAt": "2026-12-23T05:33:41Z",
+      "asset": {
+        "id": 926025276,
+        "url": "https://github.com/27Aaron/SCR01-SMS-Receive/releases/download/v0.2.2/SCR01-SMS-Receive-v0.2.2.zip",
+        "size": 32303,
+        "sha256": "fa51bc0c007b4740fe9a669050653caed9076f59e1f159b0e37dffc6d3059a6d"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "VinNet",
+      "name": "VinNet",
+      "version": "1.2.9-Eviy",
+      "versionCode": 20261218,
+      "author": "Vinzz",
+      "description": "Simple Implementation of Network Optimization",
+      "repository": "Vinzz1234567890/VinNet",
+      "stars": 9,
+      "publishedAt": "2027-01-02T02:49:55Z",
+      "asset": {
+        "id": 987247327,
+        "url": "https://github.com/Vinzz1234567890/VinNet/releases/download/v1.2.9/VinNet-1.2.9-Eviy.zip",
+        "size": 769436,
+        "sha256": "c9df298d5061fedee7d76640e82597f755930bbbb808390faf65ba2c231b1ff5"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "tgproxy",
+      "name": "SSQ eBPF",
+      "version": "6.0",
+      "versionCode": 76,
+      "author": "声声柒",
+      "description": "SSQ eBPF 版：sing-box eBPF 入站；新增后台自动热修（打开 WebUI 或后台定时检查官网补丁包，校验 SHA-256 后热替换白名单脚本/页面，失败自动回滚，不改模块版本号）；修复 IPv6 开关退出/重装后又变回关闭（缺失默认开启、原子写入并防止旧状态覆盖）；电话/短信/IMS 相关应用强制排除出 eBPF 名单，避免影响通话；保留 5.9.8 的卡死耗电、后台巡检、双内核冲突与重装/切换残留修复；自动清理只删缓存日志并保留订阅与全部规则设置。",
+      "repository": "qiqi66013-spec/ClickFloat",
+      "stars": 9,
+      "publishedAt": "2026-12-31T04:30:17Z",
+      "asset": {
+        "id": 975932223,
+        "url": "https://github.com/qiqi66013-spec/ClickFloat/releases/download/v6.0.0-ebpf/SSQ-v6.0-ebpf.zip",
+        "size": 33820359,
+        "sha256": "0445ef0f83e4b02b84e23a646a98b2d5d5bcdcc930600a73f69cf7d02cb9afe3"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "MiBypassCharge",
+      "name": "MiBypassCharge",
+      "version": "v1.9.2",
+      "versionCode": 192,
+      "author": "ChangXYZ",
+      "description": "基于小米部分机型导航断充功能实现的旁路供电，具体适配见仓库说明：\\nhttps://github.com/ChangXYZ-CPU/MiBypassCharge\\n开发基于 Redmi K70（HyperOS 2）",
+      "repository": "ChangXYZ-CPU/MiBypassCharge",
+      "stars": 8,
+      "publishedAt": "2026-12-16T06:55:55Z",
+      "asset": {
+        "id": 889131913,
+        "url": "https://github.com/ChangXYZ-CPU/MiBypassCharge/releases/download/v1.9.2/MiBypassCharge-v1.9.2.zip",
+        "size": 850741,
+        "sha256": "bbb34b2409864a8b0ebc73fe321ec9b027608043ccdb334633734d3b2612d21f"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "androidauto-systemizer",
+      "name": "Android Auto Systemizer",
+      "version": "4.0",
+      "versionCode": 40,
+      "author": "SentinelData",
+      "description": "Android Auto Systemizer (priv-app) with StubPrebuilt + Overlay for Magisk, KernelSU, KernelSU Next & APatch",
+      "repository": "antoniomalheirs/AndroidAuto_Systemizer",
+      "stars": 8,
+      "publishedAt": "2026-04-25T02:59:48Z",
+      "asset": {
+        "id": 405060003,
+        "url": "https://github.com/antoniomalheirs/AndroidAuto_Systemizer/releases/download/V4.0/AndroidAuto_Systemizer.zip",
+        "size": 1512987,
+        "sha256": "515993822f5fbb4b9e9de6d3fb6de11cf49a13dd1cd2ce15e5283921a3f74a6c"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "sepolicy_changes",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "nextsusfs",
+      "name": "NextSUSFS",
+      "version": "v0.0.20",
+      "versionCode": 20,
+      "author": "ifoknr",
+      "description": "Kernel-level root hiding with SuSFS for the NEXT stack (NextWheel + NextZygisk). Open the WebUI for status and settings.",
+      "repository": "ifoknr/NextSUSFS",
+      "stars": 8,
+      "publishedAt": "2026-12-13T11:43:59Z",
+      "asset": {
+        "id": 874373757,
+        "url": "https://github.com/ifoknr/NextSUSFS/releases/download/v0.0.20/NextSUSFS-v0.0.20.zip",
+        "size": 1742815,
+        "sha256": "5221f47858f3af2a71d3285773a3b30258e3dd8fed98c9880ab8c95268b1fa03"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "yuki_bootanim_installer",
+      "name": "Yuki Boot Animation",
+      "version": "v1.0.0",
+      "versionCode": 1,
+      "author": "Ditzzy",
+      "description": "Install custom boot animations (.zip / Samsung .qmg) via WebUI. Supports KernelSU, KernelSU Next, APatch, and Magisk. Automatically selects remount method (Android 9-) or overlay via metamodule (Android 10+).",
+      "repository": "OhMyDitzzy/Yuki-Bootanim",
+      "stars": 7,
+      "publishedAt": "2026-09-08T08:19:41Z",
+      "asset": {
+        "id": 550129299,
+        "url": "https://github.com/OhMyDitzzy/Yuki-Bootanim/releases/download/v1.0.0/Yuki-Bootanim-v1.0.0.zip",
+        "size": 66390,
+        "sha256": "6e15ac1d6039631ab85b2c081e01e3aed5c7861479ad563ed512c3e56df0635a"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "icbc_daily_water",
+      "name": "澎湃自动化—XiaomiAutomation",
+      "version": "v0.14.0",
+      "versionCode": 1150,
+      "author": "petittux",
+      "description": "澎湃自动化（XiaomiAutomation）：Xiaomi 17 Pro / HyperOS 4 的 root 自动化模块，多任务定时调度 + 任意 App 录制回放 + 内置工行每日浇水。支持每周选执行日、全场录取、锁屏图案解锁，内置任务可删。纯 root 直控（sendevent/screencap/getevent），无 Hook、无 Xposed、无无障碍。WebUI 支持 KernelSU/APatch，Magisk 配 KsuWebUI 或 MMRL。内置设备档案层，换机可自动检测屏幕参数。仅供技术学习研究，与工商银行官方无任何关联。 | XiaomiAutomation: a root automation module for Xiaomi 17 Pro / HyperOS 4 — multi-profile scheduler + record/replay for any app + built-in ICBC daily watering (07:30 default). Selectable weekdays, whole-device recording, ",
+      "repository": "Petittux1/XiaomiAutomation",
+      "stars": 7,
+      "publishedAt": "2026-12-09T13:21:49Z",
+      "asset": {
+        "id": 855492332,
+        "url": "https://github.com/Petittux1/XiaomiAutomation/releases/download/v0.14.0/XiaomiAutomation-v0.14.0.zip",
+        "size": 180816,
+        "sha256": "c3a3f9221777c2cc0cb2ae4c3ed35f77b69d0ec8a63ececfd6a89d1ec13b1160"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "smart_bypass_charging",
+      "name": "Smart Bypass Charging",
+      "version": "v1.1.2",
+      "versionCode": 112,
+      "author": "mhmithu",
+      "description": "Advanced Smart Charging & Gaming Bypass Charging controller with Material 3 WebUI.",
+      "repository": "mhmithu/Smart-Bypass-Charging",
+      "stars": 7,
+      "publishedAt": "2026-11-21T13:13:33Z",
+      "asset": {
+        "url": "https://github.com/mhmithu/Smart-Bypass-Charging/releases/download/v1.1.2/Smart-Bypass-Charging-v1.1.2.zip",
+        "size": 11109,
+        "sha256": "5877cf6ad64daee3003227f6144f045b306e026d89d0700d6780e63c9ea5e524"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "autousb",
+      "name": "Auto USB",
+      "version": "1.1.2",
+      "versionCode": 10102,
+      "author": "Shuos118",
+      "description": "Plug in to automatically turn on USB Automatically turns off when unplugged",
+      "repository": "Shuos118/Auto-USB",
+      "stars": 6,
+      "publishedAt": "2026-12-12T04:16:05Z",
+      "asset": {
+        "url": "https://github.com/Shuos118/Auto-USB/releases/download/1.1.2/autousb-1.1.2.zip",
+        "size": 233445,
+        "sha256": "ce1bda2d4121ec8c17c321d6fb3969e30875fd0775611aaa2eabe754e07aac7a"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "Lowlife",
+      "name": "躺平青年",
+      "version": "v3.0",
+      "versionCode": 300,
+      "author": "ENDDREAM",
+      "description": "• 【v3.0】模块已打包为独立 APK，桌面图标直接启动\\n• 修复 LSPosed 无法正常工作\\n• 提供 KernelSU 模块的重载服务\\n• 提供 越狱模式 环境下的基础环境隐藏",
+      "repository": "ENDDREAM-ZM/Lowlife",
+      "stars": 5,
+      "publishedAt": "2026-10-31T17:42:23Z",
+      "asset": {
+        "id": 717362537,
+        "url": "https://github.com/ENDDREAM-ZM/Lowlife/releases/download/v3.0/Lowlife-v3.0.zip",
+        "size": 3033103,
+        "sha256": "411cd1cc2b171543a1f18c45c80abb04323287064c69fcad77f082cd093f48be"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "example_module_demo",
+      "name": "Example Module Demo",
+      "version": "v1.0.0",
+      "versionCode": 100,
+      "author": "KernelSU-Modules contributors",
+      "description": "A minimal module that shows how to publish to KernelSU Modules",
+      "repository": "KernelSU-Modules/example-module",
+      "stars": 5,
+      "publishedAt": "2026-10-11T01:26:58Z",
+      "asset": {
+        "url": "https://github.com/KernelSU-Modules/example-module/releases/download/v1.0.0/example_module_demo-100-v1.0.0.zip",
+        "size": 965,
+        "sha256": "3d588e6c5a8e0c8480e5c61b33b5d7704954c2370808e895f33953ab8ba42f52"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "motion_cues_port",
+      "name": "晕动舒缓显示（欧加通用）",
+      "version": "v7.5",
+      "versionCode": 75,
+      "author": "MieAiiii",
+      "description": "为缺少「晕动舒缓显示」的 OPPO/一加/realme ColorOS 16 机型补全原生防晕动圆点，驱动原厂渲染，免改分区",
+      "repository": "MieAiiii/oplus-antidizzy-module",
+      "stars": 5,
+      "publishedAt": "2026-11-17T14:42:22Z",
+      "asset": {
+        "url": "https://github.com/MieAiiii/oplus-antidizzy-module/releases/download/v7.5/oplus-antidizzy-module-v7.5.zip",
+        "size": 35100,
+        "sha256": "4f87798dd279bf2fac1c86643668c814e6884d735e13a197c111de949e5b16bf"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "frida-ksu",
+      "name": "Frida Server (KernelSU)",
+      "version": "v17.24.3",
+      "versionCode": 172404,
+      "author": "reverser.id",
+      "description": "Frida server as a root daemon with auto-update and WebUI, by reverser.id",
+      "repository": "ReverserID/KSU_Frida",
+      "stars": 5,
+      "publishedAt": "2026-10-27T12:31:16Z",
+      "asset": {
+        "url": "https://github.com/ReverserID/KSU_Frida/releases/download/v17.24.3-2/frida-ksu-17.24.3.zip",
+        "size": 101044,
+        "sha256": "f9190b694b936cb4974e02c12a78acd7ef8d6fd501ae90fb5b98d464418780c2"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "adbdisabler",
+      "name": "ADB Disabler",
+      "version": "1.1.4",
+      "versionCode": 10104,
+      "author": "Shuos118",
+      "description": "Blocks adb,dev options,OEM unlock at boot",
+      "repository": "Shuos118/ADB-Disabler",
+      "stars": 5,
+      "publishedAt": "2026-12-12T03:33:11Z",
+      "asset": {
+        "url": "https://github.com/Shuos118/ADB-Disabler/releases/download/1.1.4/ADB-Disabler-1.1.4.zip",
+        "size": 188065,
+        "sha256": "1e3ba1721ecafcd4c04a7896b80c407ce1ae3e919d290375812f6a5faf6156af"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ksu-tailscale",
+      "name": "KernelSU Tailscale",
+      "version": "v1.2.0",
+      "versionCode": 3,
+      "author": "chisewaguri",
+      "description": "Native tailscaled daemon with MagicDNS, Tailscale SSH, and Taildrop",
+      "repository": "chisewaguri/ksu-tailscale",
+      "stars": 5,
+      "publishedAt": "2026-12-24T06:55:23Z",
+      "asset": {
+        "id": 932892727,
+        "url": "https://github.com/chisewaguri/ksu-tailscale/releases/download/v1.2.0/ksu-tailscale-1.2.0.zip",
+        "size": 47513580,
+        "sha256": "506966988fe1cffc25769ab9d40835cf485baa6d9a907d07afa83a711154c747"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "voidzmount",
+      "name": "VoidZMount",
+      "version": "v1.0.0 (31)",
+      "versionCode": 31,
+      "author": "ditzz/karr",
+      "description": "Lightweight kernel-level VFS path redirection metamodule.",
+      "repository": "ditzabcd/VoidZMount",
+      "stars": 5,
+      "publishedAt": "2026-12-11T12:48:37Z",
+      "asset": {
+        "id": 865375127,
+        "url": "https://github.com/ditzabcd/VoidZMount/releases/download/build-31-d9eb8da/VoidZMount-v1.0.0-release-d9eb8da-31.zip",
+        "size": 327240,
+        "sha256": "520131fd57a170726c3fe1ce7b95d348aeb8006960abfe89b502fea4812d26a8"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "MoveCertificate",
+      "name": "MoveCertificate",
+      "version": "v1.6.2",
+      "versionCode": 28,
+      "author": "ys1231",
+      "description": "支持Android7-17移动证书，兼容magiskv20.4+/kernelsu/APatch",
+      "repository": "ys1231/MoveCertificate-ksu",
+      "stars": 5,
+      "publishedAt": "2026-09-02T13:29:48Z",
+      "asset": {
+        "url": "https://github.com/ys1231/MoveCertificate-ksu/releases/download/v1.6.2/MoveCertificate-v1.6.2.zip",
+        "size": 571640,
+        "sha256": "38b95c51a4e0d50807bcc4e6795b58875b952acc41457d9477b518ec61591f40"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "gs_quick_reload",
+      "name": "一键重载模块（Fold7）",
+      "version": "v2.4",
+      "versionCode": 6,
+      "author": "CodeFishK",
+      "description": "三星 Galaxy Z Fold7（Android 17）专用：一键重载 KernelSU 模块，只重启 zygote、跳过 stop/start，副屏不掉；附体检与夜间模式自愈。",
+      "repository": "CodeFishK/gs-quick-reload",
+      "stars": 4,
+      "publishedAt": "2026-11-12T16:27:03Z",
+      "asset": {
+        "url": "https://github.com/CodeFishK/gs-quick-reload/releases/download/v2.4.0/gs_quick_reload-6-v2.4.zip",
+        "size": 24672,
+        "sha256": "d648ee99e7641171fa3e972df507cf2f85b85f65db0ebd61fdcbd20b5b88ff51"
+      },
+      "riskFlags": [],
+      "source": "kernelsu"
+    },
+    {
+      "id": "redmagic_rgb_cycle",
+      "name": "RedMagic RGB Control Center",
+      "version": "3.37",
+      "versionCode": 71,
+      "author": "Clenix/Kahraman",
+      "description": "LED/pump/screen guard + RGB control center. v3.37: the /vendor/firmware bind-mount now copies every file instead of only *.bin, so the camera ICP firmware (CAMERA_ICP.bXX) stays visible and the camera HAL no longer crashes. Base v3.36.",
+      "repository": "KahramanEdit/redmagic-rgb-cycle",
+      "stars": 4,
+      "publishedAt": "2026-12-31T19:50:01Z",
+      "asset": {
+        "id": 979916897,
+        "url": "https://github.com/KahramanEdit/redmagic-rgb-cycle/releases/download/v3.37/redmagic_rgb_cycle_v3.37.zip",
+        "size": 544994,
+        "sha256": "6bd019dc1cff1e449c73f1f5f320f192e0b8ec64cd68edea16df4055290ff8a3"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "leanspoof",
+      "name": "Spoof Root Temporary",
+      "version": "v1",
+      "versionCode": 1,
+      "author": "Lean",
+      "description": "Unlocks the max FPS (165/144/120) for your games such as CODM, Free Fire, PUBG and more... Game list in the WebUI.",
+      "repository": "LeanxModulostk/LeanSpoof",
+      "stars": 4,
+      "publishedAt": "2026-11-24T17:15:14Z",
+      "asset": {
+        "url": "https://github.com/LeanxModulostk/LeanSpoof/releases/download/v1/Spoof-Root-Temporary_v1.zip",
+        "size": 80961,
+        "sha256": "49cbd77bcc5891201e4f4e419d65a827f8b69937cbf774b853e4ee820b25ba85"
+      },
+      "riskFlags": [],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ry_optimizer",
+      "name": "Ry Optimizer",
+      "version": "v1.2.1",
+      "versionCode": 121,
+      "author": "Ryhandd",
+      "description": "Kernel-level background freezer, game profile, deep RAM & cache cleaner. Comes with an app and a WebUI.",
+      "repository": "Ryhandd/Ry-Optimizer",
+      "stars": 4,
+      "publishedAt": "2026-12-31T05:19:56Z",
+      "asset": {
+        "id": 976127964,
+        "url": "https://github.com/Ryhandd/Ry-Optimizer/releases/download/v1.2.1/Ry-Optimizer-v1.2.1.zip",
+        "size": 124163,
+        "sha256": "f067db857e261ae6837d80d0eaf485514838305d2552dfa1db15a582b8d9adc6"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "ksu-ssh",
+      "name": "KernelSU SSH",
+      "version": "v0.30",
+      "versionCode": 30,
+      "author": "chisewaguri, D4rCM4rC and Contributors",
+      "description": "Native OpenSSH server and Rsync with root shell, SFTP, and WebUI",
+      "repository": "chisewaguri/ksu-ssh",
+      "stars": 4,
+      "publishedAt": "2026-11-29T04:47:22Z",
+      "asset": {
+        "id": 807135187,
+        "url": "https://github.com/chisewaguri/ksu-ssh/releases/download/v0.30/ksu_ssh_v0.30.zip",
+        "size": 22170271,
+        "sha256": "d5f69e2e7cee2ee8b1aff9a8a820604ea627095f77bb83c734552892e9fe5353"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "genshin_bootanim",
+      "name": "原神开机动画",
+      "version": "1.0.3",
+      "versionCode": 10003,
+      "author": "ZNH",
+      "description": "把开机动画换成原神启动画面",
+      "repository": "kingsznhone/genshin-bootanimation",
+      "stars": 4,
+      "publishedAt": "2026-11-03T01:58:50Z",
+      "asset": {
+        "url": "https://github.com/kingsznhone/genshin-bootanimation/releases/download/1.0.3/genshin_bootanim-10003-1.0.3.zip",
+        "size": 8877025,
+        "sha256": "e2390f40b693a3475db21b8e6aed13d241d78e4e0d5f5fc5824c03959b8262d5"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "ruby_ultra_tune",
+      "name": "Ruby Ultra Tune",
+      "version": "v3.4.0",
+      "versionCode": 45,
+      "author": "Arvind Ji",
+      "description": "100% clean, zero-trade-off 120Hz smoothness, multitasking & battery engine: Universal Zero-Floor Guard across Battery/Balanced/Snappy (500/650/385 MHz idle, never forces max clocks), cgroup v2 Cached Apps Freezer + 48 cached slots (instant resume at 0% idle CPU, zero aggressive app killing), SystemUI 120Hz GPU ramp (60/55/52), zero SELinux AVC denials, zero user-app interference, 29 logd silencers, and instant WebUI for Redmi Note 12 Pro 5G (MT6877).",
+      "repository": "official-Arvind/ruby-ultra-tune",
+      "stars": 4,
+      "publishedAt": "2026-12-27T16:35:22Z",
+      "asset": {
+        "id": 953260384,
+        "url": "https://github.com/official-Arvind/ruby-ultra-tune/releases/download/v3.4.0/ruby-ultra-tune-v3.4.0.zip",
+        "size": 23283,
+        "sha256": "8b3a2ad6f54f5aac4b6b920c0995601ca4f50a11859da17735a7d36e62a2b5ea"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "ultrafont",
+      "name": "UltraFont - Systemwide Font Engine",
+      "version": "v3.0.0",
+      "versionCode": 5,
+      "author": "Mohammad Mehrab Hossain (0xmehr4b)",
+      "description": "Replaces every Latin and UI system font with your own font, for the OS and every app, and mounts them itself instead of trusting the root manager - then proves the swap is live. Reads the font's real glyph coverage so emoji, CJK and scripts it cannot render stay stock instead of becoming empty boxes. Android 12-17, Magisk / KernelSU / KernelSU Next / APatch / SukiSU.",
+      "repository": "0xmehr4b/UltraFont",
+      "stars": 3,
+      "publishedAt": "2026-07-28T22:17:50Z",
+      "asset": {
+        "id": 493267534,
+        "url": "https://github.com/0xmehr4b/UltraFont/releases/download/v3.0.0/UltraFont-v3.0.0.zip",
+        "size": 133711,
+        "sha256": "90c22fe66eedefc9ca8edd7df442d9f42a637e716f89ce8d73d1483682d032e2"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "smartdns",
+      "name": "SmartDNS",
+      "version": "v1.0.1",
+      "versionCode": 2,
+      "author": "pymumu (module by 1465ghdg)",
+      "description": "SmartDNS for magisk/kernelsu",
+      "repository": "1465ghdg/smartdns-kernelsu",
+      "stars": 3,
+      "publishedAt": "2026-02-22T09:53:00Z",
+      "asset": {
+        "id": 360137398,
+        "url": "https://github.com/1465ghdg/smartdns-kernelsu/releases/download/v1.0.1/smartdns.zip",
+        "size": 2226956,
+        "sha256": "e3588880be3dca38449b80874948567befc680b033d514c01cd2ec4d0cf8f4b8"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "clouddrive2_fuse_fix",
+      "name": "CloudDrive2 FUSE 挂载修复",
+      "version": "V1.1",
+      "versionCode": 2,
+      "author": "Buger",
+      "description": "放行 untrusted_app 读写 /dev/fuse，修复 CloudDrive2 在安卓上挂载网盘报 IO Permission denied(error 13)，保持 SELinux 强制模式。",
+      "repository": "Buger2008/CloudDrive2-FuseFix",
+      "stars": 3,
+      "publishedAt": "2026-10-20T07:29:28Z",
+      "asset": {
+        "url": "https://github.com/Buger2008/CloudDrive2-FuseFix/releases/download/v1.1/clouddrive2_fuse_fix-2-V1.1.zip",
+        "size": 1750,
+        "sha256": "8afce56dd7334c26a83bd4e238cb398bd383f6b135e73a8c85772cbb3aa5c598"
+      },
+      "riskFlags": [
+        "sepolicy_changes",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "hyperos_wallkit",
+      "name": "HyperOS WallKit",
+      "version": "1.1.0",
+      "versionCode": 2,
+      "author": "LiuLiu-QAQ & NoxiousKoala1",
+      "description": "HyperOS 4 动态壁纸集管理器，支持手机与平板，需配合元模块与 KernelSU 使用。",
+      "repository": "LiuLiu-QAQ/HyperOS_WallKit",
+      "stars": 3,
+      "publishedAt": "2026-12-04T15:26:44Z",
+      "asset": {
+        "id": 832738328,
+        "url": "https://github.com/LiuLiu-QAQ/HyperOS_WallKit/releases/download/v1.1.0/HyperOS_WallKit_v1.1.0.zip",
+        "size": 220737,
+        "sha256": "4fa7a608f44d056df6c94768f82528bdbcd7a359591e6cccd5bb8e8dd94c1f31"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "power11",
+      "name": "Power11",
+      "version": "v3.0.2",
+      "versionCode": 302,
+      "author": "Luigi Colantuono",
+      "description": "Bring back the old gem from Android 11. The classic AOSP power menu on HyperOS, with custom items, reboot entries and blur.",
+      "repository": "LuigiColantuono/Power11",
+      "stars": 3,
+      "publishedAt": "2026-10-27T01:35:05Z",
+      "asset": {
+        "url": "https://github.com/LuigiColantuono/Power11/releases/download/v3.0.2/Power11_v3.0.2.zip",
+        "size": 191673,
+        "sha256": "9ca231fb093b0f22e7f050fb2b5b260c7448ed540b264ce95ddfb92b893820b1"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "cloud_rvc",
+      "name": "cloud-rvc",
+      "version": "0.1.3",
+      "versionCode": 103,
+      "author": "TATVTAT",
+      "description": "RVC 实时变声麦克风，需连接 cloud-rvc 服务端",
+      "repository": "TATVTAT/cloud-rvc",
+      "stars": 3,
+      "publishedAt": "2027-01-01T07:23:16Z",
+      "asset": {
+        "id": 982427625,
+        "url": "https://github.com/TATVTAT/cloud-rvc/releases/download/v0.1.3/cloud-rvc-kernelsu-v0.1.3.zip",
+        "size": 3873518,
+        "sha256": "16ff7a811ba037a982371b206243f704d7bf9a90737e31d4cd4d5f4b8f1b66a0"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "vivo-xfold-frame-interpolation",
+      "name": "vivo X Fold 游戏插帧",
+      "version": "v3.1.2",
+      "versionCode": 33,
+      "author": "ZiRCON",
+      "description": "X Fold2 / X Fold3 Pro 游戏插帧；PD2337 支持 OEM 插帧/普通超分首次快照清理与恢复，已在目标设备安装测试生效。X Fold6 实验性适配",
+      "repository": "Zircon10086/vivo-xfold-frame-interpolation",
+      "stars": 3,
+      "publishedAt": "2026-12-29T13:12:32Z",
+      "asset": {
+        "url": "https://github.com/Zircon10086/vivo-xfold-frame-interpolation/releases/download/v3.1.2/vivo-xfold-frame-interpolation-33-v3.1.2.zip",
+        "size": 114318,
+        "sha256": "393905981b0072b8ae9fbae51efa5b8945a6d9e9098d6c0db9e8ebc920bccc51"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "GT30Pro_ThermalKill",
+      "name": "GT 30 Pro Thermal Kill - Disable Thermal Only",
+      "version": "v1.3-KSU",
+      "versionCode": 4,
+      "author": "afifcom321",
+      "description": "Disable thermal only, with a WebUI to pick profiles and parameters | GitHub: github.com/afifcom321",
+      "repository": "afifcom321/Infinix-gt-30-pro-Disable-Thermal-",
+      "stars": 3,
+      "publishedAt": "2026-12-06T09:39:03Z",
+      "asset": {
+        "id": 840323221,
+        "url": "https://github.com/afifcom321/Infinix-gt-30-pro-Disable-Thermal-/releases/download/disable-thermal/GT30Pro-ThermalKill-v1_3-WebUI.zip",
+        "size": 11342,
+        "sha256": "905ad7f30a30c8b62c84d41dd0cb4ee4f6bfaf71cd38baf7a39213fdddf0b9f5"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "hermesandroid",
+      "name": "HermesAndroid",
+      "version": "1.0.1",
+      "versionCode": 101,
+      "author": "TDat",
+      "description": "Install Hermes Agent on Android Root via Magisk/KernelSU.",
+      "repository": "dat-hoangnguyentuandat/HermesAndroid",
+      "stars": 3,
+      "publishedAt": "2026-11-03T08:57:25Z",
+      "asset": {
+        "id": 704955686,
+        "url": "https://github.com/dat-hoangnguyentuandat/HermesAndroid/releases/download/v1.0.1/HermesAndroid-v1.0.1.zip",
+        "size": 2495463,
+        "sha256": "86a698a57331895954b202fdea8bbb392f2d0621a678c21b0782070f7158685d"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "susfs4ksu-lkm-hide-mounts-by-mask",
+      "name": "SUSFS4KSU-for-LKM Hide Mounts by Mask",
+      "version": "v0.1.2",
+      "versionCode": 1002,
+      "author": "evgenyvolferts",
+      "description": "Hides mountinfo entries using configurable masks via susfs_guard_lkm.",
+      "repository": "evgenyvolferts/susfs4ksu-lkm-hide-mounts-by-mask",
+      "stars": 3,
+      "publishedAt": "2026-11-04T17:04:48Z",
+      "asset": {
+        "id": 710248952,
+        "url": "https://github.com/evgenyvolferts/susfs4ksu-lkm-hide-mounts-by-mask/releases/download/v0.1.2/susfs4ksu-lkm-hide-mounts-by-mask-v0.1.2.zip",
+        "size": 14750,
+        "sha256": "f0c2265316244db1e6abced4d198603e7b9d5e63651b7b047df4fb8c36d836a4"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ]
+    },
+    {
+      "id": "ningshi",
+      "name": "Ningshi",
+      "version": "0.4.4",
+      "versionCode": 404,
+      "author": "yuciss",
+      "description": "Stop apps to save battery and reduce screen time",
+      "repository": "yuciss/ningshi",
+      "stars": 3,
+      "publishedAt": "2026-09-10T16:32:51Z",
+      "asset": {
+        "id": 555383228,
+        "url": "https://github.com/yuciss/ningshi/releases/download/v0.4.4/ningshi-v0.4.4.zip",
+        "size": 690587,
+        "sha256": "e0c5dde5c51170d9cd6b0734a018b121467071263ed9f2162b0a8c6e0ed6ed08"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ]
+    },
+    {
+      "id": "classic_galaxy_sounds",
+      "name": "Classic Galaxy Sounds",
+      "version": "v1.0.3",
+      "versionCode": 103,
+      "author": "Kutjaneiro",
+      "description": "The original sounds of classic Galaxy phones (Galaxy S3 and friends) on One UI 8/9. Extracted on the phone from the old Galaxy's official firmware; no Samsung audio is bundled.",
+      "repository": "Kutjaneiro/Classic-galaxy-sounds",
+      "stars": 2,
+      "publishedAt": "2026-11-19T01:55:58Z",
+      "asset": {
+        "url": "https://github.com/Kutjaneiro/Classic-galaxy-sounds/releases/download/v1.0.3/ClassicGalaxySounds-v1.0.3-Android-root-module.zip",
+        "size": 1976875,
+        "sha256": "e5195f5557a2e0a27d0b2ad2e4cae723427654716fbd1b8db5495618cd6ae351"
+      },
+      "riskFlags": [
+        "boot_scripts",
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "zygiskfridafork",
+      "name": "ZygiskFridaFork",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "author": "lico-n, MoRanYue",
+      "description": "Injects Frida Gadget into Android app processes through Zygisk.",
+      "repository": "MoRanYue/ZygiskFridaFork",
+      "stars": 2,
+      "publishedAt": "2026-12-26T18:12:47Z",
+      "asset": {
+        "url": "https://github.com/MoRanYue/ZygiskFridaFork/releases/download/v0.1.0/zygiskfridafork-1-0.1.0.zip",
+        "size": 45357153,
+        "sha256": "39a88cb534d8a57c6502a8c90617d8da01acfb12a0864adce0b1c89b60f37e71"
+      },
+      "riskFlags": [
+        "native_binaries"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "galaxy_watch_nfc_provide",
+      "name": "Galaxy Watch NFC Provide",
+      "version": "1.0.9",
+      "versionCode": 109,
+      "author": "gohj99",
+      "description": "Editable device NFC configuration for KernelSU and BakaSU on Wear OS devices.",
+      "repository": "gohj99/galaxy_watch_nfc_provide",
+      "stars": 2,
+      "publishedAt": "2026-12-12T13:35:49Z",
+      "asset": {
+        "url": "https://github.com/gohj99/galaxy_watch_nfc_provide/releases/download/v1.0.9/galaxy_watch_nfc_provide-v1.0.9.zip",
+        "size": 27351,
+        "sha256": "4574050e9d865567a13d156886b1774cf8ec5506e61d581adc3c33cc191400ef"
+      },
+      "riskFlags": [
+        "system_overlay",
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "chargebypasscap",
+      "name": "ChargeBypassCap",
+      "version": "v1.15",
+      "versionCode": 19,
+      "author": "9M2PJU",
+      "description": "Adjustable charge cap for Sakata kernel via the bypass node.",
+      "repository": "9M2PJU/ChargeBypassCap",
+      "stars": 1,
+      "publishedAt": "2026-11-04T07:58:05Z",
+      "asset": {
+        "url": "https://github.com/9M2PJU/ChargeBypassCap/releases/download/v1.15/chargebypasscap-v1.15.zip",
+        "size": 31641,
+        "sha256": "312703a802ab082fb40c136d3640f72778fd7c95f76aff34156228eea4db15ce"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "chargebypasscap-pmi",
+      "name": "ChargeBypassCap PMI",
+      "version": "v1.10",
+      "versionCode": 12,
+      "author": "9M2PJU",
+      "description": "Adjustable charge cap for POCO X3 Pro via input_suspend.",
+      "repository": "9M2PJU/ChargeBypassCap-PMI",
+      "stars": 1,
+      "publishedAt": "2026-11-04T07:58:15Z",
+      "asset": {
+        "url": "https://github.com/9M2PJU/ChargeBypassCap-PMI/releases/download/v1.10/chargebypasscap-pmi-v1.10.zip",
+        "size": 31370,
+        "sha256": "6dee96bf82d4dc52b1cde2f689e004a5fa8393b38efeeffb19d2fc94f86c8032"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "cacerts_bind_manager",
+      "name": "System CA Manager",
+      "version": "v1.0.0",
+      "versionCode": 100,
+      "author": "jjh138792",
+      "description": "系统证书管理模块，自动适配 /system 与 Android 14+ /apex 证书路径",
+      "repository": "jjh138792/System-CA-Manager",
+      "stars": 1,
+      "publishedAt": "2026-11-01T09:13:50Z",
+      "asset": {
+        "url": "https://github.com/jjh138792/System-CA-Manager/releases/download/V1.0.0/System-CA-Manager.zip",
+        "size": 17607,
+        "sha256": "99f28d410c3f42e325624a8891e8896065d9b825955891c6b942474cc3c0e301"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "k60_sms_guard",
+      "name": "K60-SMS-Guard",
+      "version": "v1.0.0",
+      "versionCode": 100,
+      "author": "liyan173",
+      "description": "限制 Redmi K60 Pro 上已识别的后台激活短信，保留默认短信应用的收发权限。",
+      "repository": "liyan173/K60-SMS-Guard",
+      "stars": 1,
+      "publishedAt": "2026-11-26T05:06:39Z",
+      "asset": {
+        "url": "https://github.com/liyan173/K60-SMS-Guard/releases/download/v1.0.0/K60-SMS-Guard-v1.0.0.zip",
+        "size": 4638,
+        "sha256": "b1cbcc391b2246c661431daccf44ba56c07021ecdbfd4fbb01468a147c91aeee"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    },
+    {
+      "id": "example_closed_module_demo",
+      "name": "Example Closed Module Demo",
+      "version": "v1.0.0",
+      "versionCode": 100,
+      "author": "KernelSU-Modules contributors",
+      "description": "Shows how a closed-source module publishes releases to a separate public repository",
+      "repository": "KernelSU-Modules/example-closed-module-dist",
+      "stars": 0,
+      "publishedAt": "2026-10-11T02:18:50Z",
+      "asset": {
+        "url": "https://github.com/KernelSU-Modules/example-closed-module-dist/releases/download/v1.0.0/example_closed_module_demo-100-v1.0.0.zip",
+        "size": 976,
+        "sha256": "ac673b445c0c0f206f0e6e49d6a6dc0254d7c25c0c6f0d23bca02b1f7e351701"
+      },
+      "riskFlags": [
+        "boot_scripts"
+      ],
+      "source": "kernelsu"
+    }
+  ],
+  "manifest": {
+    "sha256": "58dcbf02cec392861dd13c1fc0a3ab12206d181cc393fba9f1647832a2fd4362"
+  }
+}

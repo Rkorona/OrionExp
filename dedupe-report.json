@@ -1,0 +1,2128 @@
+{
+  "stats": {
+    "official": 2557,
+    "added": 1358,
+    "duplicate": 353,
+    "low_stars": 88
+  },
+  "duplicates": [
+    {
+      "repository": "rustdesk/rustdesk",
+      "packageName": "com.carriez.flutter_hbb",
+      "reason": "repository",
+      "matchedId": "rustdesk-android"
+    },
+    {
+      "repository": "ccch1mneyyy/dsh-Go",
+      "packageName": "io.github.ccch1mneyyy.dsh_app",
+      "reason": "repository",
+      "matchedId": "dsh-go"
+    },
+    {
+      "repository": "JunkFood02/Seal",
+      "packageName": "com.junkfood.seal",
+      "reason": "repository",
+      "matchedId": "seal"
+    },
+    {
+      "repository": "ente/ente",
+      "packageName": "io.ente.photos.independent",
+      "reason": "repository",
+      "matchedId": "ente-locker"
+    },
+    {
+      "repository": "ImranR98/Obtainium",
+      "packageName": "dev.imranr.obtainium.fdroid",
+      "reason": "repository",
+      "matchedId": "obtainium"
+    },
+    {
+      "repository": "bggRGjQaUbCoE/PiliPlus",
+      "packageName": "com.example.piliplus",
+      "reason": "repository",
+      "matchedId": "piliplus"
+    },
+    {
+      "repository": "T8RIN/ImageToolbox",
+      "packageName": "ru.tech.imageresizershrinker",
+      "reason": "repository",
+      "matchedId": "imagetoolbox"
+    },
+    {
+      "repository": "maxrave-dev/SimpMusic",
+      "packageName": "com.maxrave.simpmusic",
+      "reason": "repository",
+      "matchedId": "simpmusic"
+    },
+    {
+      "repository": "thtbee/nectarlink",
+      "packageName": "app.nectarlink",
+      "reason": "repository",
+      "matchedId": "nectarlink"
+    },
+    {
+      "repository": "niedev/RTranslator",
+      "packageName": "nie.translator.rtranslator",
+      "reason": "repository",
+      "matchedId": "rtranslator"
+    },
+    {
+      "repository": "zhanghai/MaterialFiles",
+      "packageName": "me.zhanghai.android.files",
+      "reason": "repository",
+      "matchedId": "material-files"
+    },
+    {
+      "repository": "rikkahub/rikkahub",
+      "packageName": "me.rerere.rikkahub",
+      "reason": "repository",
+      "matchedId": "rikkahub"
+    },
+    {
+      "repository": "rukamori/ArchiveTune",
+      "packageName": "moe.rukamori.archivetune",
+      "reason": "repository",
+      "matchedId": "archivetune"
+    },
+    {
+      "repository": "lollipopkit/ServerBox",
+      "packageName": "tech.lolli.toolbox",
+      "reason": "package",
+      "matchedId": "flutter-server-box"
+    },
+    {
+      "repository": "mornyeapp/Mornye",
+      "packageName": "com.zarz.mornye",
+      "reason": "repository",
+      "matchedId": "mornye"
+    },
+    {
+      "repository": "Acode-Foundation/Acode",
+      "packageName": "com.foxdebug.acode",
+      "reason": "repository",
+      "matchedId": "acode"
+    },
+    {
+      "repository": "Kunzisoft/KeePassDX",
+      "packageName": "com.kunzisoft.keepass.libre",
+      "reason": "repository",
+      "matchedId": "keepassdx"
+    },
+    {
+      "repository": "aistra0528/Hail",
+      "packageName": "com.aistra.hail",
+      "reason": "repository",
+      "matchedId": "hail"
+    },
+    {
+      "repository": "plainhub/plain-app",
+      "packageName": "com.ismartcoding.plain",
+      "reason": "repository",
+      "matchedId": "plainapp"
+    },
+    {
+      "repository": "namidaco/namida",
+      "packageName": "com.msob7y.namida",
+      "reason": "repository",
+      "matchedId": "namida"
+    },
+    {
+      "repository": "gsantner/markor",
+      "packageName": "net.gsantner.markor",
+      "reason": "repository",
+      "matchedId": "markor"
+    },
+    {
+      "repository": "celzero/rethink-app",
+      "packageName": "com.celzero.bravedns.izzy",
+      "reason": "repository",
+      "matchedId": "rethink-app"
+    },
+    {
+      "repository": "deckerst/aves",
+      "packageName": "deckers.thibault.aves",
+      "reason": "repository",
+      "matchedId": "aves"
+    },
+    {
+      "repository": "MM2-0/Kvaesitso",
+      "packageName": "de.mm20.launcher2.release",
+      "reason": "repository",
+      "matchedId": "kvaesitso"
+    },
+    {
+      "repository": "Chevey339/kelivo",
+      "packageName": "com.psyche.kelivo",
+      "reason": "repository",
+      "matchedId": "kelivo"
+    },
+    {
+      "repository": "streetcomplete/StreetComplete",
+      "packageName": "de.westnordost.streetcomplete",
+      "reason": "repository",
+      "matchedId": "streetcomplete"
+    },
+    {
+      "repository": "anilbeesetti/nextplayer",
+      "packageName": "dev.anilbeesetti.nextplayer",
+      "reason": "repository",
+      "matchedId": "nextplayer"
+    },
+    {
+      "repository": "jameskokoska/Cashew",
+      "packageName": "com.budget.tracker_app",
+      "reason": "repository",
+      "matchedId": "cashew"
+    },
+    {
+      "repository": "Swordfish90/Lemuroid",
+      "packageName": "com.swordfish.lemuroid",
+      "reason": "repository",
+      "matchedId": "com.swordfish.lemuroid"
+    },
+    {
+      "repository": "OxygenCobalt/Auxio",
+      "packageName": "org.oxycblt.auxio",
+      "reason": "repository",
+      "matchedId": "auxio"
+    },
+    {
+      "repository": "gokadzev/Musify",
+      "packageName": "com.gokadzev.musify",
+      "reason": "repository",
+      "matchedId": "musify"
+    },
+    {
+      "repository": "vivizzz007/vivi-music",
+      "packageName": "com.vivi.vivimusic",
+      "reason": "repository",
+      "matchedId": "vivi-music"
+    },
+    {
+      "repository": "sameerasw/essentials",
+      "packageName": "com.sameerasw.essentials",
+      "reason": "repository",
+      "matchedId": "essentials"
+    },
+    {
+      "repository": "LUC4N3X/Levyra-deepsound",
+      "packageName": "com.luc4n3x.levyra",
+      "reason": "repository",
+      "matchedId": "levyra-deepsound"
+    },
+    {
+      "repository": "rumboalla/apkupdater",
+      "packageName": "com.apkupdater.ci",
+      "reason": "repository",
+      "matchedId": "apk-updater"
+    },
+    {
+      "repository": "FossifyOrg/Gallery",
+      "packageName": "org.fossify.gallery",
+      "reason": "repository",
+      "matchedId": "fossify-gallery"
+    },
+    {
+      "repository": "TomBursch/kitchenowl",
+      "packageName": "com.tombursch.kitchenowl",
+      "reason": "repository",
+      "matchedId": "kitchenowl"
+    },
+    {
+      "repository": "mpv-android/mpv-android",
+      "packageName": "is.xyz.mpv",
+      "reason": "repository",
+      "matchedId": "mpv-android"
+    },
+    {
+      "repository": "ybblab/Jiumi",
+      "packageName": "com.ybblab.jiumi",
+      "reason": "repository",
+      "matchedId": "jiumi"
+    },
+    {
+      "repository": "EchoMusicApp/Echo-Music",
+      "packageName": "echo.music.iad1tya",
+      "reason": "repository",
+      "matchedId": "echo-music"
+    },
+    {
+      "repository": "wgtunnel/android",
+      "packageName": "com.zaneschepke.wireguardautotunnel",
+      "reason": "repository",
+      "matchedId": "wg-tunnel"
+    },
+    {
+      "repository": "PaulWoitaschek/Voice",
+      "packageName": "de.ph1b.audiobook",
+      "reason": "repository",
+      "matchedId": "voice"
+    },
+    {
+      "repository": "deltazefiro/Amarok-Hider",
+      "packageName": "deltazero.amarok.foss",
+      "reason": "repository",
+      "matchedId": "amarok"
+    },
+    {
+      "repository": "PimpinPumpkin/Vela",
+      "packageName": "app.vela",
+      "reason": "repository",
+      "matchedId": "vela-maps"
+    },
+    {
+      "repository": "IacobIonut01/ReFra",
+      "packageName": "com.dot.gallery",
+      "reason": "repository",
+      "matchedId": "refra"
+    },
+    {
+      "repository": "spacecowboy/Feeder",
+      "packageName": "com.nononsenseapps.feeder",
+      "reason": "repository",
+      "matchedId": "feeder"
+    },
+    {
+      "repository": "pass-with-high-score/blockads-android",
+      "packageName": "app.pwhs.blockads",
+      "reason": "repository",
+      "matchedId": "blockads"
+    },
+    {
+      "repository": "wikimedia/apps-android-wikipedia",
+      "packageName": "org.wikipedia.alpha",
+      "reason": "repository",
+      "matchedId": "wikipedia"
+    },
+    {
+      "repository": "Apps2Samsung/Apps2Samsung",
+      "packageName": "nl.madebypatrick.apps2samsung",
+      "reason": "repository",
+      "matchedId": "apps2samsung"
+    },
+    {
+      "repository": "7723mod/NPatch",
+      "packageName": "top.nkbe.npatch",
+      "reason": "repository",
+      "matchedId": "npatch"
+    },
+    {
+      "repository": "anonfaded/FadCam",
+      "packageName": "com.fadcam",
+      "reason": "repository",
+      "matchedId": "fadcam"
+    },
+    {
+      "repository": "keymapperorg/KeyMapper",
+      "packageName": "io.github.sds100.keymapper",
+      "reason": "repository",
+      "matchedId": "key-mapper"
+    },
+    {
+      "repository": "marlboro-advance/mpvEx",
+      "packageName": "app.marlboroadvance.mpvex",
+      "reason": "repository",
+      "matchedId": "mpvex"
+    },
+    {
+      "repository": "InlitX/GymMane",
+      "packageName": "com.gymmane.app",
+      "reason": "repository",
+      "matchedId": "gymmane"
+    },
+    {
+      "repository": "lichess-org/mobile",
+      "packageName": "org.lichess.mobileV2",
+      "reason": "repository",
+      "matchedId": "lichess"
+    },
+    {
+      "repository": "WSTxda/QP-Gallery-Releases",
+      "packageName": "com.alensw.PicFolder",
+      "reason": "repository",
+      "matchedId": "quickpic-gallery-mod"
+    },
+    {
+      "repository": "kota-zo/Orpheon",
+      "packageName": "app.orpheon",
+      "reason": "repository",
+      "matchedId": "orpheon-myspoti"
+    },
+    {
+      "repository": "GeorgeXie2333/usque-app",
+      "packageName": "io.github.georgexie2333.usque",
+      "reason": "repository",
+      "matchedId": "usque"
+    },
+    {
+      "repository": "Xed-Editor/Xed-Editor",
+      "packageName": "com.rk.xededitor",
+      "reason": "repository",
+      "matchedId": "xed-editor"
+    },
+    {
+      "repository": "kitsumed/ShizuCallRecorder",
+      "packageName": "com.kitsumed.shizucallrecorder",
+      "reason": "repository",
+      "matchedId": "shizucallrecorder"
+    },
+    {
+      "repository": "HemantKArya/BloomeeTunes",
+      "packageName": "ls.bloomee.musicplayer",
+      "reason": "repository",
+      "matchedId": "bloomee"
+    },
+    {
+      "repository": "FossifyOrg/Calendar",
+      "packageName": "org.fossify.calendar",
+      "reason": "repository",
+      "matchedId": "fossify-calendar"
+    },
+    {
+      "repository": "prajwalch/TorrentSearch",
+      "packageName": "com.prajwalch.torrentsearch",
+      "reason": "repository",
+      "matchedId": "torrent-search"
+    },
+    {
+      "repository": "mhss1/MyBrain",
+      "packageName": "com.mhss.app.mybrain",
+      "reason": "repository",
+      "matchedId": "mybrain"
+    },
+    {
+      "repository": "TrianguloY/URLCheck",
+      "packageName": "com.trianguloy.urlchecker",
+      "reason": "repository",
+      "matchedId": "urlcheck"
+    },
+    {
+      "repository": "Jasonzhu1207/ZenConverter",
+      "packageName": "org.zenconverter.app",
+      "reason": "repository",
+      "matchedId": "zenconverter"
+    },
+    {
+      "repository": "UweTrottmann/SeriesGuide",
+      "packageName": "com.battlelancer.seriesguide",
+      "reason": "repository",
+      "matchedId": "seriesguide"
+    },
+    {
+      "repository": "pass-with-high-score/universal-installer",
+      "packageName": "app.pwhs.universalinstaller",
+      "reason": "repository",
+      "matchedId": "universal-installer"
+    },
+    {
+      "repository": "rawnaldclark/Stash",
+      "packageName": "com.stash.app",
+      "reason": "repository",
+      "matchedId": "stash"
+    },
+    {
+      "repository": "Hamza417/Inure",
+      "packageName": "app.simple.inure.play",
+      "reason": "repository",
+      "matchedId": "inure"
+    },
+    {
+      "repository": "meshtastic/Meshtastic-Android",
+      "packageName": "com.geeksville.mesh",
+      "reason": "repository",
+      "matchedId": "meshtastic-android"
+    },
+    {
+      "repository": "FossifyOrg/File-Manager",
+      "packageName": "org.fossify.filemanager",
+      "reason": "repository",
+      "matchedId": "fossify-file-manager"
+    },
+    {
+      "repository": "vega-org/vega-app",
+      "packageName": "com.vega",
+      "reason": "repository",
+      "matchedId": "vega-app"
+    },
+    {
+      "repository": "aeharding/voyager",
+      "packageName": "app.vger.voyager",
+      "reason": "repository",
+      "matchedId": "voyager"
+    },
+    {
+      "repository": "FriesI23/mhabit",
+      "packageName": "io.github.friesi23.mhabit",
+      "reason": "repository",
+      "matchedId": "mhabit"
+    },
+    {
+      "repository": "MuwMx/YumaPlayer",
+      "packageName": "re.muwmix.yumaplayer",
+      "reason": "repository",
+      "matchedId": "yumaplayer"
+    },
+    {
+      "repository": "nonbili/NouTube",
+      "packageName": "jp.nonbili.noutube",
+      "reason": "repository",
+      "matchedId": "noutube"
+    },
+    {
+      "repository": "mateusz-bak/openreads",
+      "packageName": "software.mdev.bookstracker",
+      "reason": "repository",
+      "matchedId": "openreads"
+    },
+    {
+      "repository": "FossifyOrg/Messages",
+      "packageName": "org.fossify.messages",
+      "reason": "repository",
+      "matchedId": "fossify-messages"
+    },
+    {
+      "repository": "Aryan-Raj3112/episteme",
+      "packageName": "com.aryan.reader.oss",
+      "reason": "repository",
+      "matchedId": "episteme"
+    },
+    {
+      "repository": "jean-voila/FeurStagram",
+      "packageName": "com.instagram.android",
+      "reason": "package",
+      "matchedId": "instagram-piko"
+    },
+    {
+      "repository": "dessalines/thumb-key",
+      "packageName": "com.dessalines.thumbkey",
+      "reason": "repository",
+      "matchedId": "thumb-key"
+    },
+    {
+      "repository": "nsh07/Tomato",
+      "packageName": "org.nsh07.pomodoro",
+      "reason": "repository",
+      "matchedId": "org.nsh07.pomodoro"
+    },
+    {
+      "repository": "AndroidCSOfficial/android-code-studio",
+      "packageName": "com.tom.rv2ide",
+      "reason": "repository",
+      "matchedId": "android-code-studio"
+    },
+    {
+      "repository": "mokshablr/gander",
+      "packageName": "com.arjun.gander",
+      "reason": "repository",
+      "matchedId": "gander"
+    },
+    {
+      "repository": "Pool-Of-Tears/Myne",
+      "packageName": "com.starry.myne",
+      "reason": "repository",
+      "matchedId": "myne"
+    },
+    {
+      "repository": "jocmp/capyreader",
+      "packageName": "com.capyreader.app",
+      "reason": "repository",
+      "matchedId": "capyreader"
+    },
+    {
+      "repository": "eddyizm/tempus",
+      "packageName": "com.eddyizm.degoogled.tempus",
+      "reason": "repository",
+      "matchedId": "tempus"
+    },
+    {
+      "repository": "AudileTeam/Audile",
+      "packageName": "com.mrsep.musicrecognizer",
+      "reason": "package",
+      "matchedId": "audile"
+    },
+    {
+      "repository": "InlitX/streak",
+      "packageName": "com.streak.app",
+      "reason": "repository",
+      "matchedId": "streak"
+    },
+    {
+      "repository": "openfoodfacts/smooth-app",
+      "packageName": "org.openfoodfacts.scanner",
+      "reason": "repository",
+      "matchedId": "smooth-app"
+    },
+    {
+      "repository": "Mahmud0808/TeleDrive",
+      "packageName": "com.drdisagree.teledrive",
+      "reason": "repository",
+      "matchedId": "teledrive"
+    },
+    {
+      "repository": "FossifyOrg/Phone",
+      "packageName": "org.fossify.phone",
+      "reason": "repository",
+      "matchedId": "phone"
+    },
+    {
+      "repository": "Acclorite/book-story",
+      "packageName": "ua.acclorite.book_story",
+      "reason": "repository",
+      "matchedId": "book-s-story"
+    },
+    {
+      "repository": "wasi-master/wmkeyboard",
+      "packageName": "com.wasimaster.wmkeyboard",
+      "reason": "repository",
+      "matchedId": "wmkeyboard"
+    },
+    {
+      "repository": "SimonSchubert/Kai",
+      "packageName": "com.inspiredandroid.kai",
+      "reason": "repository",
+      "matchedId": "kai"
+    },
+    {
+      "repository": "aleixrodriala/newtube",
+      "packageName": "io.github.aleixrodriala.arc",
+      "reason": "repository",
+      "matchedId": "newtube"
+    },
+    {
+      "repository": "Raival-e/Prism-File-Explorer",
+      "packageName": "com.raival.compose.file.explorer",
+      "reason": "repository",
+      "matchedId": "com.raival.compose.file.explorer"
+    },
+    {
+      "repository": "hushenghao/AndroidEasterEggs",
+      "packageName": "com.dede.android_eggs",
+      "reason": "repository",
+      "matchedId": "easter-eggs"
+    },
+    {
+      "repository": "RyanYuuki/AnymeX",
+      "packageName": "com.ryan.anymex",
+      "reason": "repository",
+      "matchedId": "anymex"
+    },
+    {
+      "repository": "LemmyNet/jerboa",
+      "packageName": "com.jerboa",
+      "reason": "repository",
+      "matchedId": "jerboa"
+    },
+    {
+      "repository": "Anthonyy232/Paperize",
+      "packageName": "com.anthonyla.paperize",
+      "reason": "repository",
+      "matchedId": "paperize"
+    },
+    {
+      "repository": "abdallahmehiz/mpvKt",
+      "packageName": "live.mehiz.mpvkt",
+      "reason": "repository",
+      "matchedId": "mpvkt"
+    },
+    {
+      "repository": "oxyroid/M3UAndroid",
+      "packageName": "com.m3u.smartphone",
+      "reason": "repository",
+      "matchedId": "m3uandroid"
+    },
+    {
+      "repository": "BlackyHawky/Clock",
+      "packageName": "com.best.deskclock",
+      "reason": "repository",
+      "matchedId": "clock"
+    },
+    {
+      "repository": "shub39/Grit",
+      "packageName": "com.shub39.grit",
+      "reason": "repository",
+      "matchedId": "grit"
+    },
+    {
+      "repository": "appsfolder/livebridge",
+      "packageName": "com.appsfolder.livebridge",
+      "reason": "repository",
+      "matchedId": "livebridge"
+    },
+    {
+      "repository": "nonbili/Nora",
+      "packageName": "jp.nonbili.nora",
+      "reason": "repository",
+      "matchedId": "nora"
+    },
+    {
+      "repository": "gujjwal00/avnc",
+      "packageName": "com.gaurav.avnc",
+      "reason": "repository",
+      "matchedId": "avnc"
+    },
+    {
+      "repository": "patzly/grocy-android",
+      "packageName": "xyz.zedler.patrick.grocy",
+      "reason": "repository",
+      "matchedId": "grocy-android"
+    },
+    {
+      "repository": "ArtefactApp/Artefact",
+      "packageName": "com.chethan616.clearpdf",
+      "reason": "repository",
+      "matchedId": "artefact"
+    },
+    {
+      "repository": "NiagaraLauncher/Niagara-Issues",
+      "packageName": "bitpit.launcher",
+      "reason": "package",
+      "matchedId": "niagara-revanced"
+    },
+    {
+      "repository": "sosauce/Chocola",
+      "packageName": "com.sosauce.cutemusic",
+      "reason": "repository",
+      "matchedId": "chocola"
+    },
+    {
+      "repository": "ahXN00/OwnTV",
+      "packageName": "tv.own.owntv",
+      "reason": "repository",
+      "matchedId": "owntv"
+    },
+    {
+      "repository": "caydey/ffshare",
+      "packageName": "com.caydey.ffshare",
+      "reason": "repository",
+      "matchedId": "ffshare"
+    },
+    {
+      "repository": "Yigder/Prism",
+      "packageName": "com.prism.music",
+      "reason": "repository",
+      "matchedId": "prism"
+    },
+    {
+      "repository": "Kin69/EasyNotes",
+      "packageName": "com.kin.easynotes",
+      "reason": "repository",
+      "matchedId": "easynotes"
+    },
+    {
+      "repository": "FossifyOrg/Voice-Recorder",
+      "packageName": "org.fossify.voicerecorder",
+      "reason": "repository",
+      "matchedId": "voice-recorder"
+    },
+    {
+      "repository": "mpvRex/REX-Player",
+      "packageName": "xyz.mpv.rex",
+      "reason": "repository",
+      "matchedId": "rex-player"
+    },
+    {
+      "repository": "leonlatsch/Photok",
+      "packageName": "dev.leonlatsch.photok",
+      "reason": "repository",
+      "matchedId": "photok"
+    },
+    {
+      "repository": "FossifyOrg/Music-Player",
+      "packageName": "org.fossify.musicplayer",
+      "reason": "repository",
+      "matchedId": "music-player"
+    },
+    {
+      "repository": "leekleak/traffic-light",
+      "packageName": "com.leekleak.trafficlight.lite",
+      "reason": "repository",
+      "matchedId": "traffic-light"
+    },
+    {
+      "repository": "FossifyOrg/Contacts",
+      "packageName": "org.fossify.contacts",
+      "reason": "repository",
+      "matchedId": "fossify-contacts"
+    },
+    {
+      "repository": "LinkoraApp/Linkora",
+      "packageName": "com.sakethh.linkora",
+      "reason": "repository",
+      "matchedId": "linkora"
+    },
+    {
+      "repository": "yashoncode/meetube",
+      "packageName": "io.yash.meetube",
+      "reason": "repository",
+      "matchedId": "meetube"
+    },
+    {
+      "repository": "xigua222/photoo",
+      "packageName": "com.photoo.app",
+      "reason": "repository",
+      "matchedId": "photoo"
+    },
+    {
+      "repository": "akaMrNagar/Mindful",
+      "packageName": "com.mindful.android",
+      "reason": "repository",
+      "matchedId": "mindful"
+    },
+    {
+      "repository": "JoshAtticus/Compressor",
+      "packageName": "compress.joshattic.us",
+      "reason": "repository",
+      "matchedId": "compressor"
+    },
+    {
+      "repository": "ghorbelhamdi/buddy-android",
+      "packageName": "app.buddy.mcp",
+      "reason": "repository",
+      "matchedId": "buddy-android"
+    },
+    {
+      "repository": "librefind/librefind",
+      "packageName": "com.jksalcedo.librefind",
+      "reason": "package",
+      "matchedId": "librefind"
+    },
+    {
+      "repository": "nsh07/WikiReader",
+      "packageName": "org.nsh07.wikireader",
+      "reason": "repository",
+      "matchedId": "org.nsh07.wikireader"
+    },
+    {
+      "repository": "mlmvpn/mlmvpn_android",
+      "packageName": "com.mlmvpn.scanner",
+      "reason": "repository",
+      "matchedId": "mlm-vpn"
+    },
+    {
+      "repository": "music-assistant/mobile-app",
+      "packageName": "io.music_assistant.client",
+      "reason": "repository",
+      "matchedId": "music-assistant-mobile-app"
+    },
+    {
+      "repository": "sheikhhaziq/gyawun_music",
+      "packageName": "com.jhelum.gyawun",
+      "reason": "repository",
+      "matchedId": "gyawun-music"
+    },
+    {
+      "repository": "Lelonio/Square",
+      "packageName": "dev.lelonio.square",
+      "reason": "repository",
+      "matchedId": "square"
+    },
+    {
+      "repository": "HatsuneMikuUwU/MikuBoxForAndroid",
+      "packageName": "top.uwu.mikubox",
+      "reason": "repository",
+      "matchedId": "mikubox"
+    },
+    {
+      "repository": "itsdrnoob/DataMonitor",
+      "packageName": "com.drnoob.datamonitor",
+      "reason": "repository",
+      "matchedId": "datamonitor"
+    },
+    {
+      "repository": "Karna14314/Pdf_Tools",
+      "packageName": "com.yourname.pdftoolkit",
+      "reason": "repository",
+      "matchedId": "pdf-tools"
+    },
+    {
+      "repository": "Kin69/Athena",
+      "packageName": "com.kin.athena",
+      "reason": "repository",
+      "matchedId": "athena"
+    },
+    {
+      "repository": "FossifyOrg/Launcher",
+      "packageName": "org.fossify.home",
+      "reason": "repository",
+      "matchedId": "fossify-launcher"
+    },
+    {
+      "repository": "kaajjo/LibreSudoku",
+      "packageName": "com.kaajjo.libresudoku",
+      "reason": "repository",
+      "matchedId": "libre-sudoku"
+    },
+    {
+      "repository": "FossifyOrg/Clock",
+      "packageName": "org.fossify.clock",
+      "reason": "repository",
+      "matchedId": "fossify-clock"
+    },
+    {
+      "repository": "Aliucord/Manager",
+      "packageName": "com.aliucord.manager",
+      "reason": "repository",
+      "matchedId": "aluicord-manager"
+    },
+    {
+      "repository": "T31n/YagniLauncher",
+      "packageName": "com.eblan.launcher",
+      "reason": "repository",
+      "matchedId": "yagnilauncher"
+    },
+    {
+      "repository": "sk2andy/candy-browser",
+      "packageName": "dev.sk2andy.materialbrowser",
+      "reason": "repository",
+      "matchedId": "candy-browser"
+    },
+    {
+      "repository": "FossifyOrg/Keyboard",
+      "packageName": "org.fossify.keyboard",
+      "reason": "repository",
+      "matchedId": "fossify-keyboard-beta"
+    },
+    {
+      "repository": "Musheer360/SwiftSlate",
+      "packageName": "com.musheer360.swiftslate",
+      "reason": "repository",
+      "matchedId": "swiftslate"
+    },
+    {
+      "repository": "Visual-Code-Space/Visual-Code-Space",
+      "packageName": "com.teixeira.vcspace",
+      "reason": "repository",
+      "matchedId": "visual-code-space"
+    },
+    {
+      "repository": "mardous/BoomingMusic",
+      "packageName": "com.mardous.booming",
+      "reason": "repository",
+      "matchedId": "booming-music"
+    },
+    {
+      "repository": "yuga-hashimoto/and-code",
+      "packageName": "com.yugahashimoto.andcode",
+      "reason": "repository",
+      "matchedId": "and-code"
+    },
+    {
+      "repository": "cameleonnbss/dolphy-enhanced",
+      "packageName": "com.droid.dolphy",
+      "reason": "package",
+      "matchedId": "dolphy"
+    },
+    {
+      "repository": "Oppzippy/OpenSCQ30",
+      "packageName": "com.oppzippy.openscq30",
+      "reason": "repository",
+      "matchedId": "openscq30"
+    },
+    {
+      "repository": "axiel7/AniHyou-android",
+      "packageName": "com.axiel7.anihyou",
+      "reason": "repository",
+      "matchedId": "anihyou"
+    },
+    {
+      "repository": "ColdP/HyperChanger",
+      "packageName": "btm.m.os4.systemuihook",
+      "reason": "repository",
+      "matchedId": "hyperchanger"
+    },
+    {
+      "repository": "Giton22/kyllene",
+      "packageName": "dev.herald.android",
+      "reason": "repository",
+      "matchedId": "kyllene"
+    },
+    {
+      "repository": "zhanghai/Untracker",
+      "packageName": "me.zhanghai.android.untracker",
+      "reason": "repository",
+      "matchedId": "untracker"
+    },
+    {
+      "repository": "d4rken-org/octi",
+      "packageName": "eu.darken.octi",
+      "reason": "repository",
+      "matchedId": "octi"
+    },
+    {
+      "repository": "Eul45/omni-search",
+      "packageName": "com.omnisearch.app",
+      "reason": "repository",
+      "matchedId": "omni-search"
+    },
+    {
+      "repository": "amugofjava/anytime_podcast_player",
+      "packageName": "uk.me.amugofjava.anytime",
+      "reason": "repository",
+      "matchedId": "anytime-podcast-player"
+    },
+    {
+      "repository": "acszo/Redomi",
+      "packageName": "com.acszo.redomi.repo",
+      "reason": "repository",
+      "matchedId": "redomi"
+    },
+    {
+      "repository": "w2sv/FileNavigator",
+      "packageName": "com.w2sv.filenavigator",
+      "reason": "repository",
+      "matchedId": "file-navigator"
+    },
+    {
+      "repository": "bmx666/android-appcachecleaner",
+      "packageName": "com.github.bmx666.appcachecleaner",
+      "reason": "repository",
+      "matchedId": "app-cachecleaner"
+    },
+    {
+      "repository": "winebox64/winlator",
+      "packageName": "com.winlator",
+      "reason": "package",
+      "matchedId": "winlator"
+    },
+    {
+      "repository": "shibaFoss/AIO-Video-Downloader",
+      "packageName": "com.aio.video_downloader",
+      "reason": "repository",
+      "matchedId": "aio-video-downloader"
+    },
+    {
+      "repository": "jherkenhoff/qalculate-android",
+      "packageName": "com.jherkenhoff.qalculate",
+      "reason": "repository",
+      "matchedId": "qalculate-android"
+    },
+    {
+      "repository": "leanbitlab-org/LtvLauncher",
+      "packageName": "com.leanbitlab.ltvL",
+      "reason": "repository",
+      "matchedId": "ltvlauncher"
+    },
+    {
+      "repository": "tribixbite/CleverKeys",
+      "packageName": "tribixbite.cleverkeys",
+      "reason": "repository",
+      "matchedId": "cleverkeys"
+    },
+    {
+      "repository": "FossifyOrg/Notes",
+      "packageName": "org.fossify.notes",
+      "reason": "repository",
+      "matchedId": "fossify-notes"
+    },
+    {
+      "repository": "aunchagaonkar/NetworkSwitch",
+      "packageName": "com.supernova.networkswitch",
+      "reason": "package",
+      "matchedId": "network-switch"
+    },
+    {
+      "repository": "TJYSunset/Phocid",
+      "packageName": "org.sunsetware.phocid",
+      "reason": "repository",
+      "matchedId": "phocid"
+    },
+    {
+      "repository": "smartscanapp/smartscan-android",
+      "packageName": "com.fpf.smartscan",
+      "reason": "repository",
+      "matchedId": "smartscan"
+    },
+    {
+      "repository": "FossifyOrg/Camera",
+      "packageName": "org.fossify.camera",
+      "reason": "repository",
+      "matchedId": "fossify-camera"
+    },
+    {
+      "repository": "GPLaider/Ventoid",
+      "packageName": "com.ventoid.app",
+      "reason": "repository",
+      "matchedId": "ventoid"
+    },
+    {
+      "repository": "biplobsd/running_services_monitor",
+      "packageName": "me.biplobsd.rsm",
+      "reason": "repository",
+      "matchedId": "running-services-monitor"
+    },
+    {
+      "repository": "GeorgeClensy/Escape-Launcher",
+      "packageName": "com.geecee.escapelauncher",
+      "reason": "repository",
+      "matchedId": "escape-launcher"
+    },
+    {
+      "repository": "RBN-Apps/Quick-Tile-Settings",
+      "packageName": "com.rbn.qtsettings",
+      "reason": "repository",
+      "matchedId": "quick-tile-settings"
+    },
+    {
+      "repository": "daryan044/tessera-linux",
+      "packageName": "com.daryan.tessera",
+      "reason": "repository",
+      "matchedId": "tessera-linux"
+    },
+    {
+      "repository": "qpst4/XGesture",
+      "packageName": "com.slideindex.app",
+      "reason": "repository",
+      "matchedId": "xgesture"
+    },
+    {
+      "repository": "coreply/coreply",
+      "packageName": "app.coreply.coreplyapp",
+      "reason": "repository",
+      "matchedId": "coreply"
+    },
+    {
+      "repository": "FossifyOrg/Calculator",
+      "packageName": "org.fossify.math",
+      "reason": "repository",
+      "matchedId": "fossify-calculator"
+    },
+    {
+      "repository": "Senzme/NFile",
+      "packageName": "com.rubex.nfile",
+      "reason": "repository",
+      "matchedId": "nfile"
+    },
+    {
+      "repository": "lotusprey/otraku",
+      "packageName": "com.otraku.app",
+      "reason": "repository",
+      "matchedId": "otraku"
+    },
+    {
+      "repository": "niki914/zafiro",
+      "packageName": "com.niki914.zafiro",
+      "reason": "repository",
+      "matchedId": "zafiro"
+    },
+    {
+      "repository": "madkongo/CallVault",
+      "packageName": "com.baba.callvault",
+      "reason": "repository",
+      "matchedId": "callvault"
+    },
+    {
+      "repository": "Cocolalilal/LastChat",
+      "packageName": "lastchat.rikkafork.cocolal",
+      "reason": "repository",
+      "matchedId": "lastchat"
+    },
+    {
+      "repository": "maazm7d/TermuxHub",
+      "packageName": "com.maazm7d.termuxhub",
+      "reason": "repository",
+      "matchedId": "termuxhub"
+    },
+    {
+      "repository": "REBEL-ROOT/omni-browser",
+      "packageName": "com.rebelroot.omni",
+      "reason": "repository",
+      "matchedId": "omni-browser"
+    },
+    {
+      "repository": "leon-cleaning-services/leon",
+      "packageName": "com.svenjacobs.app.leon",
+      "reason": "repository",
+      "matchedId": "leon"
+    },
+    {
+      "repository": "FliegendeWurst/TriliumDroid",
+      "packageName": "eu.fliegendewurst.triliumdroid",
+      "reason": "repository",
+      "matchedId": "triliumdroid"
+    },
+    {
+      "repository": "DennisBauer/RecurringExpenseTracker",
+      "packageName": "de.dbauer.expensetracker",
+      "reason": "repository",
+      "matchedId": "recurringexpensetracker"
+    },
+    {
+      "repository": "UmerCodez/DroidPad",
+      "packageName": "com.github.umer0586.droidpad",
+      "reason": "repository",
+      "matchedId": "droid-pad"
+    },
+    {
+      "repository": "WirelessAlien/MovieDB",
+      "packageName": "com.wirelessalien.android.moviedb",
+      "reason": "repository",
+      "matchedId": "moviedb"
+    },
+    {
+      "repository": "DenserMeerkat/June",
+      "packageName": "com.denser.june",
+      "reason": "repository",
+      "matchedId": "june"
+    },
+    {
+      "repository": "Khh-vu/wifi-password-manager",
+      "packageName": "io.github.wifi_password_manager",
+      "reason": "repository",
+      "matchedId": "wifi-password-manager"
+    },
+    {
+      "repository": "KillerInk/FreeDcam",
+      "packageName": "troop.com.freedcam",
+      "reason": "repository",
+      "matchedId": "freedcam"
+    },
+    {
+      "repository": "Elnix90/Dragon-Launcher",
+      "packageName": "org.elnix.dragonlauncher",
+      "reason": "repository",
+      "matchedId": "dragon-launcher"
+    },
+    {
+      "repository": "Arusaky/Dynamic-Island-",
+      "packageName": "com.akira.island",
+      "reason": "package",
+      "matchedId": "dynamic-island"
+    },
+    {
+      "repository": "2bllw8/anemo",
+      "packageName": "exe.bbllw8.anemo",
+      "reason": "repository",
+      "matchedId": "anemo"
+    },
+    {
+      "repository": "FossifyOrg/Paint",
+      "packageName": "org.fossify.paint",
+      "reason": "repository",
+      "matchedId": "fossify-paint"
+    },
+    {
+      "repository": "rajendra7169/blazify",
+      "packageName": "com.blazify.music",
+      "reason": "repository",
+      "matchedId": "blazify"
+    },
+    {
+      "repository": "luantak/FokusLauncher",
+      "packageName": "io.github.luantak.fokuslauncher",
+      "reason": "repository",
+      "matchedId": "fokus-launcher"
+    },
+    {
+      "repository": "bonfiglioalessio/openLauncher",
+      "packageName": "io.github.bonfiglioalessio.openlauncher",
+      "reason": "repository",
+      "matchedId": "openlauncher"
+    },
+    {
+      "repository": "sosauce/Vanilla",
+      "packageName": "com.sosauce.cutecalc",
+      "reason": "repository",
+      "matchedId": "vanilla"
+    },
+    {
+      "repository": "N-Zik-Group/N-Zik",
+      "packageName": "com.nevar.nzik",
+      "reason": "repository",
+      "matchedId": "n-zik"
+    },
+    {
+      "repository": "the-geeky-couldron/waypoint",
+      "packageName": "com.waypoint.app",
+      "reason": "repository",
+      "matchedId": "waypoint"
+    },
+    {
+      "repository": "w2sv/WiFi-Widget",
+      "packageName": "com.w2sv.wifiwidget",
+      "reason": "repository",
+      "matchedId": "wifi-widget"
+    },
+    {
+      "repository": "hddq/restoid",
+      "packageName": "io.github.hddq.restoid",
+      "reason": "repository",
+      "matchedId": "restoid"
+    },
+    {
+      "repository": "kaleedtc/Privacium",
+      "packageName": "com.kaleedtc.privacium",
+      "reason": "repository",
+      "matchedId": "privacium"
+    },
+    {
+      "repository": "bernaferrari/SDKMonitor",
+      "packageName": "com.bernaferrari.sdkmonitor",
+      "reason": "repository",
+      "matchedId": "sdk-monitor"
+    },
+    {
+      "repository": "MateusRodCosta/SaveLocally",
+      "packageName": "com.mateusrodcosta.apps.share2storage",
+      "reason": "repository",
+      "matchedId": "savelocally"
+    },
+    {
+      "repository": "sayampy/deepdenoiser",
+      "packageName": "com.sayampy.deepdenoiser",
+      "reason": "repository",
+      "matchedId": "deepdenoiser"
+    },
+    {
+      "repository": "nylxar/curium",
+      "packageName": "com.nylxar.curium.stable",
+      "reason": "repository",
+      "matchedId": "curium"
+    },
+    {
+      "repository": "hxreborn/punch-hole-download-progress",
+      "packageName": "eu.hxreborn.phdp",
+      "reason": "repository",
+      "matchedId": "punch-hole-download-progress"
+    },
+    {
+      "repository": "StellarSand/IYPS",
+      "packageName": "com.iyps",
+      "reason": "repository",
+      "matchedId": "iyps"
+    },
+    {
+      "repository": "Eslamasabry/opencode-mobile-next",
+      "packageName": "io.github.eslamasabry.opencode_mobile",
+      "reason": "repository",
+      "matchedId": "opencode-mobile"
+    },
+    {
+      "repository": "pachli/pachli-android",
+      "packageName": "app.pachli",
+      "reason": "repository",
+      "matchedId": "pachli-for-mastodon"
+    },
+    {
+      "repository": "inventory69/simple-notes-sync",
+      "packageName": "dev.dettmer.simplenotes",
+      "reason": "repository",
+      "matchedId": "simple-notes-sync"
+    },
+    {
+      "repository": "dominikmuellr/trudido",
+      "packageName": "com.trudido.app",
+      "reason": "repository",
+      "matchedId": "com.trudido.app"
+    },
+    {
+      "repository": "vishaltelangre/NerdCalci",
+      "packageName": "com.vishaltelangre.nerdcalci",
+      "reason": "repository",
+      "matchedId": "nerdcalci"
+    },
+    {
+      "repository": "sidhant947/Wallet",
+      "packageName": "com.sidhant.wallet",
+      "reason": "repository",
+      "matchedId": "wallet"
+    },
+    {
+      "repository": "metabrainz/listenbrainz-mobile",
+      "packageName": "org.listenbrainz.android",
+      "reason": "repository",
+      "matchedId": "listenbrainz"
+    },
+    {
+      "repository": "yamin8000/freeDictionaryApp",
+      "packageName": "io.github.yamin8000.owl",
+      "reason": "repository",
+      "matchedId": "free-dictionary"
+    },
+    {
+      "repository": "ritesh-kanwar/Cashiro",
+      "packageName": "com.ritesh.cashiro",
+      "reason": "repository",
+      "matchedId": "cashiro"
+    },
+    {
+      "repository": "BioHazard786/Alternate",
+      "packageName": "com.lulu786.Alternate",
+      "reason": "repository",
+      "matchedId": "alternate"
+    },
+    {
+      "repository": "Bn5prS/Photon_Gallery",
+      "packageName": "com.inferno.gallery",
+      "reason": "repository",
+      "matchedId": "photon-gallery"
+    },
+    {
+      "repository": "hxreborn/playstore-adblock",
+      "packageName": "eu.hxreborn.gplayadblock",
+      "reason": "repository",
+      "matchedId": "playstore-adblock"
+    },
+    {
+      "repository": "Moustachauve/WLED-App",
+      "packageName": "ca.cgagnier.wlednativeandroid",
+      "reason": "repository",
+      "matchedId": "wled"
+    },
+    {
+      "repository": "kaleedtc/Nitterium",
+      "packageName": "com.kaleedtc.nitterium",
+      "reason": "repository",
+      "matchedId": "nitterium"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/com.niki914.zafiro",
+      "packageName": "com.niki914.zafiro",
+      "reason": "package",
+      "matchedId": "zafiro"
+    },
+    {
+      "repository": "FlappyRecreator/FlappyB64bitAndroid",
+      "packageName": "com.flappybird.recreation",
+      "reason": "repository",
+      "matchedId": "flappybird"
+    },
+    {
+      "repository": "hxreborn/biometric-bypass",
+      "packageName": "eu.rafareborn.biometricbypass",
+      "reason": "repository",
+      "matchedId": "biometric-bypass"
+    },
+    {
+      "repository": "Boostryx/getter",
+      "packageName": "com.getter",
+      "reason": "repository",
+      "matchedId": "getter"
+    },
+    {
+      "repository": "vbresan/HealthyBatteryCharging",
+      "packageName": "biz.binarysolutions.healthybatterycharging",
+      "reason": "repository",
+      "matchedId": "healthy-battery-charging"
+    },
+    {
+      "repository": "maneeshacooray/Gitling",
+      "packageName": "com.maneeshacooray.gitling",
+      "reason": "repository",
+      "matchedId": "gitling"
+    },
+    {
+      "repository": "nourddinak/BandLock",
+      "packageName": "com.nourddinak.bandlock",
+      "reason": "repository",
+      "matchedId": "bandlock"
+    },
+    {
+      "repository": "dhilipmpms/NovaDial",
+      "packageName": "com.novadial.phone",
+      "reason": "repository",
+      "matchedId": "novadial"
+    },
+    {
+      "repository": "TeamAuraMusic/AuraMusic",
+      "packageName": "com.auramusic.app",
+      "reason": "repository",
+      "matchedId": "auramusic-tv"
+    },
+    {
+      "repository": "cybruGhost/Cubic-Music",
+      "packageName": "com.Cubic.music",
+      "reason": "repository",
+      "matchedId": "cubic-music"
+    },
+    {
+      "repository": "OpenAppsLabs/Jotter",
+      "packageName": "com.openappslabs.jotter",
+      "reason": "repository",
+      "matchedId": "jotter"
+    },
+    {
+      "repository": "inkappdev/ink-music",
+      "packageName": "app.ink.music",
+      "reason": "repository",
+      "matchedId": "ink-music"
+    },
+    {
+      "repository": "sameerasw/essentials-wear",
+      "packageName": "com.sameerasw.essentials",
+      "reason": "package",
+      "matchedId": "essentials"
+    },
+    {
+      "repository": "SysAdminDoc/CallShield",
+      "packageName": "com.sysadmindoc.callshield",
+      "reason": "repository",
+      "matchedId": "callshield"
+    },
+    {
+      "repository": "Hotaro26/gabi",
+      "packageName": "com.material.downloader",
+      "reason": "repository",
+      "matchedId": "gabi-downloader"
+    },
+    {
+      "repository": "mvmike/min-cal-widget",
+      "packageName": "cat.mvmike.minimalcalendarwidget",
+      "reason": "repository",
+      "matchedId": "min-cal-widget"
+    },
+    {
+      "repository": "Giuig/auraninja",
+      "packageName": "io.github.giuig.auraninja",
+      "reason": "repository",
+      "matchedId": "auraninja"
+    },
+    {
+      "repository": "googol-apps/OnePlayer",
+      "packageName": "com.googol.android.apps.oneplayer",
+      "reason": "repository",
+      "matchedId": "one-player"
+    },
+    {
+      "repository": "sampple-korea/dynamicisland",
+      "packageName": "dev.android.dynamicisland",
+      "reason": "repository",
+      "matchedId": "dynamicisland"
+    },
+    {
+      "repository": "matthew777777/RawLens",
+      "packageName": "com.matthew.rawlens",
+      "reason": "repository",
+      "matchedId": "rawlens"
+    },
+    {
+      "repository": "Chill-Astro/FOSS-Root-Checker",
+      "packageName": "foss.chillastro.root.checker.offline",
+      "reason": "repository",
+      "matchedId": "root-checker"
+    },
+    {
+      "repository": "the-mskd-dev/Flux",
+      "packageName": "com.mskd.flux",
+      "reason": "repository",
+      "matchedId": "flux"
+    },
+    {
+      "repository": "boxlabss/HexDroid",
+      "packageName": "com.boxlabs.hexdroid",
+      "reason": "repository",
+      "matchedId": "hexdroid"
+    },
+    {
+      "repository": "AdamGuidarini/MediTrak",
+      "packageName": "projects.medicationtracker",
+      "reason": "repository",
+      "matchedId": "meditrak"
+    },
+    {
+      "repository": "Shahdullah/NomaTune",
+      "packageName": "com.shahdullah.nomatune",
+      "reason": "repository",
+      "matchedId": "nomatune"
+    },
+    {
+      "repository": "tokn-authenticator/tokn",
+      "packageName": "me.diamondforge.tokn",
+      "reason": "package",
+      "matchedId": "tokn"
+    },
+    {
+      "repository": "hxreborn/amznkiller",
+      "packageName": "eu.hxreborn.amznkiller",
+      "reason": "repository",
+      "matchedId": "amznkiller"
+    },
+    {
+      "repository": "rgsekai/sekai-tune",
+      "packageName": "moe.rgsekai.sekaitune",
+      "reason": "repository",
+      "matchedId": "sekai-tune"
+    },
+    {
+      "repository": "Aryan447/mpvium",
+      "packageName": "app.aryan447.mpvium",
+      "reason": "repository",
+      "matchedId": "mpvium"
+    },
+    {
+      "repository": "IamAndelib/Tally-android",
+      "packageName": "app.tally.expenses",
+      "reason": "repository",
+      "matchedId": "tally-android"
+    },
+    {
+      "repository": "pewaru-333/ShikiApp",
+      "packageName": "org.application.shikiapp",
+      "reason": "repository",
+      "matchedId": "shikiapp"
+    },
+    {
+      "repository": "Alchemist-Aloha/StashFlow",
+      "packageName": "io.github.alchemistaloha.stashflow",
+      "reason": "repository",
+      "matchedId": "stashflow"
+    },
+    {
+      "repository": "ElDavoo/ylih",
+      "packageName": "it.eldavo.ylih",
+      "reason": "repository",
+      "matchedId": "ylih"
+    },
+    {
+      "repository": "OpenAppsLabs/5G",
+      "packageName": "com.openappslabs.fiveg",
+      "reason": "repository",
+      "matchedId": "5g"
+    },
+    {
+      "repository": "nonbili/Nori",
+      "packageName": "jp.nonbili.nori",
+      "reason": "repository",
+      "matchedId": "nori"
+    },
+    {
+      "repository": "Ivorisnoob/OpenStream",
+      "packageName": "com.ivor.openstream",
+      "reason": "repository",
+      "matchedId": "openstream"
+    },
+    {
+      "repository": "P6g9YHK6/Miroir",
+      "packageName": "com.miroir",
+      "reason": "repository",
+      "matchedId": "miroir"
+    },
+    {
+      "repository": "AsukaAzure/Linksi",
+      "packageName": "com.linksi.app",
+      "reason": "repository",
+      "matchedId": "linksi"
+    },
+    {
+      "repository": "Mahmud0808/XMorphClock",
+      "packageName": "com.drdisagree.xmorphclock",
+      "reason": "repository",
+      "matchedId": "xmorphclock"
+    },
+    {
+      "repository": "Harshshah6/SaavnMp3-Android",
+      "packageName": "com.harsh.shah.saavnmp3",
+      "reason": "repository",
+      "matchedId": "jio-savan"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/com.waenhancer",
+      "packageName": "com.waenhancer",
+      "reason": "package",
+      "matchedId": "oe-gh-1408750624"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/com.forbidad4tieba.hook",
+      "packageName": "com.forbidad4tieba.hook",
+      "reason": "package",
+      "matchedId": "oe-gh-1181492063"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/tn.loukious.facebookappadsremover",
+      "packageName": "tn.loukious.facebookappadsremover",
+      "reason": "package",
+      "matchedId": "oe-gh-1189810376"
+    },
+    {
+      "repository": "Markel15/FlowState",
+      "packageName": "com.markel.flowstate",
+      "reason": "repository",
+      "matchedId": "flowstate"
+    },
+    {
+      "repository": "OpenAppsLabs/Coffee",
+      "packageName": "com.openappslabs.coffee",
+      "reason": "repository",
+      "matchedId": "coffee-openappslabs"
+    },
+    {
+      "repository": "BOTPanzer/Coon-Gallery",
+      "packageName": "com.botpa.turbophotos",
+      "reason": "repository",
+      "matchedId": "coon-gallery"
+    },
+    {
+      "repository": "Fandroid745/Open-notes",
+      "packageName": "com.opennotes",
+      "reason": "package",
+      "matchedId": "android-dex"
+    },
+    {
+      "repository": "gtxPrime/Mind-Mint",
+      "packageName": "com.gxdevs.mindmint",
+      "reason": "repository",
+      "matchedId": "mind-mint"
+    },
+    {
+      "repository": "DottoXD/NetManager",
+      "packageName": "pw.dotto.netmanager.foss",
+      "reason": "repository",
+      "matchedId": "netmanager"
+    },
+    {
+      "repository": "jrs8205/Device-Watch",
+      "packageName": "org.jarsi.devicewatch",
+      "reason": "repository",
+      "matchedId": "device-watch"
+    },
+    {
+      "repository": "uukjtisa/filet",
+      "packageName": "dev.niccc2007.filet",
+      "reason": "repository",
+      "matchedId": "filet"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/com.jiguro.bettervia",
+      "packageName": "com.jiguro.bettervia",
+      "reason": "package",
+      "matchedId": "oe-gh-1078820335"
+    },
+    {
+      "repository": "saroo98/klipino",
+      "packageName": "app.klipino",
+      "reason": "repository",
+      "matchedId": "klipino"
+    },
+    {
+      "repository": "sawaransh/LilacFiles",
+      "packageName": "in.sawaransh.lilacfiles",
+      "reason": "repository",
+      "matchedId": "lilacfiles"
+    },
+    {
+      "repository": "Hotaro26/Mascot",
+      "packageName": "com.hotaro.mascot",
+      "reason": "repository",
+      "matchedId": "mascot"
+    },
+    {
+      "repository": "hxreborn/PixelInjector",
+      "packageName": "eu.hxreborn.pixelinjector",
+      "reason": "repository",
+      "matchedId": "pixelinjector"
+    },
+    {
+      "repository": "aman-nitb-cse/Aurex-Browser",
+      "packageName": "com.aurex.browser",
+      "reason": "repository",
+      "matchedId": "aurex-browser"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/io.github.soclear.oneuix",
+      "packageName": "io.github.soclear.oneuix",
+      "reason": "package",
+      "matchedId": "oe-gh-1176018413"
+    },
+    {
+      "repository": "groversam1211-ux/Onyx",
+      "packageName": "io.github.groversam.onyx",
+      "reason": "repository",
+      "matchedId": "onyx"
+    },
+    {
+      "repository": "Onesoulmoon/Terminus",
+      "packageName": "com.necroware.terminusplayer",
+      "reason": "repository",
+      "matchedId": "terminus"
+    },
+    {
+      "repository": "samyyy2311/CassetteCat",
+      "packageName": "in.caffeinelabs.cassettecat",
+      "reason": "repository",
+      "matchedId": "cassettecat"
+    },
+    {
+      "repository": "aiyu-ayaan/Findex",
+      "packageName": "com.aiyu.findex",
+      "reason": "repository",
+      "matchedId": "findex"
+    },
+    {
+      "repository": "bisnorgit/Bisnor",
+      "packageName": "com.hnn.bisnor",
+      "reason": "package",
+      "matchedId": "bisnor"
+    },
+    {
+      "repository": "Moncada25/fun-phone",
+      "packageName": "com.bookverse.contacts.community",
+      "reason": "repository",
+      "matchedId": "fun-phone"
+    },
+    {
+      "repository": "m00sfett/KeepADB",
+      "packageName": "de.hohnepeople.keepadb",
+      "reason": "repository",
+      "matchedId": "keepadb"
+    },
+    {
+      "repository": "OksigeniaSL/oksigenia-sos",
+      "packageName": "com.oksigenia.oksigenia_sos",
+      "reason": "repository",
+      "matchedId": "oksigenia-sos"
+    },
+    {
+      "repository": "Leekin2/XGoogle",
+      "packageName": "io.github.leekin2.xapps",
+      "reason": "package",
+      "matchedId": "oe-gh-1441059183"
+    },
+    {
+      "repository": "sunilpaulmathew/Weather",
+      "packageName": "in.sunilpaulmathew.weatherwidget",
+      "reason": "repository",
+      "matchedId": "weather"
+    },
+    {
+      "repository": "DarkAspect1/Lucid-Alarm",
+      "packageName": "com.lucid.alarm",
+      "reason": "repository",
+      "matchedId": "lucid-alarm"
+    },
+    {
+      "repository": "kurixutian/OreoTunes",
+      "packageName": "com.kurixutian.oreotunes",
+      "reason": "repository",
+      "matchedId": "oreotunes"
+    },
+    {
+      "repository": "Hotaro26/miko",
+      "packageName": "com.miko.reader",
+      "reason": "repository",
+      "matchedId": "miko"
+    },
+    {
+      "repository": "Balajitechlabs/quickdash",
+      "packageName": "com.balajitechlabs.quickdash.foss",
+      "reason": "repository",
+      "matchedId": "quickdash"
+    },
+    {
+      "repository": "tpxlegend/MOME-Movies",
+      "packageName": "com.tpxstudio.mome",
+      "reason": "repository",
+      "matchedId": "mome-tv"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/Telegram.Speed.Hook",
+      "packageName": "Telegram.Speed.Hook",
+      "reason": "package",
+      "matchedId": "oe-gh-922012660"
+    },
+    {
+      "repository": "dhilipmpms/SOS-alerter",
+      "packageName": "org.sosalerter.app",
+      "reason": "repository",
+      "matchedId": "sos-alerter"
+    },
+    {
+      "repository": "Mobilelegends74/XPL-EX",
+      "packageName": "eu.faircode.xlua",
+      "reason": "package",
+      "matchedId": "xprivacylua-selena"
+    },
+    {
+      "repository": "deepanjanxyz/notepad",
+      "packageName": "com.deepanjanxyz.notepad",
+      "reason": "repository",
+      "matchedId": "notepad"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/dev.fzer0x.pokegocontrole",
+      "packageName": "dev.fzer0x.pokegocontrole",
+      "reason": "package",
+      "matchedId": "oe-gh-1188647555"
+    },
+    {
+      "repository": "RajnishOne/linklift",
+      "packageName": "com.rjnsdev.linklift.app",
+      "reason": "repository",
+      "matchedId": "linklift"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/io.github.wlmosv_png.tgautosign",
+      "packageName": "io.github.wlmosv_png.tgautosign",
+      "reason": "package",
+      "matchedId": "oe-gh-1360533171"
+    },
+    {
+      "repository": "FanFeast/anonpdf",
+      "packageName": "io.github.fanfeast.anonpdf",
+      "reason": "repository",
+      "matchedId": "anonpdf"
+    },
+    {
+      "repository": "azrim/boorusphere",
+      "packageName": "io.chaldeaprjkt.boorusphere",
+      "reason": "package",
+      "matchedId": "boorusphere"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/io.github.soclear.edgex",
+      "packageName": "io.github.soclear.edgex",
+      "reason": "package",
+      "matchedId": "oe-gh-1164395602"
+    },
+    {
+      "repository": "LinDevHard/sakuro",
+      "packageName": "com.rinwave.sakuro",
+      "reason": "repository",
+      "matchedId": "sakuro"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/moe.lyniko.hiderecent",
+      "packageName": "moe.lyniko.hiderecent",
+      "reason": "package",
+      "matchedId": "oe-gh-791109345"
+    },
+    {
+      "repository": "Aniraku/Aniraku-App",
+      "packageName": "aniraku.anime.app",
+      "reason": "repository",
+      "matchedId": "aniraku"
+    },
+    {
+      "repository": "woshicado/circle-to-share",
+      "packageName": "eu.woshicado.circletoshare",
+      "reason": "repository",
+      "matchedId": "circle-to-share"
+    },
+    {
+      "repository": "smartworldarafath/Local-AI",
+      "packageName": "lastchat.rikkafork.cocolal",
+      "reason": "package",
+      "matchedId": "lastchat"
+    },
+    {
+      "repository": "GlobalTechInfo/RedTerm",
+      "packageName": "com.redtermapp",
+      "reason": "repository",
+      "matchedId": "redterm"
+    },
+    {
+      "repository": "fahitakrim/my-artifacts",
+      "packageName": "com.arunk140.inputmethod.latin",
+      "reason": "package",
+      "matchedId": "oe-gh-836734298"
+    },
+    {
+      "repository": "Afnas-shan/teleport",
+      "packageName": "app.mocklocation",
+      "reason": "repository",
+      "matchedId": "teleport"
+    },
+    {
+      "repository": "sumon317/OpenFile",
+      "packageName": "com.openfile.manager",
+      "reason": "repository",
+      "matchedId": "openfile"
+    },
+    {
+      "repository": "Xposed-Modules-Repo/cn.tinyhai.ban_uninstall",
+      "packageName": "cn.tinyhai.ban_uninstall",
+      "reason": "package",
+      "matchedId": "oe-gh-778709944"
+    },
+    {
+      "repository": "riyadmondol2006/WakeNudge",
+      "packageName": "com.riyadm.wakenudge",
+      "reason": "repository",
+      "matchedId": "wakenudge"
+    },
+    {
+      "repository": "chmouel/noise-timer",
+      "packageName": "com.chmouel.noisetimer",
+      "reason": "repository",
+      "matchedId": "noise-timer"
+    },
+    {
+      "repository": "abhinaykuma/aerofiles",
+      "packageName": "com.expressive.files",
+      "reason": "repository",
+      "matchedId": "aerofiles"
+    },
+    {
+      "repository": "NNazuna/nna-clicker",
+      "packageName": "com.nnazuna.nnaclicker",
+      "reason": "repository",
+      "matchedId": "nna-clicker"
+    },
+    {
+      "repository": "jeiel85/flux-hourglass-android",
+      "packageName": "com.flux.hourglass",
+      "reason": "repository",
+      "matchedId": "flux-hourglass-android"
+    },
+    {
+      "repository": "Zykrave/ToolixHub",
+      "packageName": "com.zykrave.toolixhub",
+      "reason": "repository",
+      "matchedId": "toolixhub"
+    },
+    {
+      "repository": "OxoGhost01/HexaPlayer",
+      "packageName": "com.oxoghost.hexaplayer",
+      "reason": "repository",
+      "matchedId": "hexaplayer"
+    },
+    {
+      "repository": "cgens67/avidtune",
+      "packageName": "com.cgens67.avidtune",
+      "reason": "repository",
+      "matchedId": "avidtune"
+    },
+    {
+      "repository": "pawjects/PawGram",
+      "packageName": "com.instagram.android",
+      "reason": "package",
+      "matchedId": "instagram-piko"
+    },
+    {
+      "repository": "GoD444v/Jukebox",
+      "packageName": "jukebox.music",
+      "reason": "repository",
+      "matchedId": "jukebox"
+    },
+    {
+      "repository": "AlexJamesHQ/Apple-Music",
+      "packageName": "com.alexjames.applemusic",
+      "reason": "repository",
+      "matchedId": "apple-music"
+    },
+    {
+      "repository": "Zykrave/Anirumy",
+      "packageName": "com.zykrave.anirumy",
+      "reason": "repository",
+      "matchedId": "anirumy"
+    },
+    {
+      "repository": "riyadmondol2006/Wayneedle",
+      "packageName": "app.wayneedle",
+      "reason": "repository",
+      "matchedId": "wayneedle"
+    },
+    {
+      "repository": "mirconegri/LifeOsApp",
+      "packageName": "com.mylifeos.app",
+      "reason": "repository",
+      "matchedId": "lifeos"
+    },
+    {
+      "repository": "Hance-PDv/Nox_sound",
+      "packageName": "nox.sound.pdv",
+      "reason": "repository",
+      "matchedId": "nox-sound"
+    },
+    {
+      "repository": "sumon317/paheflow",
+      "packageName": "com.animepahe.paheflow",
+      "reason": "repository",
+      "matchedId": "paheflow"
+    },
+    {
+      "repository": "hammer1900/chatsweep",
+      "packageName": "io.github.hammer1900.chatsweep",
+      "reason": "repository",
+      "matchedId": "chatsweep"
+    },
+    {
+      "repository": "hackoilll000/OPENOFF_AI",
+      "packageName": "com.aistudio.localvault.qzrmxk",
+      "reason": "repository",
+      "matchedId": "openoff-ai"
+    },
+    {
+      "repository": "hackoilll000/TRB-FLOW",
+      "packageName": "io.github.hackoilll000.trbflow",
+      "reason": "repository",
+      "matchedId": "trb-flow"
+    },
+    {
+      "repository": "hdemirbass/hdemirbassmusic",
+      "packageName": "com.hdemirbass.musicc",
+      "reason": "repository",
+      "matchedId": "hdemirbassmusic"
+    },
+    {
+      "repository": "margacis2/v2a",
+      "packageName": "com.v2a.converter.v2a",
+      "reason": "repository",
+      "matchedId": "v2a"
+    },
+    {
+      "repository": "kilkproduct/TH-Android-Launcher",
+      "packageName": "org.touhou.android",
+      "reason": "repository",
+      "matchedId": "th-android-launcher"
+    },
+    {
+      "repository": "Isayso/Fire2kodi",
+      "packageName": "com.isayso.fire2kodi",
+      "reason": "package",
+      "matchedId": "fire2kodi"
+    },
+    {
+      "repository": "jdluu/Leafline",
+      "packageName": "com.jdluu.leafline",
+      "reason": "repository",
+      "matchedId": "leafline"
+    },
+    {
+      "repository": "BlazeFTL/GLM-Assist",
+      "packageName": "io.github.blazeftl.glmassist",
+      "reason": "repository",
+      "matchedId": "glm-assist"
+    },
+    {
+      "repository": "skt019/iPlay",
+      "packageName": "com.buddyapps.iplay",
+      "reason": "repository",
+      "matchedId": "iplay"
+    },
+    {
+      "repository": "XuperUzer/TapCount",
+      "packageName": "com.tap.counter",
+      "reason": "repository",
+      "matchedId": "tapcount"
+    },
+    {
+      "repository": "Kzr90/StreamPipe",
+      "packageName": "com.streampipe.app",
+      "reason": "repository",
+      "matchedId": "streampipe"
+    },
+    {
+      "repository": "peppicry/Hz-Monitor",
+      "packageName": "dev.rodrigo.hzmonitor",
+      "reason": "repository",
+      "matchedId": "hz-monitor"
+    },
+    {
+      "repository": "rifadhasan3429/Rinox-Player",
+      "packageName": "com.rinox.videoplayer",
+      "reason": "repository",
+      "matchedId": "rinox-player"
+    },
+    {
+      "repository": "BlazeFTL/FTL-Launcher",
+      "packageName": "com.blazeftl.launcher3",
+      "reason": "repository",
+      "matchedId": "ftl-launcher"
+    },
+    {
+      "repository": "saha-likhon/shirabe",
+      "packageName": "com.sahalikhon.shirabe",
+      "reason": "repository",
+      "matchedId": "shirabe"
+    }
+  ]
+}
